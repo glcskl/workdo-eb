@@ -1,0 +1,86 @@
+/* Академическое оформление: Times New Roman 14, чёрный текст */
+:root {
+  --ink: #000 !important;
+  --ink-soft: #000 !important;
+  --muted: #000 !important;
+  --muted-2: #000 !important;
+  --line: #bcbcbc !important;
+  --tint: #f2f2f2 !important;
+  --dark: #fff !important;
+  --blue: #000 !important;
+  --green: #000 !important;
+  --teal: #000 !important;
+  --slate: #000 !important;
+  --grad: none !important;
+  --shadow: none !important;
+}
+html, body, body * {
+  font-family: 'Times New Roman', Times, serif !important;
+  color: #000 !important;
+  -webkit-text-fill-color: #000 !important;
+  background-image: none !important;
+  text-shadow: none !important;
+}
+body { font-size: 14pt !important; line-height: 1.5 !important; background: #fff !important; }
+h1, h2, h3, h4, h5, h6, p, li, td, th, span, div, b, strong, em, i, a, dt, dd, figcaption, small {
+  font-size: 14pt !important;
+  line-height: 1.5 !important;
+  letter-spacing: normal !important;
+  font-weight: normal !important;
+}
+h1, h2, h3, h4, h5, h6, th, .small-head, .kpi b, .final-card b, .stat-card b { font-weight: bold !important; }
+h1, h2 { font-size: 16pt !important; }
+h3, h4, h5, h6 { font-size: 14pt !important; }
+.gradient-text, .kpi--grad b, .goal-card__num, .final-card b, .stat-card__icon,
+[style*="gradient"], [class*="gradient"] {
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  color: #000 !important;
+  -webkit-text-fill-color: #000 !important;
+}
+.section--dark, .kp, .kp__cover, .kp__body, .map-card, .final-card,
+.stat-card, .info-card, .table-card, .hero,
+.matrix .m-key, .matrix .m-keep, .matrix .m-info, .matrix .m-mono, .avatar-card {
+  background: #fff !important;
+  color: #000 !important;
+  border: 1px solid #bcbcbc !important;
+  box-shadow: none !important;
+}
+.matrix .m-key b, .matrix .m-keep b, .matrix .m-info b, .matrix .m-mono b, .av-role { color: #000 !important; }
+.site-header, .nav, .nav a, .btn, .tab, .chip, .segmented button {
+  background: #fff !important;
+  color: #000 !important;
+  border: 1px solid #bcbcbc !important;
+  box-shadow: none !important;
+}
+.nav a.is-active, .tab.is-active, .segmented button.is-active, .btn--dark {
+  background: #f2f2f2 !important;
+  color: #000 !important;
+  font-weight: bold !important;
+}
+.data-table th { background: #f2f2f2 !important; color: #000 !important; border-color: #bcbcbc !important; }
+.data-table td, .data-table th { border-color: #bcbcbc !important; }
+.bar-fill, .funnel-step__bar, .cb-fill, .city-card__bar i, .force-meter i.on { background: #555 !important; }
+.force-meter i { background: #d9d9d9 !important; }
+.scroll-progress { display: none !important; }
+* { transition: none !important; animation: none !important; }
+
+/* ─── Единый сайт: печать глав-разделителей и материалов ─── */
+.js [data-reveal] { opacity: 1 !important; transform: none !important; }
+.wave-band {
+  background: #fff !important; color: #000 !important;
+  border: 1px solid #bcbcbc !important; box-shadow: none !important;
+}
+.wave-band::after { display: none !important; }
+.wave-band h2, .wave-band p, .wave-band .kicker { color: #000 !important; }
+.wave-stat { background: #f7f7f7 !important; border-color: #ccc !important; }
+.wave-stat b {
+  background: none !important; color: #000 !important;
+  -webkit-text-fill-color: #000 !important;
+}
+.wave-stat span { color: #333 !important; }
+.wave-chip { background: #fff !important; color: #000 !important; border-color: #bcbcbc !important; }
+.material-card { break-inside: avoid; page-break-inside: avoid; }
+.material-card::before { background: #555 !important; }
+.material-card__type { background: #f2f2f2 !important; color: #000 !important; }

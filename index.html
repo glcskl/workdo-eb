@@ -1,0 +1,1878 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Единый отчёт по электронному бизнесу — WorkDo. Токарь Глеб, ВГТУ, группа Ээб-4: волна 1 (темы 2–5, Вигерс, КП) и волна 2 (семь лабораторных: рынок, воронка, финмодель, Qlik, BI, безопасность, электронные деньги). 43 таблицы, 4 файла, 3D-карта выручки." />
+  <meta name="theme-color" content="#ffffff" />
+  <title>Лабораторные работы · Электронный бизнес · WorkDo</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./fonts/fonts.css" />
+  <link rel="stylesheet" href="./styles.css?v=unified-v1" />
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
+  <script>document.documentElement.classList.add('js');</script>
+  <style>
+.hero__lead--wide { max-width: 820px; }
+.c { text-align: center; }
+.kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.kpi { padding: 22px 24px; border-radius: 18px; background: #fff; border: 1px solid var(--line); }
+.kpi b { display: block; font-size: 27px; letter-spacing: -.04em; font-weight: 700; }
+.kpi span { display: block; margin-top: 6px; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+.kpi--grad b { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.matrix { display: grid; grid-template-columns: 150px 1fr 1fr; gap: 8px; margin-top: 8px; }
+.matrix > div { border-radius: 14px; padding: 16px 18px; border: 1px solid var(--line); background: #fff; font-size: 12.5px; line-height: 1.5; }
+.matrix .m-head { background: var(--tint); font-weight: 650; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); display: grid; place-items: center; text-align: center; }
+.matrix .m-key { background: linear-gradient(160deg,#f0fdf4,#ecfdf5); border-color: rgba(16,185,129,.3); }
+.matrix .m-key b { color: #0b8a63; display: block; margin-bottom: 6px; font-size: 12px; }
+.matrix .m-keep { background: #fffbeb; border-color: rgba(234,179,8,.3); }
+.matrix .m-keep b { color: #a16207; display: block; margin-bottom: 6px; font-size: 12px; }
+.matrix .m-mono { background: var(--tint); }
+.matrix .m-mono b { color: var(--muted); display: block; margin-bottom: 6px; font-size: 12px; }
+.matrix .m-info { background: #eff6ff; border-color: rgba(59,130,246,.28); }
+.matrix .m-info b { color: #2563eb; display: block; margin-bottom: 6px; font-size: 12px; }
+@media (max-width: 820px) { .kpi-row { grid-template-columns: repeat(2,1fr); } .matrix { grid-template-columns: 1fr; } .matrix .m-head:first-child { display:none; } }
+.avatar-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 16px; }
+.avatar-card { padding: 24px 26px; border-radius: 20px; border: 1px solid var(--line); background: #fff; }
+.avatar-card h4 { font-size: 15px; margin-bottom: 6px; }
+.avatar-card .av-role { color: var(--muted); font-size: 12.5px; margin-bottom: 16px; }
+.avatar-card dl { display: grid; grid-template-columns: 132px 1fr; gap: 10px 14px; font-size: 12.5px; line-height: 1.5; }
+.avatar-card dt { color: var(--muted); }
+.avatar-card dd { margin: 0; color: #2d2d2d; }
+@media (max-width:820px){ .avatar-grid{grid-template-columns:1fr;} .avatar-card dl{grid-template-columns:1fr;} }
+.chart-bars { display: grid; gap: 10px; margin-top: 6px; }
+.cb-row { display: grid; grid-template-columns: 190px 1fr 76px; align-items: center; gap: 12px; font-size: 12.5px; }
+.cb-track { height: 10px; border-radius: 99px; background: var(--tint); overflow: hidden; }
+.cb-fill { height: 100%; border-radius: 99px; background: var(--w-grad, var(--grad)); }
+.cb-val { text-align: right; font-weight: 650; font-variant-numeric: tabular-nums; }
+@media (max-width:560px){ .cb-row{grid-template-columns:1fr auto; gap:2px 10px;} .cb-row .cb-track{grid-column:1/-1;} }
+.tag-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+
+
+/* ═══════════ UNIFIED · единый сайт (волна 1 + волна 2) ═══════════ */
+@media (max-width: 1100px) { .kpi-row { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .kpi-row { grid-template-columns: 1fr; } }
+
+/* Глава-разделитель волны */
+.section--wave { padding: 96px 0 8px; }
+.section--wave + .section { padding-top: 64px; }
+.wave-band {
+  position: relative; overflow: hidden; border-radius: 28px;
+  padding: 44px 46px; color: #fff; border: 1px solid rgba(255,255,255,.08);
+  background:
+    radial-gradient(900px 460px at 8% -20%, rgba(59,130,246,.42), transparent 62%),
+    radial-gradient(700px 380px at 96% 120%, rgba(16,185,129,.30), transparent 60%),
+    linear-gradient(135deg, #0b1220, #111827 56%, #0b1220);
+  box-shadow: 0 32px 80px rgba(15, 23, 42, .18);
+}
+.wave-band::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size: 44px 44px; mask-image: radial-gradient(80% 70% at 20% 0%, #000, transparent 78%);
+}
+.wave-band__grid {
+  position: relative; z-index: 1; display: grid; grid-template-columns: 1.5fr 1fr;
+  gap: 34px; align-items: center; margin-top: 14px;
+}
+.wave-band .kicker { color: #6ee7b7; }
+.wave-band h2 { color: #fff; font-size: clamp(26px, 3.1vw, 40px); letter-spacing: -.045em; line-height: 1.08; }
+.wave-band p { margin: 14px 0 0; color: rgba(255,255,255,.62); font-size: 14px; line-height: 1.65; max-width: 640px; }
+.wave-band__stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.wave-stat {
+  padding: 18px 18px 16px; border-radius: 16px;
+  background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.10);
+}
+.wave-stat b {
+  display: block; font-size: 27px; line-height: 1; letter-spacing: -.045em; font-weight: 700;
+  background: linear-gradient(120deg, #fff, #a7f3d0); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.wave-stat span { display: block; margin-top: 7px; font-size: 11.5px; line-height: 1.4; color: rgba(255,255,255,.55); }
+.wave-band__chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.wave-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px;
+  font-size: 12.5px; font-weight: 550; color: #e5e7eb;
+  background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.13);
+  transition: background .25s, color .25s, border-color .25s, transform .25s;
+}
+.wave-chip:hover { background: #fff; color: #0b1220; border-color: #fff; transform: translateY(-2px); }
+
+/* Блок материалов */
+.materials-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 10px; }
+.material-card {
+  display: flex; flex-direction: column; padding: 26px 28px 24px; border-radius: 22px;
+  background: #fff; border: 1px solid var(--line); position: relative; overflow: hidden;
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .3s;
+}
+.material-card::before {
+  content: ""; position: absolute; inset: 0 0 auto; height: 4px;
+  background: linear-gradient(90deg, var(--mat-accent, #3b82f6), transparent 85%);
+}
+.material-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); border-color: #d4d4d4; }
+.material-card__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.material-card__type {
+  display: inline-flex; align-items: center; padding: 6px 11px; border-radius: 999px;
+  font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase;
+  color: var(--mat-accent, #3b82f6); background: var(--mat-tint, #eff6ff);
+}
+.material-card__meta { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+.material-card h3 { margin: 0; font-size: 19px; letter-spacing: -.025em; line-height: 1.3; }
+.material-card > p { margin: 9px 0 0; font-size: 13px; line-height: 1.6; color: #4a4a4a; }
+.material-card__list {
+  display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0 22px; padding: 0; list-style: none;
+}
+.material-card__list li {
+  padding: 5px 10px; border-radius: 8px; font-size: 11.5px; color: #404040;
+  background: #f6f7f9; border: 1px solid #eceef2;
+}
+.material-card__btn { margin-top: auto; align-self: flex-start; }
+@media (max-width: 900px) {
+  .wave-band { padding: 34px 28px; }
+  .wave-band__grid { grid-template-columns: 1fr; gap: 24px; }
+  .materials-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .section--wave { padding-top: 64px; }
+  .wave-band { padding: 28px 22px; border-radius: 22px; }
+  .wave-band__stats { grid-template-columns: 1fr 1fr; }
+  .material-card { padding: 22px 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .material-card, .wave-chip { transition: none !important; }
+}
+
+  </style>
+  <link rel="stylesheet" href="./print.css?v=unified-v1" media="print" />
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Наверх">
+        <img class="brand__logo" src="./assets/wd-logo.png" alt="" aria-hidden="true" width="30" height="30" />
+        <span class="brand__text">WorkDo<span class="brand__slash">/</span><span class="gradient-text">ЭБ · 1+2</span></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Основная навигация">
+        <a href="#map">Карта</a>
+        <a href="#overview">Сводка</a>
+        <a href="#goals">Цели</a>
+        <a href="#wave1">Волна 1</a>
+        <a href="#wave2">Волна 2</a>
+        <a href="#materials">Материалы</a>
+        <a href="#itogi">Итоги</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn--sm btn--outline header-download" href="#materials">Материалы ↓</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app" id="top">
+    <section class="hero" id="hero">
+      <div class="hero__grid" aria-hidden="true"></div>
+      <div class="hero__glow hero__glow--one" aria-hidden="true"></div>
+      <div class="hero__glow hero__glow--two" aria-hidden="true"></div>
+      <div class="container hero__inner">
+        <div class="hero__eyebrow" data-reveal>
+          <span class="pulse-dot"></span>
+          <span>ВГТУ · группа Ээб-4</span>
+          <span class="hero__eyebrow-divider"></span>
+          <span>Токарь Глеб · 4 курс</span>
+        </div>
+        <h1 class="hero__title" data-reveal><span class="gradient-text">Лабораторные работы</span><br>WorkDo · две волны: рынок, налоги, финмодель, BI</h1>
+        <p class="hero__lead hero__lead--wide" data-reveal>Единый отчёт по дисциплине «Электронный бизнес». Первая волна — темы 2–5, требования по Вигерсу и коммерческое предложение. Вторая — семь лабораторных: стейкхолдеры, воронка, финмодель, Qlik, BI, безопасность и электронные деньги. Внутри — интерактивная 3D-карта выручки, 43 таблицы и четыре готовых файла.</p>
+        <div class="hero__buttons" data-reveal>
+          <a class="btn btn--dark btn--lg" href="#map">Открыть карту выручки <span aria-hidden="true">↓</span></a>
+          <a class="btn btn--outline btn--lg" href="#wave1">Волна 1: основы и расчёты</a>
+        </div>
+        <div class="hero__meta">
+          <span>15 разделов</span><i></i><span>43 таблицы</span><i></i><span>4 файла</span><i></i><span>1 650 клиентов</span>
+        </div>
+      </div>
+    </section>
+
+<section class="section section--tint section--map" id="map">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="kicker">География выручки · 2028</span>
+            <h2>Карта выручки WorkDo: Россия и Беларусь</h2>
+            <p class="section-head__sub" id="mapDescription">1 650 клиентов и 3,67 млн BYN выручки подписки превращаются в 3D-рельеф: высота и цвет гексагонов — плотность выручки по городам присутствия.</p>
+          </div>
+          <p class="section-head__note">Распределение клиентов по городам — модельное допущение для визуализации. Сумма сходится с финмоделью: 1 650 клиентов, 3,67 млн BYN подписки.</p>
+        </div>
+
+        <div class="map-card" data-reveal>
+          <div class="map-card__bar">
+            <div class="map-card__title"><span class="pulse-dot"></span> Плотность выручки — 3D-гексагоны</div>
+            <div class="map-card__controls">
+              <div class="segmented" id="mapMetric" role="group" aria-label="Режим карты">
+                <button type="button" data-metric="revenue" class="is-active">Выручка</button>
+                <button type="button" data-metric="clients">Клиенты</button>
+                <button type="button" data-metric="dots">Точки</button>
+              </div>
+              <button class="map-icon-btn" id="mapZoomIn" type="button" aria-label="Приблизить">+</button>
+              <button class="map-icon-btn" id="mapZoomOut" type="button" aria-label="Отдалить">−</button>
+              <button class="map-icon-btn" id="mapReset" type="button" aria-label="Сбросить вид">⟲</button>
+            </div>
+          </div>
+          <div class="map-canvas" id="deckMap">
+            <div class="map-loading">Загружаем карту…</div>
+          </div>
+          <div class="map-fallback" id="mapFallback" hidden></div>
+          <div class="map-card__foot">
+            <div class="gradient-legend">
+              <span id="legendMin">меньше выручки</span><i></i><span id="legendMax">больше выручки</span>
+            </div>
+            <span class="map-card__hint" id="mapHint">Кликните по городу, чтобы приблизить. Зажмите Shift и потяните, чтобы повернуть карту.</span>
+          </div>
+        </div>
+
+        <div class="city-grid" id="cityGrid"></div>
+        <p class="note-line">Показаны 12 городов с наибольшей выручкой подписки из 28 городов присутствия. Выручка города = клиенты × средняя годовая выручка на клиента (≈ 2 225 BYN).</p>
+      </div>
+    </section>
+
+    <!-- ═══════════════ OVERVIEW ═══════════════ -->
+    <section class="section" id="overview">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="kicker">Сводка проекта · цифры</span>
+            <h2>Ключевые цифры второй волны</h2>
+          </div>
+          <p class="section-head__note">8 показателей второй волны. Первая волна — 8 разделов и 17 таблиц — идёт ниже отдельным блоком.</p>
+        </div>
+        <div class="stats-grid" id="overviewStats">
+          <article class="stat-card" style="--card-accent:#3b82f6;--card-tint:#3b82f618;--card-solid:#3b82f6"><div class="stat-card__icon">▦</div><div class="stat-card__value">7</div><div class="stat-card__label">лабораторных: рынок, воронка, финмодель, Qlik, BI, безопасность, платежи</div></article>
+          <article class="stat-card" style="--card-accent:#0891b2;--card-tint:#0891b218;--card-solid:#0891b2"><div class="stat-card__icon">◈</div><div class="stat-card__value">200,1</div><div class="stat-card__label">млн BYN — TAM рынка SaaS управления сменным персоналом</div></article>
+          <article class="stat-card" style="--card-accent:#10b981;--card-tint:#10b98118;--card-solid:#10b981"><div class="stat-card__icon">⌁</div><div class="stat-card__value">3,58</div><div class="stat-card__label">млн BYN — SOM, цель стартапа на горизонте 3 лет</div></article>
+          <article class="stat-card" style="--card-accent:#0f766e;--card-tint:#0f766e18;--card-solid:#0f766e"><div class="stat-card__icon">∑</div><div class="stat-card__value">4,17</div><div class="stat-card__label">млн BYN — выручка WorkDo в 2028 году</div></article>
+          <article class="stat-card" style="--card-accent:#6366f1;--card-tint:#6366f118;--card-solid:#6366f1"><div class="stat-card__icon">%</div><div class="stat-card__value">34,5%</div><div class="stat-card__label">чистая рентабельность по итогам 2028 года</div></article>
+          <article class="stat-card" style="--card-accent:#14b8a6;--card-tint:#14b8a618;--card-solid:#14b8a6"><div class="stat-card__icon">★</div><div class="stat-card__value">3,51</div><div class="stat-card__label">млн BYN — NPV проекта при ставке дисконтирования 30%</div></article>
+          <article class="stat-card" style="--card-accent:#059669;--card-tint:#05966918;--card-solid:#059669"><div class="stat-card__icon">↗</div><div class="stat-card__value">158,6%</div><div class="stat-card__label">IRR — внутренняя норма доходности финмодели</div></article>
+          <article class="stat-card" style="--card-accent:#f59e0b;--card-tint:#f59e0b18;--card-solid:#f59e0b"><div class="stat-card__icon">✓</div><div class="stat-card__value">1 650</div><div class="stat-card__label">клиентов на конец 2028 года (с 360 в 2026-м)</div></article>
+        </div>
+
+        <div class="funnel-card" data-reveal>
+          <div class="funnel-card__head">
+            <div>
+              <span class="kicker kicker--dark">Воронка продаж</span>
+              <h3>От показов рекламы до оплаты подписки</h3>
+            </div>
+            <span class="mini-badge">модельный месяц</span>
+          </div>
+          <div class="funnel">
+            <div class="funnel-step"><div class="funnel-step__bar" style="--step-grad:linear-gradient(90deg,#3b82f6,#3b82f666)"></div><div class="funnel-step__num">1,2 млн</div><div class="funnel-step__label">показов рекламы</div></div>
+            <div class="funnel-step"><div class="funnel-step__bar" style="--step-grad:linear-gradient(90deg,#0891b2,#0891b266)"></div><div class="funnel-step__num">48 000</div><div class="funnel-step__label">кликов на сайт</div></div>
+            <div class="funnel-step"><div class="funnel-step__bar" style="--step-grad:linear-gradient(90deg,#14b8a6,#14b8a666)"></div><div class="funnel-step__num">2 400</div><div class="funnel-step__label">лидов</div></div>
+            <div class="funnel-step"><div class="funnel-step__bar" style="--step-grad:linear-gradient(90deg,#10b981,#10b98166)"></div><div class="funnel-step__num">180</div><div class="funnel-step__label">триалов</div></div>
+            <div class="funnel-step"><div class="funnel-step__bar" style="--step-grad:linear-gradient(90deg,#059669,#05966966)"></div><div class="funnel-step__num">90</div><div class="funnel-step__label">оплат подписки</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ GOALS ═══════════════ -->
+    <section class="section section--tint" id="goals">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="kicker">Цели второй волны</span>
+            <h2>Пять задач, которые закрывают лабораторные</h2>
+          </div>
+          <p class="section-head__note">Каждая цель — со своей цифрой и блоком ниже.</p>
+        </div>
+        <div class="goals-grid" id="goalsGrid">
+          <article class="goal-card" style="--goal-grad:linear-gradient(135deg,#3b82f6,#60a5fa)"><div class="goal-card__num">1</div><span class="goal-card__spark" aria-hidden="true">✦</span><div class="goal-card__text">Оценить рынок и стейкхолдеров: TAM/SAM/SOM, конкуренты, аватары клиента.</div></article>
+          <article class="goal-card" style="--goal-grad:linear-gradient(135deg,#0891b2,#22d3ee)"><div class="goal-card__num">2</div><span class="goal-card__spark" aria-hidden="true">⌁</span><div class="goal-card__text">Спроектировать воронку продаж и посчитать CAC, LTV, ROMI по каналам.</div></article>
+          <article class="goal-card" style="--goal-grad:linear-gradient(135deg,#10b981,#34d399)"><div class="goal-card__num">3</div><span class="goal-card__spark" aria-hidden="true">◎</span><div class="goal-card__text">Построить финмодель: P&amp;L, юнит-экономика, DCF, NPV/IRR, точка безубыточности.</div></article>
+          <article class="goal-card" style="--goal-grad:linear-gradient(135deg,#0f766e,#14b8a6)"><div class="goal-card__num">4</div><span class="goal-card__spark" aria-hidden="true">⌘</span><div class="goal-card__text">Сравнить BI-платформы и спроектировать Qlik-приложение для анализа продаж.</div></article>
+          <article class="goal-card" style="--goal-grad:linear-gradient(135deg,#059669,#6ee7b7)"><div class="goal-card__num">5</div><span class="goal-card__spark" aria-hidden="true">★</span><div class="goal-card__text">Разобрать безопасность SaaS и платёжную инфраструктуру: угрозы, КЦД, ЕРИП, крипта.</div></article>
+        </div>
+
+        <div class="results-panel" data-reveal>
+          <div class="results-panel__head">
+            <span class="kicker kicker--dark">Ключевые результаты</span>
+            <h3>Что показали расчёты</h3>
+          </div>
+          <div class="results-list">
+            <div class="result-item"><span class="result-item__num">1</span><div>Рынок SaaS для сменного персонала — <b>200,1 млн BYN</b> (TAM), доступный сегмент — 65,4 млн (SAM), цель на 3 года — 3,58 млн (SOM). WorkDo набирает 44 балла против 38 у 1С.</div></div>
+            <div class="result-item"><span class="result-item__num">2</span><div>Воронка: 1,2 млн показов → 90 оплат в месяц. CAC 278 BYN, LTV 10 552 BYN, <b>LTV/CAC ≈ 38×</b> — экономика привлечения здоровая.</div></div>
+            <div class="result-item result-item--highlight"><span class="result-item__num">3</span><div>К 2028 году выручка <b>4,17 млн BYN</b>, чистая прибыль 1,44 млн, рентабельность 34,5%. NPV при WACC 30% — 3,51 млн BYN, IRR 158,6%.</div></div>
+            <div class="result-item"><span class="result-item__num">4</span><div>На старте выгоднее <b>Metabase</b> (дешёвый self-hosted), при росте данных — миграция на Power BI или Qlik Sense. Qlik-приложение закрывает 8 KPI и 6 блоков требований.</div></div>
+            <div class="result-item"><span class="result-item__num">5</span><div>Главный риск безопасности — не ядро продукта, а <b>сторонние интеграции</b>: нужен контроль доступа третьих сторон, минимальные привилегии API и ротация ключей.</div></div>
+            <div class="result-item"><span class="result-item__num">6</span><div>Платежи: карта, счёт для юрлиц и <b>ЕРИП</b> для РБ. Криптовалюта не используется — волатильность и ограничения для юрлиц; криптобанки по Указу №19 — «на будущее».</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════ WAVE 1 DIVIDER ═══════════════ -->
+    <section class="section section--wave" id="wave1">
+      <div class="container">
+        <div class="wave-band" data-reveal>
+          <span class="kicker">Волна 1 · основы, рынки, налоги</span>
+          <div class="wave-band__grid">
+            <div>
+              <h2>Темы 2–5, Вигерс и КП: 17 таблиц</h2>
+              <p>Первая волна отвечает на базовые вопросы: что такое электронный бизнес, чем отличаются Беларусь, Россия и Польша, сколько налогов платит ИП и юрлицо, как устроена бизнес-модель WorkDo, какие бывают требования и как выглядит коммерческое предложение.</p>
+              <div class="wave-band__chips">
+                <a class="wave-chip" href="#tema2">01 · Тема 2</a>
+                <a class="wave-chip" href="#tema3">02 · Тема 3</a>
+                <a class="wave-chip" href="#tema4">03 · Тема 4</a>
+                <a class="wave-chip" href="#tema5">04 · Тема 5</a>
+                <a class="wave-chip" href="#vigirs">05 · Вигерс</a>
+                <a class="wave-chip" href="#kp">06 · Коммерческое предложение</a>
+              </div>
+            </div>
+            <div class="wave-band__stats">
+              <div class="wave-stat"><b>8</b><span>разделов волны</span></div>
+              <div class="wave-stat"><b>17</b><span>таблиц с расчётами</span></div>
+              <div class="wave-stat"><b>9</b><span>налоговых кейсов</span></div>
+              <div class="wave-stat"><b>2</b><span>файла: PPTX и XLSX</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+<section class="section section--tint" id="tema2">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker">01 / Тема 2</span>
+            <h2>Электронный бизнес в современных условиях</h2>
+            <p class="section-head__sub">Что такое электронный бизнес на практике, где он встречается у реальных компаний и как на его основе построить свой стартап.</p>
+          </div>
+          <p class="section-head__note">Задания 1–4 темы 2. Сквозной проект — WorkDo.</p>
+        </div>
+
+        <div class="small-head">Задание 1. Пять экономических вещей, которым учит дисциплина</div>
+        <div class="text-grid text-grid--3">
+          <div class="info-card"><div class="info-card__num">1</div><h4>Экономика цифрового продукта</h4><p>Как считать юнит-экономику: CAC, LTV, окупаемость подписки, маржу тарифа. SaaS продаёт доступ, а не «коробку», поэтому деньги считаются иначе, чем в магазине.</p></div>
+          <div class="info-card"><div class="info-card__num">2</div><h4>Модели монетизации</h4><p>Подписка, freemium, оплата за пользователя (per seat), комиссия с транзакций. Понимаю, зачем SaaS выбирает помесячную оплату и как это бьёт по денежному потоку.</p></div>
+          <div class="info-card"><div class="info-card__num">3</div><h4>Каналы и воронка</h4><p>Откуда берётся клиент: контент, таргет, продажи через бухгалтеров и интеграторов, рефералки. Умею считать конверсию по этапам, а не «на глаз».</p></div>
+          <div class="info-card"><div class="info-card__num">4</div><h4>Оценка рынка</h4><p>TAM/SAM/SOM и сегментация по отраслям и размеру бизнеса. Могу показать, почему сменный персонал — отдельная ниша, а не «весь малый бизнес».</p></div>
+          <div class="info-card"><div class="info-card__num">5</div><h4>Правовое поле и налоги</h4><p>Как форма (ИП, ООО, самозанятость) и налоговый режим меняют экономику проекта. Знаю базовые ставки РБ и когда имеет смысл идти в ПВТ.</p></div>
+        </div>
+
+        <div class="small-head">Задание 2. Организации секций J–S: отечественные и зарубежные</div>
+        <p class="lead-para" style="margin-bottom:16px">По каждой секции — примеры электронного (Э) и традиционного (Т) бизнеса. Где бизнес гибридный, стоит «Т/Э»: часть процессов цифровая, часть остаётся физической.</p>
+        <div class="table-card">
+          <div class="table-card__bar"><span class="table-card__title">Таблица 1 · секции J–S по ОКЭД</span><span class="table-card__count">6 секций</span></div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th>Секция</th><th>Наименование</th><th>Зарубежная организация</th><th>Отечественная организация</th><th>Т/Э</th><th>Вид деятельности</th><th>Комментарий</th></tr></thead>
+              <tbody>
+                <tr><td class="idx"><b>J</b></td><td>Информация и связь</td><td>Google (google.com), Microsoft (microsoft.com)</td><td>EPAM (epam.com), Wargaming (wargaming.com)</td><td class="c"><span class="badge-ok">Э</span></td><td>Телеком, разработка ПО, облака</td><td>EPAM — аутсорс-разработка, Wargaming — онлайн-игры</td></tr>
+                <tr><td class="idx"><b>K</b></td><td>Финансовая и страховая деятельность</td><td>PayPal (paypal.com), Revolut (revolut.com)</td><td>Priorbank (priorbank.by), Беларусбанк (belarusbank.by)</td><td class="c"><span class="badge-ok">Э</span></td><td>Онлайн-платежи, интернет-банкинг</td><td>Банки дают дистанционные сервисы, финтех — цифровые кошельки</td></tr>
+                <tr><td class="idx"><b>L</b></td><td>Операции с недвижимостью</td><td>Zillow (zillow.com), Airbnb (airbnb.com)</td><td>Kufar (kufar.by), Domovita (domovita.by)</td><td class="c"><span class="badge-ok">Э</span></td><td>Онлайн-объявления, бронирование жилья</td><td>Kufar — крупнейшая доска объявлений РБ</td></tr>
+                <tr><td class="idx"><b>M</b></td><td>Профессиональная, научная и техническая</td><td>Upwork (upwork.com), Deloitte Digital (deloitte.com)</td><td>Belhard (belhard.com), IBA Group (iba.by)</td><td class="c"><span class="badge-ok">Э</span></td><td>Фриланс-платформы, IT-консалтинг</td><td>Upwork — маркетплейс фрилансеров</td></tr>
+                <tr><td class="idx"><b>N</b></td><td>Административная деятельность и вспомогательные услуги</td><td>Handy (handy.com), TaskRabbit (taskrabbit.com)</td><td>WorkDo (workdo.ru), Первая Клининговая (1cl.by)</td><td class="c"><span class="badge-warn">Т/Э</span></td><td>Управление персоналом, клининг</td><td>WorkDo — SaaS, клининг — традиционная услуга с цифровым учётом</td></tr>
+                <tr><td class="idx"><b>S</b></td><td>Прочие виды услуг</td><td>Booking.com (booking.com), ClassPass (classpass.com)</td><td>Relax.by (relax.by), Onliner (onliner.by)</td><td class="c"><span class="badge-warn">Т/Э</span></td><td>Онлайн-бронирования, маркетплейсы услуг</td><td>Смешанные Э-сервисы на стыке классифайдов и сервисов</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="small-head">Задание 3. Сравнение двух сайтов: WorkDo и TillyPad</div>
+        <p class="lead-para" style="margin-bottom:16px">Взял два продукта из смежной ниши — управление сменным персоналом. Сравниваю по четырём направлениям из задания.</p>
+        <div class="table-card">
+          <div class="table-card__bar"><span class="table-card__title">Сравнительная характеристика</span><span class="table-card__count">4 критерия</span></div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th>Критерий</th><th>workdo.ru</th><th>TillyPad</th><th>Вывод</th></tr></thead>
+              <tbody>
+                <tr><td class="prof">Юзабилити</td><td>Главная объясняет продукт за 10 секунд: «бизнес под контролем». Меню по модулям (кадры, смены, зарплата, финансы), демо и пробный период без карты. Минус — плотные тексты на лендинге.</td><td>Сильная отраслевая специализация, но экраны перегружены функциями, навигация требует обучения.</td><td>WorkDo проще для знакомства, TillyPad глубже для узкой отрасли.</td></tr>
+                <tr><td class="prof">Способы оплаты</td><td>Карты Visa/MC/МИР, оплата по счёту для юрлиц, помесячная подписка, рубли РФ и РБ.</td><td>Карта и счёт, но привязка к оборудованию и лицензиям, чаще годовая оплата.</td><td>WorkDo гибче по периодичности, TillyPad — по оборудованию.</td></tr>
+                <tr><td class="prof">Приобретение и хранение</td><td>Всё в облаке: регистрация → настройка → доступ по ссылке. Нет своих серверов, доступ с любого устройства.</td><td>Часть решений ставится локально, нужен ИТ-специалист, обновления вручную.</td><td>SaaS WorkDo снимает задачу администрирования серверов.</td></tr>
+                <tr><td class="prof">Привлечение клиентов</td><td>Контент-маркетинг, SEO по «учёт смен», партнёрка с бухгалтерами, таргет соцсетей, кейсы по отраслям.</td><td>Прямые продажи, выставки HoReCa, региональные дилеры.</td><td>WorkDo делает ставку на цифровые каналы, TillyPad — на прямой сбыт.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="small-head">Задание 4. Бизнес-идея и анализ рынка WorkDo</div>
+        <div class="text-grid">
+          <div class="info-card"><h4>Идея</h4><p>WorkDo — облачный сервис, который собирает в одной системе сотрудников, смены, графики, расчёт зарплаты и финансы организаций со сменным персоналом: охранных, клининговых, сервисных, строительных.</p><p>Ценность — руководитель видит «от кадров до финансов» в одном окне и не держит десяток Excel-таблиц и чатов.</p><span class="info-card__tag">Позиционирование: «бизнес под контролем»</span></div>
+          <div class="info-card"><h4>Сегмент</h4><p>Малый и средний бизнес РФ и Беларуси, 5–200 сотрудников, где люди выходят посменно: охрана, клининг, сервис, стройка, общепит.</p><p>Такие компании не тянут дорогую ERP, но уже завязаны на сменах и зарплатных расчётах.</p><span class="info-card__tag">SMB, 5–200 человек в штате</span></div>
+        </div>
+
+        <div class="kpi-row" style="margin-top:14px">
+          <div class="kpi kpi--grad"><b>≈ 12 млрд ₽</b><span>TAM — рынок HR-сервисов и управления персоналом для SMB в РФ и РБ (оценка)</span></div>
+          <div class="kpi"><b>≈ 1,2 млрд ₽</b><span>SAM — компании со сменным персоналом до 200 сотрудников</span></div>
+          <div class="kpi"><b>≈ 40 млн ₽</b><span>SOM — реальная доля в первые 3 года при фокусе на 2–3 отрасли</span></div>
+          <div class="kpi"><b>5–7 %</b><span>Средний рост рынка HR-tech в регионе в год (оценка)</span></div>
+        </div>
+
+        <div class="table-card" style="margin-top:16px">
+          <div class="table-card__bar"><span class="table-card__title">Конкуренты WorkDo</span><span class="table-card__count">5 игроков</span></div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th>Конкурент</th><th>Что делает</th><th>Почему не закрывает нишу</th></tr></thead>
+              <tbody>
+                <tr><td class="prof">Yaware</td><td>HR и тайм-трекинг, учёт рабочего времени</td><td>Сильный по мониторингу, но не полноценный учёт смен и зарплаты</td></tr>
+                <tr><td class="prof">TillyPad</td><td>Автоматизация ресторанов и HoReCa</td><td>Глубоко в отрасли, но узкая ниша и тяжёлое внедрение</td></tr>
+                <tr><td class="prof">1С:ЗУП</td><td>Классический учёт кадров и зарплаты</td><td>Мощно, но сложно, дорого и нужно ИТ-сопровождение</td></tr>
+                <tr><td class="prof">Битрикс24</td><td>CRM и задачи, есть HR-модуль</td><td>Универсальная CRM, слабая специфика смен и расчёта зарплаты</td></tr>
+                <tr><td class="prof">BambooHR / Jira</td><td>HR для офисных команд / трекинг задач</td><td>Не подходят для сменного персонала и полевых сервисов</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="note-line">TAM/SAM/SOM — оценочные цифры для учебного проекта по открытым данным рынка. Ниша сменного персонала — отдельный сегмент, а не «весь HR»: в РФ и РБ он до сих пор покрыт Excel и мессенджерами.</p>
+      </div>
+    </section>
+
+    <section class="section" id="tema3">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker">02 / Тема 3</span>
+            <h2>Электронный бизнес в трёх странах</h2>
+            <p class="section-head__sub">Беларусь, Россия и Польша — три рынка, которые реально доступны предпринимателю из Витебска. Сравнение по семи факторам из задания.</p>
+          </div>
+          <p class="section-head__note">Отдельная презентация: «Тема 3. Сравнение электронного бизнеса в 3 странах.pptx».</p>
+        </div>
+
+        <div class="info-card" style="margin-bottom:16px">
+          <h4>Почему именно эти три страны</h4>
+          <p>Беларусь — домашний рынок, его надо знать лучше всех. Россия — крупнейший соседний рынок с единым языком и близкой культурой потребления, туда проще всего масштабироваться. Польша — вход в ЕС: другой уровень платёжной инфраструктуры, логистики и требований к защите данных. Три страны задают понятную лестницу роста: дом → ближайший большой рынок → Евросоюз.</p>
+        </div>
+
+        <div class="table-card">
+          <div class="table-card__bar"><span class="table-card__title">Сравнение по 7 факторам</span><span class="table-card__count">3 страны</span></div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th>Фактор</th><th>Беларусь</th><th>Россия</th><th>Польша</th></tr></thead>
+              <tbody>
+                <tr><td class="prof">Проникновение интернета</td><td>Высокое, около 90 % населения; мобильный интернет развит, но скорость в регионах ниже столичной.</td><td>Около 90 %; огромный внутренний охват, сильная мобильная экосистема.</td><td>Около 90 %; высокая скорость, развитый фиксированный и мобильный доступ.</td></tr>
+                <tr><td class="prof">Уровень развития экономики</td><td>Небольшая открытая экономика, ВВП на душу ниже среднего по ЕС; сильный IT-сектор и сервисы.</td><td>Крупнейшая экономика региона, ёмкий потребительский рынок, большая дифференциация по регионам.</td><td>Средняя экономика ЕС, устойчивый рост, высокая покупательная способность.</td></tr>
+                <tr><td class="prof">Государственная поддержка</td><td>ПВТ и льготы для IT, госпрограммы цифровизации; но администрирование строгое.</td><td>Нацпроект «Цифровая экономика», льготы для IT-компаний, гранты и акселераторы.</td><td>Фонды ЕС на цифровизацию, льготы для инноваций, поддержка МСП.</td></tr>
+                <tr><td class="prof">Конкуренция</td><td>Умеренная: ниши свободны, но рынок мал, поэтому быстро упираешься в потолок.</td><td>Высокая: крупные игроки и маркетплейсы давят, зато и спрос большой.</td><td>Высокая, зрелый рынок ЕС; выигрывает качество и сервис, а не цена.</td></tr>
+                <tr><td class="prof">Культурные особенности</td><td>Русский язык, консервативный потребитель, доверие к локальным брендам.</td><td>Масштаб и разнообразие регионов, высокая культура онлайн-покупок.</td><td>Польский язык и местные ожидания к сервису, готовность платить за удобство.</td></tr>
+                <tr><td class="prof">Логистика</td><td>Компактная страна, доставка быстрая, но международная логистика ограничена.</td><td>Огромные расстояния, развитые маркетплейсы и курьерские сети.</td><td>Хорошая логистика ЕС, склады и курьерские сети на высоком уровне.</td></tr>
+                <tr><td class="prof">Правовое регулирование</td><td>Строгое администрирование, обязательная регистрация, растущие требования к персданным.</td><td>Развитое законодательство об ЭК, обязательная маркировка, требования к персданным.</td><td>GDPR, строгие требования к данным и потребителям; высокая планка входа.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="split-grid" style="margin-top:16px">
+          <div class="panel">
+            <div class="panel__head"><div><span class="kicker kicker--dark">Сходства</span><h3>Что общего у трёх рынков</h3></div></div>
+            <ol class="notes-list">
+              <li>Высокое проникновение интернета и привычка покупать и платить онлайн.</li>
+              <li>Строгие требования к персональным данным — свой GDPR или его аналог почти везде.</li>
+              <li>Сильная конкуренция в массовых сегментах: выигрывают узкие ниши и сервис.</li>
+              <li>Опора на цифровые каналы: маркетплейсы, соцсети, мессенджеры, email.</li>
+            </ol>
+          </div>
+          <div class="panel">
+            <div class="panel__head"><div><span class="kicker kicker--dark">Различия</span><h3>Где рынки расходятся</h3></div></div>
+            <ol class="notes-list">
+              <li>Размер рынка: Беларусь мала, Россия огромна, Польша — зрелая и платёжеспособная.</li>
+              <li>Платёжная инфраструктура: в ЕС сильны карты и SEPA, в РФ — локальные платёжные системы.</li>
+              <li>Язык и культура: для Польши нужна локализация и местный сервис.</li>
+              <li>Поддержка государства: ПВТ в РБ, нацпроекты в РФ, фонды ЕС в Польше.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="results-panel" style="margin-top:16px">
+          <div class="results-panel__head"><span class="kicker kicker--dark">Рекомендации</span><h3>С чего начинать предпринимателю</h3></div>
+          <div class="results-list">
+            <div class="result-item"><span class="result-item__num">1</span><div><b>Старт в Беларуси.</b> Маленький рынок позволяет быстро проверить гипотезу и собрать кейсы при низких затратах. Для IT-продукта — статус ПВТ и льготы.</div></div>
+            <div class="result-item"><span class="result-item__num">2</span><div><b>Масштабирование в Россию.</b> Тот же язык, близкая культура, огромный спрос. Готовьте локализацию платежей и работу с местными маркетплейсами.</div></div>
+            <div class="result-item"><span class="result-item__num">3</span><div><b>Выход в Польшу — только с запасом прочности.</b> Нужны локализация, соответствие GDPR и бюджет на маркетинг; зато это вход в ЕС.</div></div>
+            <div class="result-item result-item--highlight"><span class="result-item__num">4</span><div><b>Вывод.</b> Логичная последовательность для WorkDo: сначала РБ и РФ как единый русскоязычный рынок, затем ЕС через Польшу, когда продукт и команда готовы к требованиям GDPR.</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="tema4">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker">03 / Тема 4</span>
+            <h2>Правовые формы и налоги Республики Беларусь</h2>
+            <p class="section-head__sub">Какую форму выбрать ИП или организации, какие режимы доступны и сколько реально уходит в бюджет. Ставки — на 2026 год.</p>
+          </div>
+          <p class="section-head__note">Полные расчёты с формулами — в файле «Тема 4. Расчёты налогов ИП и юрлиц.xlsx».</p>
+        </div>
+
+        <div class="small-head">Теория. Основные варианты организации электронного бизнеса</div>
+        <div class="req-grid">
+          <div class="req-card"><span class="req-card__tag">Физическое лицо</span><h4>Самозанятость (СПД) / НПД</h4><p>Наёмный труд запрещён, доход — от личной работы. Не все виды деятельности допускают такой режим: перечень ограничен законом. Ставка НПД — 10 % от выручки с физлиц и 20 % с юрлиц, лимит дохода 60 000 руб. в год.</p></div>
+          <div class="req-card"><span class="req-card__tag">ИП</span><h4>Индивидуальный предприниматель</h4><p>Может нанимать до 3 работников, свыше 3 — уже не ИП, а иное лицо. Режимы: единый налог (фиксированная ставка по виду деятельности), УСН 5 % / 3 %, подоходный 13 % от прибыли. Взносы в ФСЗН — от минимальной зарплаты.</p></div>
+          <div class="req-card"><span class="req-card__tag">Юрлицо</span><h4>ООО и другие организации</h4><p>УСН 5 % без НДС / 3 % с НДС плюс 1 % в ФСЗН от выручки, либо общая система с налогом на прибыль 20 % и НДС 20 %. Зарплатные налоги — ФСЗН 34 % + подоходный.</p></div>
+          <div class="req-card"><span class="req-card__tag">IT-льготы</span><h4>Резидент ПВТ</h4><p>Для IT-компаний: ставка налога на прибыль 0 %, освобождение от НДС по ряду операций, льготные взносы в ФСЗН. Требует регистрации в парке и выполнения условий по видам деятельности.</p></div>
+        </div>
+        <p class="note-line">Единый налог для ИП — это фиксированная сумма за месяц по виду деятельности, а не процент с дохода. Точные ставки ежегодно уточняются — здесь берутся общепринятые значения на 2026 г. Сравнение режимов в таблице ниже.</p>
+
+        <div class="table-card" style="margin-top:16px">
+          <div class="table-card__bar"><span class="table-card__title">Сравнение систем налогообложения</span><span class="table-card__count">2026 г.</span></div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th>Режим</th><th>Кто применяет</th><th>Ставка</th><th>Ограничения</th><th>Особенности</th></tr></thead>
+              <tbody>
+                <tr><td class="prof">НПД (самозанятость)</td><td>Физлица, СПД</td><td>10 % (физлица) / 20 % (юрлица)</td><td>Без наёмных, доход до 60 000 руб./год, закрытый перечень видов</td><td>Не платится подоходный и ФСЗН как за себя; по желанию — добровольный взнос в ФСЗН</td></tr>
+                <tr><td class="prof">Единый налог (ИП)</td><td>ИП</td><td>Фиксированная ставка за месяц по виду</td><td>До 3 работников; ограниченный список «бытовых» видов</td><td>Не зависит от выручки; платится заранее за месяц</td></tr>
+                <tr><td class="prof">УСН 5 %</td><td>ИП и ООО</td><td>5 % от выручки, без НДС</td><td>Лимит выручки; для ИП — до 3 работников</td><td>Простой учёт; НДС не выделяется</td></tr>
+                <tr><td class="prof">УСН 3 % + НДС</td><td>ИП и ООО</td><td>3 % от выручки + НДС 20 %</td><td>Те же лимиты; нужен НДС-учёт</td><td>Выгодно, когда покупатели — плательщики НДС и можно зачесть входной НДС</td></tr>
+                <tr><td class="prof">Подоходный налог</td><td>ИП</td><td>13 % от прибыли (доходы − затраты)</td><td>Полный учёт доходов и расходов</td><td>Выгодно при высокой доле подтверждённых затрат</td></tr>
+                <tr><td class="prof">Общая система (ООО)</td><td>Организации</td><td>Прибыль 20 % + НДС 20 %</td><td>Полный бухучёт</td><td>Обязательна при превышении лимитов УСН</td></tr>
+                <tr><td class="prof">Резидент ПВТ</td><td>IT-компании</td><td>Налог на прибыль 0 %, НДС 0 %</td><td>Регистрация в ПВТ, профильные виды деятельности</td><td>Льготные ФСЗН; идеально для SaaS вроде WorkDo</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="small-head" style="margin-top:30px">Кейс-задания. НПД: где можно, где нельзя</div>
+        <div class="table-card">
+          <div class="table-card__bar"><span class="table-card__title">Разбор четырёх ситуаций</span><span class="table-card__count">НПД</span></div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th>Ситуация</th><th>Подходит ли НПД</th><th>Обоснование</th></tr></thead>
+              <tbody>
+                <tr><td class="prof">Разработка мобильных игр с монетизацией через AdMob</td><td><span class="badge-ok">Да</span></td><td>Самостоятельная разработка и публикация, доход — от рекламных сетей (юрлица), 20 %. Важно: не работать по трудовому договору и не иметь наёмных.</td></tr>
+                <tr><td class="prof">Расчёт сметной стоимости объекта (через интернет)</td><td><span class="badge-warn">Зависит</span></td><td>Если это разовая услуга физлицу/юрлицу без посредников и нет строительной лицензии — можно. Если в рамках строительного подряда — нужен ИП/ООО.</td></tr>
+                <tr><td class="prof">Разработка ПО с продажей через FastSpring/PayPro</td><td><span class="badge-ok">Да</span></td><td>Работа без заказчика, продажа через агрегаторы-реселлеры. Доход от юрлиц (площадки), 20 %. Не должно быть наёмных.</td></tr>
+                <tr><td class="prof">Коучинг, онлайн-курсы</td><td><span class="badge-ok">Да</span></td><td>Если обучение ведёт сам физлицо и нет работников — типичный вид СПД. При наличии платформы и наёмных — УСН/ООО.</td></tr>
+                <tr><td class="prof">Психологические консультации онлайн</td><td><span class="badge-ok">Да</span></td><td>Личные услуги в перечне СПД; без наёмных и при доходе в пределах 60 000 руб.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="small-head" style="margin-top:30px">Задачи. Индивидуальное предпринимательство</div>
+        <p class="lead-para" style="margin-bottom:16px">Условие общее: у ИП есть основное место работы, поэтому взносы в ФСЗН считаются от минимальной зарплаты по стране (в 2026 г. — около 726 руб./мес., 35 % = 254,10 руб./мес., 3 049,20 руб./год). Сравниваю подоходный и УСН.</p>
+
+        <div class="calc-block">
+          <div class="calc-block__head"><h4>Задача 1. Фотосъёмка и фотоавтомат</h4><span class="badge-ok">выгоднее УСН 5 %</span></div>
+          <div class="calc-block__body">
+            <table class="calc-table"><tbody>
+              <tr><td class="calc-label">Доход от фотосъёмок</td><td>1 450,00</td></tr>
+              <tr><td class="calc-label">Доход от фотоавтомата</td><td>600,00</td></tr>
+              <tr><td class="calc-label">Итого доход</td><td>2 050,00</td></tr>
+              <tr><td class="calc-label">Затраты (530 + 150)</td><td>680,00</td></tr>
+              <tr><td class="calc-label">Прибыль</td><td>1 370,00</td></tr>
+              <tr class="calc-sub"><td class="calc-label">Подоходный: 13 % × 1 370</td><td>178,10</td></tr>
+              <tr class="calc-sub"><td class="calc-label">УСН 5 % × 2 050</td><td>102,50</td></tr>
+              <tr class="calc-sub"><td class="calc-label">УСН 3 % × 2 050</td><td>61,50</td></tr>
+              <tr class="calc-total"><td class="calc-label">Экономия при УСН 5 % против подоходного</td><td>75,60</td></tr>
+            </tbody></table>
+            <div class="verdict">Ребёнок даёт стандартный вычет к подоходному, но даже без него УСН 5 % дешевле. <b>Вывод:</b> выгоднее УСН 5 %.</div>
+          </div>
+        </div>
+
+        <div class="calc-block">
+          <div class="calc-block__head"><h4>Задача 2. Розничная торговля на рынке</h4><span class="badge-ok">выгоднее УСН 5 %</span></div>
+          <div class="calc-block__body">
+            <table class="calc-table"><tbody>
+              <tr><td class="calc-label">Выручка за сентябрь</td><td>3 500,00</td></tr>
+              <tr><td class="calc-label">Подтверждённые затраты</td><td>1 780,00</td></tr>
+              <tr><td class="calc-label">Прибыль</td><td>1 720,00</td></tr>
+              <tr class="calc-sub"><td class="calc-label">Подоходный: 13 % × 1 720</td><td>223,60</td></tr>
+              <tr class="calc-sub"><td class="calc-label">УСН 5 % × 3 500</td><td>175,00</td></tr>
+              <tr class="calc-total"><td class="calc-label">Экономия при УСН 5 %</td><td>48,60</td></tr>
+            </tbody></table>
+            <div class="verdict">Два несовершеннолетних ребёнка снижают подоходный, но УСН 5 % всё равно немного выгоднее. <b>Вывод:</b> УСН 5 %.</div>
+          </div>
+        </div>
+
+        <div class="calc-block">
+          <div class="calc-block__head"><h4>Задача 3. Организация мероприятий</h4><span class="badge-ok">выгоднее УСН 5 %</span></div>
+          <div class="calc-block__body">
+            <table class="calc-table"><tbody>
+              <tr><td class="calc-label">Выручка за октябрь</td><td>4 890,00</td></tr>
+              <tr><td class="calc-label">Затраты</td><td>550,00</td></tr>
+              <tr><td class="calc-label">Прибыль</td><td>4 340,00</td></tr>
+              <tr class="calc-sub"><td class="calc-label">Подоходный: 13 % × 4 340</td><td>564,20</td></tr>
+              <tr class="calc-sub"><td class="calc-label">УСН 5 % × 4 890</td><td>244,50</td></tr>
+              <tr class="calc-total"><td class="calc-label">Экономия при УСН 5 %</td><td>319,70</td></tr>
+            </tbody></table>
+            <div class="verdict">Затрат мало, поэтому процент с выручки явно выигрывает у налога с прибыли. <b>Вывод:</b> УСН 5 %.</div>
+          </div>
+        </div>
+
+        <div class="small-head" style="margin-top:30px">Задачи. Взносы в ФСЗН</div>
+        <div class="split-grid">
+          <div class="calc-block">
+            <div class="calc-block__head"><h4>Доход 8 500 руб. (подоходный)</h4><span class="badge-ok">минимум + доплата</span></div>
+            <div class="calc-block__body">
+              <table class="calc-table"><tbody>
+                <tr><td class="calc-label">35 % × 726 × 12 мес.</td><td>3 049,20</td></tr>
+                <tr><td class="calc-label">35 % × фактического дохода</td><td>2 975,00</td></tr>
+                <tr class="calc-total"><td class="calc-label">К уплате (минимум)</td><td>3 049,20</td></tr>
+              </tbody></table>
+              <div class="verdict">Доход близок к минимальной годовой базе; платим минимум. <b>Вывод:</b> 3 049,20 руб./год.</div>
+            </div>
+          </div>
+          <div class="calc-block">
+            <div class="calc-block__head"><h4>Доход 15 000 руб. (единый)</h4><span class="badge-ok">доплата сверх минимума</span></div>
+            <div class="calc-block__body">
+              <table class="calc-table"><tbody>
+                <tr><td class="calc-label">35 % × 15 000</td><td>5 250,00</td></tr>
+                <tr><td class="calc-label">Минимальный взнос</td><td>3 049,20</td></tr>
+                <tr class="calc-total"><td class="calc-label">К уплате (35 % дохода)</td><td>5 250,00</td></tr>
+              </tbody></table>
+              <div class="verdict">Доход высокий, поэтому платим 35 % от дохода, а не минимум. <b>Вывод:</b> 5 250,00 руб./год.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="small-head" style="margin-top:30px">Задачи. Самозанятые (НПД)</div>
+        <div class="calc-block">
+          <div class="calc-block__head"><h4>Задача. Мастер по маникюру и перманентному макияжу</h4><span class="badge-no">нарушение</span></div>
+          <div class="calc-block__body">
+            <table class="calc-table"><tbody>
+              <tr><td class="calc-label">Маникюр — 10 % (физлица)</td><td>450,00</td></tr>
+              <tr><td class="calc-label">Перманентный макияж — 20 % (юрлица)</td><td>240,00</td></tr>
+              <tr class="calc-total"><td class="calc-label">Итого налог за ноябрь</td><td>690,00</td></tr>
+            </tbody></table>
+            <div class="verdict"><b>Где нарушила:</b> перманентный макияж не входит в перечень видов деятельности для СПД — это уже медицинская/косметологическая процедура, требующая ИП и лицензии. <b>Решение:</b> оформить ИП и перейти на подходящий режим (единый/УСН), продолжить маникюр как СПД.</div>
+          </div>
+        </div>
+        <div class="calc-block">
+          <div class="calc-block__head"><h4>Задача. Букеты из продовольственных товаров</h4><span class="badge-no">превышен лимит</span></div>
+          <div class="calc-block__body">
+            <table class="calc-table"><tbody>
+              <tr><td class="calc-label">Доход за 11 месяцев</td><td>53 000,00</td></tr>
+              <tr><td class="calc-label">Доход за декабрь</td><td>8 000,00</td></tr>
+              <tr><td class="calc-label">Совокупный доход</td><td>61 000,00</td></tr>
+              <tr class="calc-sub"><td class="calc-label">Превышение лимита 60 000</td><td>1 000,00</td></tr>
+              <tr class="calc-sub"><td class="calc-label">НПД за декабрь: 20 % × 8 000 (юрлицо)</td><td>1 600,00</td></tr>
+              <tr class="calc-total"><td class="calc-label">Недоплачено (1 600 − 800)</td><td>800,00</td></tr>
+            </tbody></table>
+            <div class="verdict"><b>Ошибки:</b> превышен годовой лимит 60 000 руб. и налог посчитан неверно (заказчик — юрлицо, значит 20 %, а не 10 %). <b>Решение:</b> доплатить 800 руб., доложить превышение и продолжить деятельность уже как ИП.</div>
+          </div>
+        </div>
+
+        <div class="small-head" style="margin-top:30px">Задачи. Юридические лица</div>
+        <div class="calc-block">
+          <div class="calc-block__head"><h4>Задача. Производство обуви на УСН</h4><span class="badge-ok">УСН 5 % + 1 % ФСЗН</span></div>
+          <div class="calc-block__body">
+            <table class="calc-table"><tbody>
+              <tr><td class="calc-label">Выручка от обуви</td><td>156 000,00</td></tr>
+              <tr><td class="calc-label">Аренда оборудования</td><td>820,00</td></tr>
+              <tr><td class="calc-label">Проценты по займу</td><td>10,00</td></tr>
+              <tr><td class="calc-label">База УСН</td><td>156 830,00</td></tr>
+              <tr class="calc-sub"><td class="calc-label">УСН 5 % × 156 830</td><td>7 841,50</td></tr>
+              <tr class="calc-sub"><td class="calc-label">Взнос 1 % в ФСЗН</td><td>1 568,30</td></tr>
+              <tr class="calc-total"><td class="calc-label">Итого в бюджет по УСН</td><td>9 409,80</td></tr>
+            </tbody></table>
+            <div class="verdict">НДС по материалам (10 850) при УСН без НДС в зачёт не идёт, включается в затраты. Дополнительно — зарплатные налоги с ФЗП 51 000 (ФСЗН 34 % = 17 340). <b>Вывод:</b> УСН 5 % + 1 % выгоднее варианта с НДС.</div>
+          </div>
+        </div>
+        <div class="calc-block">
+          <div class="calc-block__head"><h4>Задача. Зарплатные налоги</h4><span class="badge-ok">расчёт</span></div>
+          <div class="calc-block__body">
+            <table class="calc-table"><tbody>
+              <tr><td class="calc-label">Зарплата + надбавка + премия (база ФСЗН)</td><td>1 890,00</td></tr>
+              <tr><td class="calc-label">Пособие по нетрудоспособности</td><td>155,00</td></tr>
+              <tr class="calc-sub"><td class="calc-label">ФСЗН 34 % × 1 890</td><td>642,60</td></tr>
+              <tr class="calc-sub"><td class="calc-label">Белгосстрах 0,6 % × 1 890</td><td>11,34</td></tr>
+              <tr class="calc-sub"><td class="calc-label">Подоходный 13 % × (1 890 + 155)</td><td>265,85</td></tr>
+            </tbody></table>
+            <div class="verdict">Пособие не облагается ФСЗН (выплачивается из фонда), но входит в базу подоходного. <b>Вывод:</b> взносы считаются с 1 890, подоходный — с 2 045.</div>
+          </div>
+        </div>
+        <div class="calc-block">
+          <div class="calc-block__head"><h4>Задача. Налог на прибыль</h4><span class="badge-ok">общая система</span></div>
+          <div class="calc-block__body">
+            <table class="calc-table"><tbody>
+              <tr><td class="calc-label">Выручка с НДС 1 526 000</td><td>1 526 000,00</td></tr>
+              <tr><td class="calc-label">Выручка без НДС (÷1,2)</td><td>1 271 666,67</td></tr>
+              <tr><td class="calc-label">Затраты (материалы, энергия, ФЗП+ФСЗН, командировки, амортизация, упаковка, налоги)</td><td>534 050,00</td></tr>
+              <tr><td class="calc-label">Прибыль к налогообложению</td><td>737 616,67</td></tr>
+              <tr class="calc-total"><td class="calc-label">Налог на прибыль 20 %</td><td>147 523,33</td></tr>
+            </tbody></table>
+            <div class="verdict">НДС к уплате = 254 333,33 (выходной) − 1 200 (входной по энергии и упаковке) = 253 133,33. Декларация по прибыли — до 20 числа месяца после квартала.</div>
+          </div>
+        </div>
+
+        <div class="small-head" style="margin-top:30px">Практическая часть. Обоснование формы для WorkDo</div>
+        <div class="info-card">
+          <h4>Почему для WorkDo — ООО как резидент ПВТ</h4>
+          <p>WorkDo — это SaaS с подпиской, командой разработки и привлечением инвестиций. Индивидуальный предприниматель тут неудобен: ограничение по работникам, личная ответственность, трудности с долями и инвесторами. Общество с ограниченной ответственностью решает это и открывает путь в ПВТ.</p>
+          <p>Как резидент ПВТ компания получает нулевой налог на прибыль, освобождение от НДС по профильным операциям и льготные взносы в ФСЗН. Для продукта, где основная стоимость — люди и код, это экономит очень много: на прибыли и зарплатных взносах.</p>
+          <p>Альтернатива — УСН 5 %, но она бьёт по выручке и не даёт льгот ПВТ. На старте можно стартовать как ИП на УСН для быстрой проверки гипотезы, а при росте и инвестициях перейти в ООО и ПВТ.</p>
+          <div class="tag-row"><span class="tag">ООО</span><span class="tag">резидент ПВТ</span><span class="tag">налог на прибыль 0 %</span><span class="tag">льготный ФСЗН</span><span class="tag">инвестиции и доли</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tema5">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker">04 / Тема 5</span>
+            <h2>Моделирование электронного бизнеса</h2>
+            <p class="section-head__sub">Как устроена бизнес-модель WorkDo, в каком окружении он живёт и какие силы давят на рынок. Остервальдер, PEST, пять сил Портера, SWOT.</p>
+          </div>
+          <p class="section-head__note">Задания 1–3 темы 5.</p>
+        </div>
+
+        <div class="small-head">Задание 1. Современные модели электронного бизнеса</div>
+        <div class="text-grid text-grid--3">
+          <div class="info-card"><h4>B2B</h4><p>Компания продаёт компании: WorkDo для клининговой фирмы, 1С для бухгалтерии. Средний чек выше, цикл сделки длиннее.</p></div>
+          <div class="info-card"><h4>B2C</h4><p>Компания продаёт конечному человеку: интернет-магазины, онлайн-курсы. Решают объём трафика и конверсия.</p></div>
+          <div class="info-card"><h4>B2G</h4><p>Госзакупки и цифровые госуслуги: тендерные площадки, порталы. Требуют соответствия регламентам.</p></div>
+          <div class="info-card"><h4>SaaS / подписка</h4><p>Доступ к сервису за регулярную плату. Главное — удержание (retention) и низкий отток, доход предсказуем.</p></div>
+          <div class="info-card"><h4>Marketplace</h4><p>Площадка сводит продавцов и покупателей, зарабатывает на комиссии. Пример — Kufar, Upwork.</p></div>
+          <div class="info-card"><h4>Freemium / per seat</h4><p>Бесплатный базовый тариф, платный расширенный; либо оплата за каждого пользователя. WorkDo сочетает обе схемы.</p></div>
+        </div>
+        <p class="note-line">WorkDo сидит на стыке B2B и SaaS: продукт для организаций, продаётся по подписке, с ростом по числу сотрудников (per seat).</p>
+
+        <div class="small-head" style="margin-top:30px">Задание 2. Бизнес-модель по Остервальдеру</div>
+        <div style="display:grid;gap:10px"><div class="bm-grid"><div class="bm-cell"><h5>Ключевые партнёры</h5><ul><li>Бухгалтерские фирмы и интеграторы</li><li>Отраслевые ассоциации (охрана, клининг)</li><li>Банки для зарплатных проектов</li><li>Хостинг и платёжные провайдеры</li></ul></div><div class="bm-cell"><h5>Ключевые действия</h5><ul><li>Разработка и развитие платформы</li><li>Онбординг и обучение клиентов</li><li>Маркетинг и партнёрские продажи</li><li>Поддержка и доработка под отрасли</li></ul></div><div class="bm-cell bm-cell--accent"><h5>Ценностное предложение</h5><ul><li>Одна система: кадры, смены, зарплата, финансы</li><li>Отраслевые модули для сменного персонала</li><li>Прозрачность «бизнес под контролем»</li><li>Быстрый старт в облаке без ИТ-отдела</li></ul></div><div class="bm-cell"><h5>Отношения с клиентами</h5><ul><li>Персональный онбординг</li><li>База знаний и вебинары</li><li>Поддержка по SLA</li><li>Обучение через партнёров</li></ul></div><div class="bm-cell"><h5>Сегменты</h5><ul><li>Охранные организации</li><li>Клининговые компании</li><li>Сервисные и строительные фирмы</li><li>SMB РФ и РБ, 5–200 человек</li></ul></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div class="bm-cell"><h5>Ключевые ресурсы</h5><ul><li>Код и платформа</li><li>Команда разработки и поддержки</li><li>Данные и кейсы отраслей</li><li>Доверие бренда</li></ul></div><div class="bm-cell"><h5>Каналы</h5><ul><li>Сайт workdo.ru и SEO</li><li>Партнёрская сеть</li><li>Соцсети и контент</li><li>Отраслевые выставки</li></ul></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div class="bm-cell bm-cell--wide"><h5>Издержки</h5><ul><li>Фонд оплаты труда команды (главная статья)</li><li>Хостинг, инфраструктура, безопасность</li><li>Маркетинг и привлечение клиентов</li><li>Поддержка и развитие продукта</li></ul></div><div class="bm-cell bm-cell--wide"><h5>Потоки доходов</h5><ul><li>Подписка по тарифам (месяц/год)</li><li>Оплата за количество сотрудников (per seat)</li><li>Отраслевые модули как надстройка</li><li>Возможные доп. услуги: кадровый ЭДО</li></ul></div></div></div>
+
+        <div class="small-head" style="margin-top:30px">Задание 3. PEST-анализ WorkDo</div>
+        <div class="pest-grid">
+          <div class="pest-card" style="--pest:#3b82f6"><span class="pest-card__letter">P</span><h5>Политические</h5><p>Строгое госрегулирование в РБ и РФ, курс на цифровизацию экономики, поддержка IT через ПВТ в Беларуси. Влияние санкций на платёжные сервисы и доступ к зарубежным облакам.</p></div>
+          <div class="pest-card" style="--pest:#10b981"><span class="pest-card__letter">E</span><h5>Экономические</h5><p>Рост зарплат и кадровый дефицит в сменных отраслях подталкивают бизнес к автоматизации. Колебания курсов и инфляция влияют на бюджеты SMB на ПО.</p></div>
+          <div class="pest-card" style="--pest:#14b8a6"><span class="pest-card__letter">S</span><h5>Социальные</h5><p>Руководители привыкают к облачным сервисам, растёт поколение сотрудников, готовых работать через приложения. Язык и близкая культура в РБ и РФ облегчают масштаб.</p></div>
+          <div class="pest-card" style="--pest:#64748b"><span class="pest-card__letter">T</span><h5>Технологические</h5><p>Зрелые облака, мобильные приложения, биометрия и геолокация для учёта смен. Биометрию в РБ и РФ регулируют, но технология доступна и снижает стоимость контроля.</p></div>
+        </div>
+
+        <div class="small-head" style="margin-top:30px">Пять сил Портера</div>
+        <div class="forces-list">
+          <div class="force-row"><div><div class="force-row__name">Угроза новых игроков</div></div><div class="force-row__note">Средняя: порог входа в SaaS невысок, но отраслевая специфика и доверие требуют времени.</div><div class="force-meter"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div></div>
+          <div class="force-row"><div><div class="force-row__name">Рыночная власть поставщиков</div></div><div class="force-row__note">Низкая: облака, платёжные и SMS-провайдеры легко заменить.</div><div class="force-meter"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div></div>
+          <div class="force-row"><div><div class="force-row__name">Рыночная власть покупателей</div></div><div class="force-row__note">Высокая: SMB чувствителен к цене, легко меняет поставщика при неудобстве.</div><div class="force-meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+          <div class="force-row"><div><div class="force-row__name">Угроза заменителей</div></div><div class="force-row__note">Высокая: Excel, мессенджеры и 1С — бесплатная или привычная альтернатива.</div><div class="force-meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+          <div class="force-row"><div><div class="force-row__name">Внутриотраслевая конкуренция</div></div><div class="force-row__note">Высокая: Yaware, TillyPad, 1С, Битрикс24 борются за того же клиента.</div><div class="force-meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+        </div>
+        <p class="note-line">Главные угрозы — заменители и чувствительность клиента к цене. Ответ WorkDo — отраслевые модули и ценность «всё в одном», которую Excel не даёт.</p>
+
+        <div class="small-head" style="margin-top:30px">SWOT-анализ WorkDo</div>
+        <div class="swot-grid">
+          <div class="swot-card swot-card--s"><h5>Сильные стороны</h5><ul><li>Единая платформа «от кадров до финансов»</li><li>Отраслевые модули для сменного персонала</li><li>Облако без ИТ-отдела у клиента</li><li>Позиционирование и понятный бренд</li></ul></div>
+          <div class="swot-card swot-card--w"><h5>Слабые стороны</h5><ul><li>Малый бренд против 1С и Битрикс24</li><li>Зависимость от отраслей с тонкой маржой</li><li>Ограниченный маркетинговый бюджет</li><li>Лимит ресурсов на все модули сразу</li></ul></div>
+          <div class="swot-card swot-card--o"><h5>Возможности</h5><ul><li>Кадровый дефицит ускоряет автоматизацию</li><li>Выход на рынок РФ и масштабирование</li><li>Льготы ПВТ и НДС-преференции</li><li>Партнёрства с бухгалтерами</li></ul></div>
+          <div class="swot-card swot-card--t"><h5>Угрозы</h5><ul><li>Конкуренция крупных игроков</li><li>Регулирование персданных и биометрии</li><li>Экономическая нестабильность в регионе</li><li>Уход кадров из отрасли</li></ul></div>
+        </div>
+
+        <div class="results-panel" style="margin-top:16px">
+          <div class="results-panel__head"><span class="kicker kicker--dark">Выводы</span><h3>Стратегия WorkDo</h3></div>
+          <div class="results-list">
+            <div class="result-item"><span class="result-item__num">1</span><div>Ставка на отраслевую глубину: побеждать в 2–3 отраслях, а не распыляться на всех.</div></div>
+            <div class="result-item"><span class="result-item__num">2</span><div>Партнёрский канал с бухгалтерами и интеграторами — удешевляет привлечение.</div></div>
+            <div class="result-item"><span class="result-item__num">3</span><div>Удержание клиента важнее роста: SaaS живёт на низком оттоке.</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="vigirs">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker">05 / Практическое задание 1</span>
+            <h2>Роль аналитика и типы требований по Вигерсу</h2>
+            <p class="section-head__sub">Конспект по главам 1 и 4 книги «Разработка требований к ПО»: зачем нужен бизнес-аналитик и чем отличаются виды требований.</p>
+          </div>
+          <p class="section-head__note">Вигерс, главы 1 и 4. Примеры — из WorkDo.</p>
+        </div>
+
+        <div class="text-grid">
+          <div class="info-card">
+            <h4>Кто такой бизнес-аналитик</h4>
+            <p>Человек, который переводит потребности бизнеса в понятные команде требования. Он общается с заказчиками, пользователями и разработчиками, а результат — документ, по которому можно проектировать продукт.</p>
+            <p>Вигерс подчёркивает: аналитик — не передатчик, а посредник и переводчик. Если требования собраны плохо, ошибка всплывает на этапе разработки и стоит дорого.</p>
+          </div>
+          <div class="info-card">
+            <h4>Что входит в задачи аналитика</h4>
+            <p>Сбор и анализ потребностей, моделирование процессов, приоритизация требований, ведение переговоров о scope, проверка, что разработчики поняли правильно, сопровождение изменений.</p>
+            <p>Ключевой навык — задавать вопросы: «зачем это нужно бизнесу», «что пользователь делает сейчас вручную», «как мы поймём, что фича удалась».</p>
+          </div>
+        </div>
+
+        <div class="small-head" style="margin-top:30px">Типы требований и их различия</div>
+        <div class="req-grid">
+          <div class="req-card"><span class="req-card__tag">Уровень бизнеса</span><h4>Бизнес-требования</h4><p>Описывают, зачем проект нужен компании и какой результат она хочет получить. Формулируются со стороны заказчика, в терминах бизнес-ценности.</p><div class="req-card__example"><b>WorkDo:</b> «Сократить время на составление графика смен для клининговой компании в 2 раза за счёт автоматического планирования».</div></div>
+          <div class="req-card"><span class="req-card__tag">Уровень пользователя</span><h4>Пользовательские требования</h4><p>Описывают, что пользователь должен делать в системе, чтобы получить свою выгоду. Часто сценарии использования или user stories.</p><div class="req-card__example"><b>WorkDo:</b> «Менеджер должен иметь возможность создавать график на месяц и назначать сотрудников на смены мышкой из списка».</div></div>
+          <div class="req-card"><span class="req-card__tag">Уровень системы</span><h4>Функциональные требования</h4><p>Описывают, что система должна делать: конкретное поведение, входы, выходы, правила обработки. Это основа для разработчика.</p><div class="req-card__example"><b>WorkDo:</b> «При назначении двух смен подряд система предупреждает, если между ними меньше 8 часов отдыха».</div></div>
+          <div class="req-card"><span class="req-card__tag">Качество</span><h4>Нефункциональные требования</h4><p>Описывают, как система должна работать: производительность, безопасность, доступность, удобство, надёжность, совместимость.</p><div class="req-card__example"><b>WorkDo:</b> «Страница графика загружается не дольше 1,5 секунды при 200 сотрудниках; данные хранятся в зашифрованном виде».</div></div>
+          <div class="req-card" style="grid-column:1/-1"><span class="req-card__tag">Переход</span><h4>Переходные требования</h4><p>Описывают, как продукт переносить из одного состояния в другое: миграция данных, обучение, временные ограничения. Часто забывают — и потом получают сломанные процессы.</p><div class="req-card__example"><b>WorkDo:</b> «При переходе с Excel клиент импортирует сотрудников и историю смен через файл; старые данные остаются в архиве на 3 месяца».</div></div>
+        </div>
+
+        <div class="small-head" style="margin-top:30px">Чем типы различаются</div>
+        <div class="table-card">
+          <div class="table-card__bar"><span class="table-card__title">Сравнение типов требований</span><span class="table-card__count">5 типов</span></div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th>Тип</th><th>Кто носитель</th><th>Что описывает</th><th>Пример для WorkDo</th></tr></thead>
+              <tbody>
+                <tr><td class="prof">Бизнес</td><td>Заказчик, владелец процесса</td><td>Зачем, какой бизнес-результат</td><td>Снизить затраты на планирование</td></tr>
+                <tr><td class="prof">Пользовательские</td><td>Роль пользователя</td><td>Что делает пользователь</td><td>Менеджер строит график</td></tr>
+                <tr><td class="prof">Функциональные</td><td>Разработчик</td><td>Что делает система</td><td>Проверка интервала отдыха между сменами</td></tr>
+                <tr><td class="prof">Нефункциональные</td><td>Архитектор, QA</td><td>Как система работает</td><td>Скорость, шифрование, доступность</td></tr>
+                <tr><td class="prof">Переходные</td><td>Аналитик, интегратор</td><td>Как перенести и внедрить</td><td>Импорт из Excel при старте</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="note-line">Главная мысль Вигерса: разные типы требований задают разный уровень детализации. Начинать нужно с бизнес-уровня, а заканчивать функциональными и нефункциональными, иначе проект легко уходит «не туда».</p>
+      </div>
+    </section>
+
+    <section class="section" id="kp">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker">06 / Задание по КП</span>
+            <h2>Коммерческое предложение для WorkDo</h2>
+            <p class="section-head__sub">КП для инвестора и бизнес-партнёра: проблема, решение, выгоды, оффер и призыв. Плюс план доставки с интерактивными элементами.</p>
+          </div>
+          <p class="section-head__note">Адресат — инвестор и партнёр. Цель — партнёрство и инвестиции.</p>
+        </div>
+
+        <div class="kp">
+          <div class="kp__cover">
+            <div class="kp__brand">
+              <img src="./assets/wd-logo.png" alt="" aria-hidden="true" />
+              <span>WorkDo</span>
+            </div>
+            <div class="kp__kicker">Коммерческое предложение · 2026</div>
+            <h3 class="kp__title">Порядок в сменах и деньгах — <span class="gradient-text">в одной системе</span></h3>
+            <div class="kp__meta">
+              <div>Адресат<b>Инвестор / бизнес-партнёр</b></div>
+              <div>Цель<b>Партнёрство и инвестиции</b></div>
+              <div>Продукт<b>SaaS для сменного персонала</b></div>
+              <div>Рынок<b>РФ и Беларусь · SMB</b></div>
+            </div>
+          </div>
+          <div class="kp__body">
+            <div class="kp__main">
+              <h4>Проблема</h4>
+              <p>Охранные, клининговые, сервисные и строительные компании держат смены в Excel, графики — в чатах, а зарплату считают вручную. В итоге переработки не учитываются, зарплата считается с ошибками, а руководитель не видит реальную картину до конца месяца.</p>
+
+              <h4>Решение WorkDo</h4>
+              <p>Облачная платформа, которая собирает кадры, смены и графики, расчёт зарплаты, финансы и аналитику в одной системе. Отраслевые модули учитывают специфику сменного персонала: гибкие графики, надбавки, переработки, авансы.</p>
+
+              <h4>Выгоды</h4>
+              <ul>
+                <li>руководитель видит «от кадров до финансов» в одном окне;</li>
+                <li>меньше ошибок в зарплате и переработках — меньше конфликтов;</li>
+                <li>быстрый старт в облаке, без ИТ-отдела и серверов;</li>
+                <li>прозрачная аналитика для управленческих решений.</li>
+              </ul>
+
+              <h4>Оффер</h4>
+              <p>Для инвестора — доля в растущем SaaS-бизнесе с понятной моделью подписки и повторяющимся доходом. Для партнёра — совместные продажи через бухгалтерские фирмы и интеграторов с реферальным вознаграждением.</p>
+
+              <h4>Призыв</h4>
+              <p>Готовы показать демо и обсудить условия на встрече. Пишите или оставьте заявку на сайте — расскажем, как WorkDo закрывает ваш сценарий со сменами.</p>
+            </div>
+            <div class="kp__side">
+              <h5>Быстрый доступ</h5>
+              <div class="qr">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 132" role="img" aria-label="QR на workdo.ru"><rect width="132" height="132" fill="#ffffff"/><rect x="0.00" y="0.00" width="36.96" height="36.96" fill="#0a0a0a"/><rect x="5.28" y="5.28" width="26.40" height="26.40" fill="#f7f7f7"/><rect x="10.56" y="10.56" width="15.84" height="15.84" fill="#0a0a0a"/><rect x="95.04" y="0.00" width="36.96" height="36.96" fill="#0a0a0a"/><rect x="100.32" y="5.28" width="26.40" height="26.40" fill="#f7f7f7"/><rect x="105.60" y="10.56" width="15.84" height="15.84" fill="#0a0a0a"/><rect x="0.00" y="95.04" width="36.96" height="36.96" fill="#0a0a0a"/><rect x="5.28" y="100.32" width="26.40" height="26.40" fill="#f7f7f7"/><rect x="10.56" y="105.60" width="15.84" height="15.84" fill="#0a0a0a"/><rect x="47.52" y="0.00" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="52.80" y="0.00" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="58.08" y="0.00" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="79.20" y="0.00" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="84.48" y="0.00" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="42.24" y="5.28" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="47.52" y="5.28" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="58.08" y="5.28" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="63.36" y="5.28" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="79.20" y="5.28" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="47.52" y="10.56" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="63.36" y="10.56" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="68.64" y="10.56" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="79.20" y="10.56" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="84.48" y="10.56" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="42.24" y="15.84" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="79.20" y="15.84" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="68.64" y="21.12" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="73.92" y="21.12" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="79.20" y="21.12" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="84.48" y="21.12" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="42.24" y="26.40" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="47.52" y="26.40" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="52.80" y="26.40" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="63.36" y="26.40" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="68.64" y="26.40" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="73.92" y="26.40" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="79.20" y="26.40" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="52.80" y="31.68" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="63.36" y="31.68" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="68.64" y="31.68" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="58.08" y="36.96" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="63.36" y="36.96" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="68.64" y="36.96" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="73.92" y="36.96" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="79.20" y="36.96" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="5.28" y="42.24" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="15.84" y="42.24" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="26.40" y="42.24" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="31.68" y="42.24" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="36.96" y="42.24" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="47.52" y="42.24" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="63.36" y="42.24" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="68.64" y="42.24" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="84.48" y="42.24" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="89.76" y="42.24" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="95.04" y="42.24" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="110.88" y="42.24" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="116.16" y="42.24" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="121.44" y="42.24" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="15.84" y="47.52" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="36.96" y="47.52" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="47.52" y="47.52" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="52.80" y="47.52" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="58.08" y="47.52" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="73.92" y="47.52" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="84.48" y="47.52" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="100.32" y="47.52" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="116.16" y="47.52" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="10.56" y="52.80" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="15.84" y="52.80" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="21.12" y="52.80" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="42.24" y="52.80" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="47.52" y="52.80" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="63.36" y="52.80" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="73.92" y="52.80" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="89.76" y="52.80" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="105.60" y="52.80" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="116.16" y="52.80" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="121.44" y="52.80" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="5.28" y="58.08" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="10.56" y="58.08" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="26.40" y="58.08" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="36.96" y="58.08" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="42.24" y="58.08" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="47.52" y="58.08" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="58.08" y="58.08" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="63.36" y="58.08" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="68.64" y="58.08" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="79.20" y="58.08" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="95.04" y="58.08" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="100.32" y="58.08" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="110.88" y="58.08" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="116.16" y="58.08" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="15.84" y="63.36" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="21.12" y="63.36" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="26.40" y="63.36" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="31.68" y="63.36" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="58.08" y="63.36" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="63.36" y="63.36" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="68.64" y="63.36" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="79.20" y="63.36" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="84.48" y="63.36" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="89.76" y="63.36" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="95.04" y="63.36" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="100.32" y="63.36" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="105.60" y="63.36" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="116.16" y="63.36" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="0.00" y="68.64" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="31.68" y="68.64" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="42.24" y="68.64" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="47.52" y="68.64" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="52.80" y="68.64" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="58.08" y="68.64" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="68.64" y="68.64" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="79.20" y="68.64" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="84.48" y="68.64" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="110.88" y="68.64" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="116.16" y="68.64" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="10.56" y="73.92" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="31.68" y="73.92" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="42.24" y="73.92" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="47.52" y="73.92" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="63.36" y="73.92" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="68.64" y="73.92" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="79.20" y="73.92" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="95.04" y="73.92" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="116.16" y="73.92" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="126.72" y="73.92" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="0.00" y="79.20" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="10.56" y="79.20" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="15.84" y="79.20" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="26.40" y="79.20" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="31.68" y="79.20" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="47.52" y="79.20" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="52.80" y="79.20" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="58.08" y="79.20" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="79.20" y="79.20" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="84.48" y="79.20" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="116.16" y="79.20" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="126.72" y="79.20" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="10.56" y="84.48" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="15.84" y="84.48" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="21.12" y="84.48" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="31.68" y="84.48" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="47.52" y="84.48" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="58.08" y="84.48" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="79.20" y="84.48" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="84.48" y="84.48" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="89.76" y="84.48" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="95.04" y="84.48" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="110.88" y="84.48" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="126.72" y="84.48" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="42.24" y="89.76" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="47.52" y="89.76" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="79.20" y="89.76" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="84.48" y="89.76" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="89.76" y="89.76" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="116.16" y="89.76" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="121.44" y="89.76" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="126.72" y="89.76" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="52.80" y="95.04" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="63.36" y="95.04" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="95.04" y="95.04" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="105.60" y="95.04" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="42.24" y="100.32" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="52.80" y="100.32" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="68.64" y="100.32" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="84.48" y="100.32" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="95.04" y="100.32" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="100.32" y="100.32" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="105.60" y="100.32" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="110.88" y="100.32" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="126.72" y="100.32" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="47.52" y="105.60" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="68.64" y="105.60" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="79.20" y="105.60" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="89.76" y="105.60" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="95.04" y="105.60" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="100.32" y="105.60" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="110.88" y="105.60" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="126.72" y="105.60" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="47.52" y="110.88" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="58.08" y="110.88" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="89.76" y="110.88" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="95.04" y="110.88" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="105.60" y="110.88" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="110.88" y="110.88" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="126.72" y="110.88" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="42.24" y="116.16" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="47.52" y="116.16" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="52.80" y="116.16" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="58.08" y="116.16" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="63.36" y="116.16" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="68.64" y="116.16" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="95.04" y="116.16" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="105.60" y="116.16" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="110.88" y="116.16" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="116.16" y="116.16" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="47.52" y="121.44" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="52.80" y="121.44" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="73.92" y="121.44" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="79.20" y="121.44" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="95.04" y="121.44" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="116.16" y="121.44" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="121.44" y="121.44" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="126.72" y="121.44" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="42.24" y="126.72" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="58.08" y="126.72" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="63.36" y="126.72" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="73.92" y="126.72" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="89.76" y="126.72" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="100.32" y="126.72" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="116.16" y="126.72" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="121.44" y="126.72" width="5.28" height="5.28" fill="#0a0a0a"/><rect x="126.72" y="126.72" width="5.28" height="5.28" fill="#0a0a0a"/></svg>
+                <span>QR на workdo.ru</span>
+              </div>
+              <h5>Цифровые каналы</h5>
+              <div class="channel-pill"><b>Сайт</b> <i>workdo.ru</i></div>
+              <div class="channel-pill"><b>Телеграм</b> <i>@workdo</i></div>
+              <div class="channel-pill"><b>Email поддержки</b> <i>hello@workdo.ru</i></div>
+              <div class="kp__cta" style="margin-top:22px">
+                <a class="btn btn--dark" href="https://www.workdo.ru" target="_blank" rel="noopener">Открыть workdo.ru <span aria-hidden="true">↗</span></a>
+                <a class="btn btn--outline" href="https://www.workdo.ru" target="_blank" rel="noopener">Запросить демо</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="small-head" style="margin-top:30px">План доставки КП</div>
+        <div class="flow">
+          <div class="flow-step"><b>Канал</b><p>Email на финансиста/партнёра через CRM + дубль в мессенджер (Телеграм/WhatsApp) со ссылкой на PDF-версию.</p></div>
+          <div class="flow-step"><b>Сопроводительный текст</b><p>Тема: «WorkDo — порядок в сменах и деньгах для сервисных компаний». Сообщение: «Здравствуйте! Компания X может терять до 10 % в месяц на ошибках в графиках и зарплате. Отправляю короткое КП на 2 минуты — если актуально, покажем демо».</p></div>
+          <div class="flow-step"><b>Отслеживание</b><p>Трекинг открытий по email (пиксель/статус в CRM) и переходов по UTM-ссылке; для PDF — уведомление о просмотре.</p></div>
+          <div class="flow-step"><b>Повторный контакт через 3 дня</b><p>Если нет ответа: «Напоминаю про КП. Добавил короткий кейс по охране — у них отпала ручная сверка зарплаты. Можно ли коротко созвониться на 15 минут?»</p></div>
+        </div>
+        <p class="note-line">Интерактив: кнопки-ссылки ведут на workdo.ru, QR в блочном виде для перехода на сайт с печатной версии КП.</p>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════ WAVE 2 DIVIDER ═══════════════ -->
+    <section class="section section--wave" id="wave2">
+      <div class="container">
+        <div class="wave-band" data-reveal>
+          <span class="kicker">Волна 2 · рынок, финансы, BI</span>
+          <div class="wave-band__grid">
+            <div>
+              <h2>Семь лабораторных и 26 таблиц</h2>
+              <p>Вторая волна — прикладная: TAM/SAM/SOM и конкуренты, воронка с CAC и LTV, финансовая модель с DCF, Qlik-приложение, сравнение BI-платформ, безопасность SaaS и платёжные системы. Экономика сходится: 1 650 клиентов к 2028 году, NPV 3,51 млн BYN, IRR 158,6%.</p>
+              <div class="wave-band__chips">
+                <a class="wave-chip" href="#lab1">07 · Стейкхолдеры и рынок</a>
+                <a class="wave-chip" href="#lab2">08 · Воронка продаж</a>
+                <a class="wave-chip" href="#lab3">09 · Финмодель</a>
+                <a class="wave-chip" href="#lab4">10 · Qlik</a>
+                <a class="wave-chip" href="#lab5">11 · BI-платформы</a>
+                <a class="wave-chip" href="#lab6">12 · Безопасность</a>
+                <a class="wave-chip" href="#lab7">13 · Электронные деньги</a>
+              </div>
+            </div>
+            <div class="wave-band__stats">
+              <div class="wave-stat"><b>7</b><span>лабораторных</span></div>
+              <div class="wave-stat"><b>26</b><span>таблиц</span></div>
+              <div class="wave-stat"><b>2</b><span>XLSX-модели</span></div>
+              <div class="wave-stat"><b>1 650</b><span>клиентов в 2028</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+<!-- ═══════════════ LAB 1 · STAKEHOLDERS & MARKET ═══════════════ -->
+    <section class="section section--tint" id="lab1">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker">07 / Методы оценки стейкхолдеров</span>
+            <h2>Анализ рынка, конкуренты, стейкхолдеры и аватар клиента</h2>
+            <p class="section-head__sub">Разбираю WorkDo по алгоритму «запрос → анализ → стратегия → внедрение → аналитика → выводы». Считаю TAM/SAM/SOM, сравниваю шесть конкурентов и рисую портрет типичного клиента.</p>
+          </div>
+          <p class="section-head__note">Заполненные шаблоны — в файле <b>«WorkDo_Стейкхолдеры_и_Рынок.xlsx»</b> (5 листов).</p>
+        </div>
+<div class="stats-grid" style="margin-bottom:28px"><article class="stat-card" style="--card-accent:#3b82f6;--card-tint:#3b82f618;--card-solid:#3b82f6"><div class="stat-card__icon">◎</div><div class="stat-card__value">200,1</div><div class="stat-card__label">млн BYN — TAM рынка SaaS для сменного персонала (РФ + РБ)</div></article><article class="stat-card" style="--card-accent:#0891b2;--card-tint:#0891b218;--card-solid:#0891b2"><div class="stat-card__icon">◈</div><div class="stat-card__value">65,4</div><div class="stat-card__label">млн BYN — SAM, реально доступный сегмент</div></article><article class="stat-card" style="--card-accent:#10b981;--card-tint:#10b98118;--card-solid:#10b981"><div class="stat-card__icon">⌁</div><div class="stat-card__value">3,58</div><div class="stat-card__label">млн BYN — SOM, цель стартапа на 3 года</div></article><article class="stat-card" style="--card-accent:#0f766e;--card-tint:#0f766e18;--card-solid:#0f766e"><div class="stat-card__icon">✓</div><div class="stat-card__value">44</div><div class="stat-card__label">балла WorkDo в колесе конкурентов (у 1С — 38)</div></article></div>
+        <div class="small-head" style="margin-top:34px">Карта стейкхолдеров — матрица «влияние × интерес»</div>
+        <p class="lead-para">Классификация по Менделоу. Чем выше влияние и интерес — тем плотнее нужно вовлекать стейкхолдера в продукт и коммуникацию. Для WorkDo разделение получилось таким:</p>
+        <div class="matrix">
+          <div class="m-head"></div>
+          <div class="m-head">Интерес низкий</div>
+          <div class="m-head">Интерес высокий</div>
+
+          <div class="m-head">Влияние высокое</div>
+          <div class="m-keep"><b>Держать удовлетворёнными</b>Регуляторы (НБРБ, МНС, ПВТ, Роскомнадзор). Влияют сильно, но в продукт не вовлекаются — нужен комплаенс и прозрачная отчётность.</div>
+          <div class="m-key"><b>Ключевые игроки</b>Клиенты (владельцы агентств), инвесторы, ключевые сотрудники WorkDo. Вовлекаем в CustDev, показываем метрики, держим в курсе роадмапа.</div>
+
+          <div class="m-head">Влияние низкое</div>
+          <div class="m-mono"><b>Мониторить</b>Конкуренты (1С, Битрикс24, Tanda, BambooHR). Следим за ценами и фичами, но в продукт не вовлекаем.</div>
+          <div class="m-info"><b>Информировать</b>Сотрудники клиентов, партнёры-интеграторы, платёжные провайдеры. Нужны мобильный доступ, партнёрская программа, стабильный эквайринг.</div>
+        </div>
+
+        
+<div class="small-head">Ключевые стейкхолдеры WorkDo</div>
+        <div class="table-card">
+          <div class="table-card__bar"><span class="table-card__title">Стейкхолдеры, их влияние и ожидания</span><span class="table-card__count">8 групп</span></div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th>Стейкхолдер</th><th class="c">Влияние</th><th class="c">Интерес</th><th>Стратегия</th><th>Что даёт / чего ждёт</th></tr></thead>
+              <tbody>
+                <tr><td class="prof">Клиенты — владельцы сервисных организаций</td><td class="c">4</td><td class="c">5</td><td>Тесное вовлечение, CustDev</td><td>Платят подписку; ждут экономии времени и прозрачных смен</td></tr>
+                <tr><td class="prof">Сотрудники клиентов (сменный персонал)</td><td class="c">2</td><td class="c">5</td><td>Мобильный доступ, уведомления</td><td>Удобный график, быстрый расчёт зарплаты</td></tr>
+                <tr><td class="prof">Инвесторы</td><td class="c">5</td><td class="c">4</td><td>Регулярная отчётность, метрики</td><td>Рост ARR, unit-экономика, выход</td></tr>
+                <tr><td class="prof">Партнёры-интеграторы, бухгалтеры</td><td class="c">3</td><td class="c">3</td><td>Партнёрская программа, комиссия</td><td>Дополнительный доход от рекомендаций</td></tr>
+                <tr><td class="prof">Регуляторы (НБРБ, МНС, ПВТ)</td><td class="c">4</td><td class="c">2</td><td>Комплаенс, закон о ПДн</td><td>Соблюдение законов о ПДн, налогах</td></tr>
+                <tr><td class="prof">Конкуренты</td><td class="c">3</td><td class="c">3</td><td>Бенчмаркинг фич и цен</td><td>Задают планку рынка</td></tr>
+                <tr><td class="prof">Сотрудники WorkDo</td><td class="c">3</td><td class="c">4</td><td>Мотивация, прозрачность</td><td>Стабильность, развитие продукта</td></tr>
+                <tr><td class="prof">Платёжные провайдеры (ЮKassa, bePaid, ЕРИП)</td><td class="c">3</td><td class="c">3</td><td>Договор эквайринга</td><td>Приём платежей, снижение доли отказов</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="small-head">Анализ рынка — TAM / SAM / SOM тремя способами</div>
+        <p class="lead-para">Считаю объём рынка SaaS-управления сменным персоналом в деньгах. Формула: количество клиентов в год × средний чек в год. Ниже — три подхода, сведённые к одной цифре.</p>
+        <div class="table-card">
+          <div class="table-card__bar"><span class="table-card__title">TAM / SAM / SOM, BYN в год</span><span class="table-card__count">3 способа</span></div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th>Способ</th><th class="num">TAM</th><th class="num">SAM</th><th class="num">SOM</th><th>Логика</th></tr></thead>
+              <tbody>
+                <tr><td class="prof">1. Сверху вниз (доля)</td><td class="num">200 100 000</td><td class="num">64 032 000</td><td class="num">5 002 500</td><td>115k организаций × 145 BYN/мес; SAM 32%, SOM 2,5%</td></tr>
+                <tr><td class="prof">2. База клиентов</td><td class="num">200 100 000</td><td class="num">62 640 000</td><td class="num">3 132 000</td><td>SAM — 36k активных клиентов рынка; SOM — 1800 клиентов за 3 года</td></tr>
+                <tr><td class="prof">3. Wordstat / ресурсы</td><td class="num">200 100 000</td><td class="num">69 600 000</td><td class="num">2 610 000</td><td>Поисковый спрос + наши мощности продаж (1500 клиентов)</td></tr>
+                <tr><td class="prof"><b>Итог (среднее)</b></td><td class="num"><b>200 100 000</b></td><td class="num"><b>65 424 000</b></td><td class="num"><b>3 581 500</b></td><td>Берём среднее по трём способам как опорную цифру</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="note-line">Проверка арифметики: 115 000 × 145 × 12 = 200 100 000 BYN. Это весь рынок «в идеале». Реально доступный кусок (SAM) — сервисные организации с 10–300 сотрудниками и сменным графиком, а стартап на горизонте 3 лет может претендовать на 1,5–2,5% TAM.</p>
+
+        <div class="small-head">Сравнительный анализ конкурентов</div>
+        <p class="lead-para">Оценка 0–5 по десяти значимым критериям. Жирнее всего для ниши сменного персонала — учёт смен, расчёт зарплаты и мобильный доступ сотрудника.</p>
+        <div class="table-card">
+          <div class="table-card__bar"><span class="table-card__title">Колесо баланса конкурентов WorkDo</span><span class="table-card__count">6 конкурентов</span></div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th>Критерий</th><th class="c">WorkDo</th><th class="c">1С:ЗУП</th><th class="c">Битрикс24</th><th class="c">Yaware</th><th class="c">Tanda</th><th class="c">BambooHR</th><th class="c">YouGile/Jira</th></tr></thead>
+              <tbody>
+                <tr><td>Учёт смен / графиков</td><td class="c">5</td><td class="c">4</td><td class="c">4</td><td class="c">3</td><td class="c">5</td><td class="c">4</td><td class="c">3</td></tr>
+                <tr><td>Расчёт зарплаты со сменами</td><td class="c">5</td><td class="c">5</td><td class="c">3</td><td class="c">2</td><td class="c">2</td><td class="c">3</td><td class="c">1</td></tr>
+                <tr><td>Финансы / касса</td><td class="c">5</td><td class="c">4</td><td class="c">2</td><td class="c">1</td><td class="c">1</td><td class="c">1</td><td class="c">1</td></tr>
+                <tr><td>Мобильное приложение сотрудника</td><td class="c">5</td><td class="c">3</td><td class="c">4</td><td class="c">4</td><td class="c">5</td><td class="c">4</td><td class="c">3</td></tr>
+                <tr><td>Цена для малого бизнеса</td><td class="c">5</td><td class="c">2</td><td class="c">4</td><td class="c">3</td><td class="c">2</td><td class="c">3</td><td class="c">4</td></tr>
+                <tr><td>Лёгкость внедрения (без IT-отдела)</td><td class="c">5</td><td class="c">1</td><td class="c">3</td><td class="c">4</td><td class="c">4</td><td class="c">3</td><td class="c">3</td></tr>
+                <tr><td>Интеграции (API, кассы, банки)</td><td class="c">3</td><td class="c">5</td><td class="c">5</td><td class="c">3</td><td class="c">3</td><td class="c">4</td><td class="c">5</td></tr>
+                <tr><td>HR / кадровый учёт</td><td class="c">2</td><td class="c">5</td><td class="c">3</td><td class="c">2</td><td class="c">3</td><td class="c">5</td><td class="c">1</td></tr>
+                <tr><td>Безопасность / ПДн</td><td class="c">4</td><td class="c">4</td><td class="c">4</td><td class="c">4</td><td class="c">4</td><td class="c">5</td><td class="c">4</td></tr>
+                <tr><td>Локализация под РБ/РФ</td><td class="c">5</td><td class="c">5</td><td class="c">5</td><td class="c">2</td><td class="c">1</td><td class="c">1</td><td class="c">3</td></tr>
+                <tr><td class="prof"><b>Сумма баллов</b></td><td class="c"><b>44</b></td><td class="c"><b>38</b></td><td class="c"><b>37</b></td><td class="c"><b>28</b></td><td class="c"><b>30</b></td><td class="c"><b>33</b></td><td class="c"><b>28</b></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="note-line">Вывод: WorkDo выигрывает за счёт связки «смены + зарплата + финансы» и локализации под РБ/РФ. Слабое место — интеграции и HR-модуль, где сильны 1С и BambooHR. Глобальные Tanda и BambooHR плохо подходят по локализации и цене.</p>
+
+        <div class="small-head">SWOT WorkDo</div>
+        <div class="swot-grid">
+          <div class="swot-card swot-card--s"><h5>S · Сильные стороны</h5><ul><li>Фокус на сменном персонале, а не «на всех»</li><li>Смены, зарплата и финансы в одном окне</li><li>Быстрый запуск без IT-отдела</li><li>Локализация под РФ и Беларусь</li></ul></div>
+          <div class="swot-card swot-card--w"><h5>W · Слабые стороны</h5><ul><li>Молодой бренд, мало отзывов</li><li>Меньше интеграций, чем у 1С/Битрикс24</li><li>Ограниченный HR-модуль</li></ul></div>
+          <div class="swot-card swot-card--o"><h5>O · Возможности</h5><ul><li>Дефицит кадров → рост агентств</li><li>Регулирование ПДн → спрос на защищённые решения</li><li>Приём через ЕРИП и СБП</li></ul></div>
+          <div class="swot-card swot-card--t"><h5>T · Угрозы</h5><ul><li>Демпинг крупных игроков</li><li>Рост комплаенс-требований</li><li>Кибератаки на SaaS</li><li>Макроэкономическая нестабильность</li></ul></div>
+        </div>
+
+        <div class="small-head">Аватар клиента и бизнес-процесс</div>
+        <div class="avatar-grid">
+          <div class="avatar-card">
+            <h4>Портрет клиента 1 — «охранное агентство»</h4>
+            <div class="av-role">Типичный плательщик тарифа «Бизнес»</div>
+            <dl>
+              <dt>Сфера деятельности</dt><dd>Охранные услуги, частная охрана объектов</dd>
+              <dt>Средний объём выручки</dt><dd>≈ 1,2–1,8 млн BYN в год</dd>
+              <dt>Среднесписочная численность</dt><dd>25 сотрудников (охранники, сменные)</dd>
+              <dt>Доход владельца</dt><dd>≈ 4–6 тыс. BYN/мес</dd>
+              <dt>Триггер поиска</dt><dd>Очередная ошибка в зарплате за ночные смены или спор с охранником из-за графика</dd>
+              <dt>Что общего у сегмента</dt><dd>8–15 объектов, смены 2/2 и сутки, путаница в табеле, Excel + бумажные журналы</dd>
+              <dt>Боль</dt><dd>Руководитель тратит 10+ часов в месяц на графики и пересчёты</dd>
+              <dt>Критерий выбора</dt><dd>Понятный интерфейс на телефоне у охранника и корректный расчёт ночных/праздничных</dd>
+            </dl>
+          </div>
+          <div class="avatar-card">
+            <h4>Портрет клиента 2 — «клининговая компания»</h4>
+            <div class="av-role">Тариф «Бизнес+» / «Корпорация»</div>
+            <dl>
+              <dt>Сфера деятельности</dt><dd>Профессиональная уборка (офисы, ТЦ, аутсорс)</dd>
+              <dt>Средний объём выручки</dt><dd>≈ 2,5–4 млн BYN в год</dd>
+              <dt>Среднесписочная численность</dt><dd>50–150 клинеров, часть на подряде</dd>
+              <dt>Доход владельца</dt><dd>≈ 6–9 тыс. BYN/мес</dd>
+              <dt>Триггер поиска</dt><dd>Сезонный набор, много коротких выездов по адресам, ручные сводки</dd>
+              <dt>Что общего у сегмента</dt><dd>Мобильные выезды, чаевые/премии, споры по объёму работ</dd>
+              <dt>Боль</dt><dd>Нет мобильного учёта выездов, сводки собираются вручную</dd>
+              <dt>Критерий выбора</dt><dd>Отметка на объекте с телефона и автоматический расчёт зарплаты</dd>
+            </dl>
+          </div>
+        </div>
+
+        <div class="small-head">Бизнес-процесс взаимодействия клиента с WorkDo (BPMN-логика)</div>
+        <div class="flow">
+          <div class="flow-step"><b>1 · Триггер</b><p>Владелец агентства понимает, что Excel и бумажный табель больше не тянут: ошибки в зарплате, потерянные смены.</p></div>
+          <div class="flow-step"><b>2 · Поиск</b><p>Ищет «программа для графика смен охраны» — попадает на сайт WorkDo через контент или рекомендацию бухгалтера.</p></div>
+          <div class="flow-step"><b>3 · Триал</b><p>Регистрируется, 14 дней бесплатно. Импортирует сотрудников и объекты из Excel-файла.</p></div>
+          <div class="flow-step"><b>4 · Настройка</b><p>Задаёт правила смен, коэффициенты ночных/праздничных, тарифы. Менеджер проходит быстрый онбординг.</p></div>
+          <div class="flow-step"><b>5 · Работа</b><p>Ежедневно строит графики, охранники отмечаются на объектах с телефона, система считает часы.</p></div>
+          <div class="flow-step"><b>6 · Оплата труда</b><p>В конце месяца одним кликом формируется табель и расчёт зарплаты с учётом всех коэффициентов.</p></div>
+          <div class="flow-step"><b>7 · Финансы</b><p>Касса, счета, оплата клиентов агентства — всё в одном модуле. Владелец видит маржу по объектам.</p></div>
+          <div class="flow-step"><b>8 · Оплата подписки</b><p>Продление по карте/ЕРИП, апсейл на старший тариф при росте штата. Retention-звонок менеджера.</p></div>
+        </div>
+
+        <div class="tag-grid">
+          <span class="tag">TAM 200,1 млн BYN</span>
+          <span class="tag">SAM ≈ 65,4 млн BYN</span>
+          <span class="tag">SOM ≈ 3,6 млн BYN</span>
+          <span class="tag">6 конкурентов</span>
+          <span class="tag">8 групп стейкхолдеров</span>
+          <span class="tag">2 аватара клиента</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ LAB 2 · SALES FUNNEL ═══════════════ -->
+    <section class="section" id="lab2">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker">08 / Продвижение и воронка продаж</span>
+            <h2>Каналы продвижения, воронка и юнит-экономика привлечения</h2>
+            <p class="section-head__sub">Как WorkDo находит клиента: от показа рекламы до оплаты подписки и удержания. Считаю конверсии по этапам, CAC, LTV и ROMI воронки, планирую бюджеты по каналам.</p>
+          </div>
+          <p class="section-head__note">Тема «Разработка воронки продаж». Сквозной продукт — WorkDo.</p>
+        </div>
+
+        <div class="stats-grid" style="margin-bottom:28px"><article class="stat-card" style="--card-accent:#3b82f6;--card-tint:#3b82f618;--card-solid:#3b82f6"><div class="stat-card__icon">↗</div><div class="stat-card__value">0,0075%</div><div class="stat-card__label">сквозная конверсия «показ → оплата»</div></article><article class="stat-card" style="--card-accent:#0891b2;--card-tint:#0891b218;--card-solid:#0891b2"><div class="stat-card__icon">◎</div><div class="stat-card__value">278</div><div class="stat-card__label">BYN — CAC (blended, модельный месяц)</div></article><article class="stat-card" style="--card-accent:#10b981;--card-tint:#10b98118;--card-solid:#10b981"><div class="stat-card__icon">★</div><div class="stat-card__value">10 552</div><div class="stat-card__label">BYN — LTV с валовой маржой 93,8%</div></article><article class="stat-card" style="--card-accent:#0f766e;--card-tint:#0f766e18;--card-solid:#0f766e"><div class="stat-card__icon">✓</div><div class="stat-card__value">38×</div><div class="stat-card__label">LTV / CAC при churn 2% и сроке жизни 50 мес.</div></article></div>
+<div class="small-head">Каналы продвижения WorkDo</div>
+        <div class="table-card">
+          <div class="table-card__bar"><span class="table-card__title">Каналы и их роль в воронке</span><span class="table-card__count">5 каналов</span></div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th>Канал</th><th>Что делаем</th><th>Этап воронки</th><th class="num">Доля бюджета</th><th class="num">Ожидаемый CAC</th></tr></thead>
+              <tbody>
+                <tr><td class="prof">Контент / SEO</td><td>Статьи «как составить график смен охраны», шаблоны табеля, кейсы клиентов, YouTube-разборы</td><td>Осознание → лид</td><td class="num">25%</td><td class="num">≈ 410 BYN</td></tr>
+                <tr><td class="prof">Performance (таргет, контекст)</td><td>Яндекс.Директ, Google Ads по запросам «программа для смен», ретаргет на посетителей сайта</td><td>Лид → триал</td><td class="num">35%</td><td class="num">≈ 640 BYN</td></tr>
+                <tr><td class="prof">Партнёрства</td><td>Бухгалтеры, интеграторы 1С, ассоциации охранных/клининговых компаний, реферальная программа</td><td>SQL → оплата</td><td class="num">20%</td><td class="num">≈ 310 BYN</td></tr>
+                <tr><td class="prof">Outbound (продажи)</td><td>Холодные звонки и письма по базе агентств, LinkedIn/Telegram, демо по запросу</td><td>MQL → SQL → демо</td><td class="num">15%</td><td class="num">≈ 780 BYN</td></tr>
+                <tr><td class="prof">Email / мессенджеры</td><td>Онбординг-цепочки, письма про неактивные триалы, напоминания об оплате</td><td>Триал → оплата, retention</td><td class="num">5%</td><td class="num">≈ 220 BYN</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="small-head">Воронка продаж WorkDo — этапы и конверсии</div>
+        <p class="lead-para">Модельный месяц при бюджете маркетинга ≈ 25 тыс. BYN. Цифры — реалистичный пример для нишевого B2B SaaS, а не «средняя температура по рынку».</p>
+        <div class="table-card">
+          <div class="table-card__bar"><span class="table-card__title">Воронка: от показа до удержания</span><span class="table-card__count">10 этапов</span></div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th>Этап</th><th>Что происходит</th><th class="num">Кол-во</th><th class="num">Конверсия шага</th><th class="num">Метрика</th></tr></thead>
+              <tbody>
+                <tr><td class="prof">Показы рекламы</td><td>Таргет и контекст видят владельцы сервисных организаций</td><td class="num">1 200 000</td><td class="num">—</td><td class="num">CPM</td></tr>
+                <tr><td class="prof">Клики на сайт</td><td>Переход по объявлению</td><td class="num">48 000</td><td class="num">4,0%</td><td class="num">CTR</td></tr>
+                <tr><td class="prof">Лиды</td><td>Заявка или регистрация на триал</td><td class="num">2 400</td><td class="num">5,0%</td><td class="num">CR лида</td></tr>
+                <tr><td class="prof">MQL</td><td>Профиль подходит: есть сменный персонал 10+ чел.</td><td class="num">1 200</td><td class="num">50,0%</td><td class="num">Квал. лида</td></tr>
+                <tr><td class="prof">SQL</td><td>Квалифицирован менеджером, есть потребность и бюджет</td><td class="num">480</td><td class="num">40,0%</td><td class="num">MQL→SQL</td></tr>
+                <tr><td class="prof">Демо</td><td>Показали продукт на реальном примере клиента</td><td class="num">300</td><td class="num">62,5%</td><td class="num">Show-rate</td></tr>
+                <tr><td class="prof">Триал</td><td>Активировали 14-дневный доступ, импортировали данные</td><td class="num">180</td><td class="num">60,0%</td><td class="num">Trial rate</td></tr>
+                <tr><td class="prof">Оплата (новая подписка)</td><td>Купили тариф после триала</td><td class="num">90</td><td class="num">50,0%</td><td class="num">Trial→Paid</td></tr>
+                <tr><td class="prof">Retention 12 мес.</td><td>Остались клиентами через год</td><td class="num">63</td><td class="num">70,0%</td><td class="num">Retention</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="note-line">Сквозная конверсия «показ → оплата» = 90 / 1 200 000 = 0,0075%. Звучит скромно, но при ARPU 225 BYN/мес и низком CAC каждая подписка окупается за 2–3 месяца.</p>
+
+        <div class="small-head">Юнит-экономика воронки</div>
+        <div class="text-grid">
+          <div class="calc-block">
+            <div class="calc-block__head"><h4>Расчёт CAC, LTV, ROMI</h4><span class="mini-badge">месяц</span></div>
+            <div class="calc-block__body">
+              <table class="calc-table">
+                <tr><td class="calc-label">Бюджет S&M за месяц</td><td>25 000 BYN</td></tr>
+                <tr><td class="calc-label">Новых клиентов</td><td>90</td></tr>
+                <tr><td class="calc-label">CAC (blended) = 25 000 / 90</td><td>≈ 278 BYN</td></tr>
+                <tr><td class="calc-label">ARPU</td><td>225 BYN/мес</td></tr>
+                <tr><td class="calc-label">Валовая маржа</td><td>93,8%</td></tr>
+                <tr><td class="calc-label">Churn месячный</td><td>2,0%</td></tr>
+                <tr class="calc-sub"><td>Срок жизни = 1 / 0,02</td><td>50 мес</td></tr>
+                <tr class="calc-sub"><td>LTV с маржой = 225 × 0,938 × 50</td><td>≈ 10 552 BYN</td></tr>
+                <tr class="calc-total"><td>LTV / CAC</td><td>≈ 38×</td></tr>
+              </table>
+              <div class="verdict"><span class="badge-ok">healthy</span><div>ROMI = (10 552 − 278) / 278 ≈ <b>3695%</b>. Для SaaS норма LTV/CAC ≥ 3, у нас — с запасом.</div></div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel__head"><div><span class="kicker">Bar chart</span><h3>Конверсии по этапам воронки</h3></div></div>
+            <div class="chart-bars">
+              <div class="cb-row"><span>CTR (показ→клик)</span><div class="cb-track"><div class="cb-fill" style="width:4%"></div></div><span class="cb-val">4,0%</span></div>
+              <div class="cb-row"><span>Сайт → лид</span><div class="cb-track"><div class="cb-fill" style="width:5%"></div></div><span class="cb-val">5,0%</span></div>
+              <div class="cb-row"><span>Лид → MQL</span><div class="cb-track"><div class="cb-fill" style="width:50%"></div></div><span class="cb-val">50,0%</span></div>
+              <div class="cb-row"><span>MQL → SQL</span><div class="cb-track"><div class="cb-fill" style="width:40%"></div></div><span class="cb-val">40,0%</span></div>
+              <div class="cb-row"><span>SQL → демо</span><div class="cb-track"><div class="cb-fill" style="width:62.5%"></div></div><span class="cb-val">62,5%</span></div>
+              <div class="cb-row"><span>Демо → триал</span><div class="cb-track"><div class="cb-fill" style="width:60%"></div></div><span class="cb-val">60,0%</span></div>
+              <div class="cb-row"><span>Триал → оплата</span><div class="cb-track"><div class="cb-fill" style="width:50%"></div></div><span class="cb-val">50,0%</span></div>
+              <div class="cb-row"><span>Retention 12 мес.</span><div class="cb-track"><div class="cb-fill" style="width:70%"></div></div><span class="cb-val">70,0%</span></div>
+            </div>
+            <p class="note-line">Слабое звено — «сайт → лид» (5%) и «триал → оплата» (50%). Именно туда стоит вкладывать A/B-тесты и работу с онбордингом.</p>
+          </div>
+        </div>
+
+        <div class="small-head">План продвижения с бюджетами (год 2027)</div>
+        <div class="table-card">
+          <div class="table-card__bar"><span class="table-card__title">Бюджет S&M 300 000 BYN — распределение</span><span class="table-card__count">5 каналов</span></div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th>Канал</th><th class="num">Бюджет, BYN</th><th class="num">Доля</th><th class="num">Ожидаемые лиды</th><th class="num">Ожидаемые оплаты</th><th class="num">CAC, BYN</th></tr></thead>
+              <tbody>
+                <tr><td class="prof">Performance (таргет, контекст)</td><td class="num">105 000</td><td class="num">35%</td><td class="num">1 050</td><td class="num">164</td><td class="num">≈ 640</td></tr>
+                <tr><td class="prof">Контент / SEO</td><td class="num">75 000</td><td class="num">25%</td><td class="num">900</td><td class="num">183</td><td class="num">≈ 410</td></tr>
+                <tr><td class="prof">Партнёрства</td><td class="num">60 000</td><td class="num">20%</td><td class="num">300</td><td class="num">194</td><td class="num">≈ 310</td></tr>
+                <tr><td class="prof">Outbound</td><td class="num">45 000</td><td class="num">15%</td><td class="num">450</td><td class="num">58</td><td class="num">≈ 780</td></tr>
+                <tr><td class="prof">Email / мессенджеры</td><td class="num">15 000</td><td class="num">5%</td><td class="num">150</td><td class="num">68</td><td class="num">≈ 220</td></tr>
+                <tr><td class="prof"><b>Итого</b></td><td class="num"><b>300 000</b></td><td class="num"><b>100%</b></td><td class="num"><b>2 850</b></td><td class="num"><b>667</b></td><td class="num"><b>≈ 450</b></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="note-line">Проверка: 667 новых клиентов × 450 BYN ≈ 300 000 BYN. При LTV ≈ 10 500 BYN даже CAC 780 BYN (outbound) окупается за 4 месяца — канал держим, но приоритет отдаём партнёрствам и контенту, где CAC ниже.</p>
+      </div>
+    </section>
+
+    <!-- ═══════════════ LAB 3 · FINANCIAL MODEL ═══════════════ -->
+    <section class="section section--tint" id="lab3">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker">09 / Технология финансового анализа</span>
+            <h2>Финансовая модель WorkDo с дисконтированием</h2>
+            <p class="section-head__sub">P&amp;L на три года, денежный поток, юнит-экономика, точка безубыточности и NPV/IRR с дисконтированием. Ниже — ключевые таблицы и выводы, полные формулы — в XLSX.</p>
+          </div>
+          <p class="section-head__note">Модель: <b>«WorkDo_Финмодель.xlsx»</b> (5 листов с формулами).</p>
+        </div>
+<div class="stats-grid" style="margin-bottom:28px"><article class="stat-card" style="--card-accent:#3b82f6;--card-tint:#3b82f618;--card-solid:#3b82f6"><div class="stat-card__icon">∑</div><div class="stat-card__value">4,17</div><div class="stat-card__label">млн BYN — выручка 2028 года</div></article><article class="stat-card" style="--card-accent:#0891b2;--card-tint:#0891b218;--card-solid:#0891b2"><div class="stat-card__icon">%</div><div class="stat-card__value">34,5%</div><div class="stat-card__label">чистая рентабельность 2028 года</div></article><article class="stat-card" style="--card-accent:#10b981;--card-tint:#10b98118;--card-solid:#10b981"><div class="stat-card__icon">◈</div><div class="stat-card__value">3,51</div><div class="stat-card__label">млн BYN — NPV при WACC 30%</div></article><article class="stat-card" style="--card-accent:#0f766e;--card-tint:#0f766e18;--card-solid:#0f766e"><div class="stat-card__icon">↗</div><div class="stat-card__value">158,6%</div><div class="stat-card__label">IRR — внутренняя норма доходности</div></article></div>
+
+        <div class="panel panel--wide" style="margin-top:0;margin-bottom:26px" data-reveal>
+          <div class="panel__head">
+            <div><span class="kicker kicker--dark">Диаграмма</span><h3>Выручка и чистая прибыль, 2026–2028</h3></div>
+            <span class="mini-badge">BYN</span>
+          </div>
+          <div class="chart chart--bars">
+            <div class="bar-row"><span class="bar-row__label">Выручка 2026</span><div class="bar-track"><i class="bar-fill" style="--w:15.3%"></i></div><span class="bar-row__value">637,2 тыс.</span></div>
+            <div class="bar-row"><span class="bar-row__label">Выручка 2027</span><div class="bar-track"><i class="bar-fill" style="--w:47.3%"></i></div><span class="bar-row__value">1,97 млн</span></div>
+            <div class="bar-row"><span class="bar-row__label">Выручка 2028</span><div class="bar-track"><i class="bar-fill" style="--w:100%"></i></div><span class="bar-row__value">4,17 млн</span></div>
+            <div class="bar-row"><span class="bar-row__label">Чистая прибыль 2026</span><div class="bar-track"><i class="bar-fill" style="--w:4.5%;--bar-grad:linear-gradient(90deg,#ef4444,#f87171)"></i></div><span class="bar-row__value">−189,6 тыс.</span></div>
+            <div class="bar-row"><span class="bar-row__label">Чистая прибыль 2027</span><div class="bar-track"><i class="bar-fill" style="--w:7.7%"></i></div><span class="bar-row__value">322,3 тыс.</span></div>
+            <div class="bar-row"><span class="bar-row__label">Чистая прибыль 2028</span><div class="bar-track"><i class="bar-fill" style="--w:34.5%"></i></div><span class="bar-row__value">1,44 млн</span></div>
+          </div>
+          <p class="note-line" style="margin-top:16px">Первый год — инвестиционный: убыток 189,6 тыс. BYN покрывается взносом учредителя. С 2027 года проект прибыльный, к 2028 чистая рентабельность достигает 34,5%.</p>
+        </div>
+<div class="small-head">P&amp;L на 3 года (BYN)</div>
+        <div class="table-card">
+          <div class="table-card__bar"><span class="table-card__title">Отчёт о прибылях и убытках, 2026–2028</span><span class="table-card__count">УСН 5%</span></div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th>Показатель</th><th class="num">2026</th><th class="num">2027</th><th class="num">2028</th></tr></thead>
+              <tbody>
+                <tr><td>Клиентов на конец года</td><td class="num">360</td><td class="num">900</td><td class="num">1 650</td></tr>
+                <tr><td>ARPU, BYN/мес</td><td class="num">210</td><td class="num">225</td><td class="num">240</td></tr>
+                <tr><td>Выручка подписки</td><td class="num">529 200</td><td class="num">1 701 000</td><td class="num">3 672 000</td></tr>
+                <tr><td>Выручка внедрения/настройки</td><td class="num">108 000</td><td class="num">270 000</td><td class="num">495 000</td></tr>
+                <tr><td class="prof"><b>ИТОГО выручка</b></td><td class="num"><b>637 200</b></td><td class="num"><b>1 971 000</b></td><td class="num"><b>4 167 000</b></td></tr>
+                <tr><td>Переменные (хостинг 4% + эквайринг 2,2%)</td><td class="num">39 506</td><td class="num">122 202</td><td class="num">258 354</td></tr>
+                <tr><td>ФОТ (ЗП команды)</td><td class="num">380 000</td><td class="num">760 000</td><td class="num">1 250 000</td></tr>
+                <tr><td>ФСЗН 34% + Белгосстрах 0,6%</td><td class="num">131 480</td><td class="num">262 960</td><td class="num">432 500</td></tr>
+                <tr><td>Маркетинг / S&amp;M</td><td class="num">160 000</td><td class="num">300 000</td><td class="num">450 000</td></tr>
+                <tr><td>Прочие админ</td><td class="num">84 000</td><td class="num">105 000</td><td class="num">130 000</td></tr>
+                <tr><td class="prof"><b>ИТОГО расходы</b></td><td class="num"><b>794 986</b></td><td class="num"><b>1 550 162</b></td><td class="num"><b>2 520 854</b></td></tr>
+                <tr><td>Прибыль до налога (EBT)</td><td class="num">−157 786</td><td class="num">420 838</td><td class="num">1 646 146</td></tr>
+                <tr><td>УСН 5%</td><td class="num">31 860</td><td class="num">98 550</td><td class="num">208 350</td></tr>
+                <tr><td class="prof"><b>ЧИСТАЯ ПРИБЫЛЬ</b></td><td class="num"><b>−189 646</b></td><td class="num"><b>322 288</b></td><td class="num"><b>1 437 796</b></td></tr>
+                <tr><td>Рентабельность по чистой прибыли</td><td class="num">−29,8%</td><td class="num">16,4%</td><td class="num">34,5%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="note-line">Ставки на 2026: УСН 5% (без НДС), ФСЗН работодателя 34%, Белгосстрах 0,6%. Первый год — инвестиционный, убыток покрывается взносом учредителя (150 тыс. BYN). Выход в прибыль — 2027 г.</p>
+
+        <div class="small-head">Юнит-экономика подписки</div>
+        <div class="text-grid">
+          <div class="calc-block">
+            <div class="calc-block__head"><h4>Ключевые метрики SaaS</h4><span class="mini-badge">2027</span></div>
+            <div class="calc-block__body">
+              <table class="calc-table">
+                <tr><td class="calc-label">ARPU</td><td>225 BYN/мес</td></tr>
+                <tr><td class="calc-label">Валовая маржа</td><td>93,8%</td></tr>
+                <tr><td class="calc-label">Churn месячный</td><td>2,0%</td></tr>
+                <tr><td class="calc-label">Срок жизни клиента</td><td>50 мес</td></tr>
+                <tr><td class="calc-label">LTV (с маржой)</td><td>10 552 BYN</td></tr>
+                <tr><td class="calc-label">CAC (2027)</td><td>≈ 556 BYN</td></tr>
+                <tr class="calc-total"><td>CAC payback</td><td>2,6 мес</td></tr>
+              </table>
+              <div class="verdict"><span class="badge-ok">LTV/CAC ≈ 19</span><div>Экономика подписки здоровая: клиент возвращает вложенное в привлечение почти 19 раз.</div></div>
+            </div>
+          </div>
+          <div class="calc-block">
+            <div class="calc-block__head"><h4>Точка безубыточности (2027)</h4><span class="mini-badge">BEP</span></div>
+            <div class="calc-block__body">
+              <table class="calc-table">
+                <tr><td class="calc-label">Постоянные затраты года</td><td>1 427 960 BYN</td></tr>
+                <tr><td class="calc-label">Переменные на клиента/год</td><td>≈ 245 BYN</td></tr>
+                <tr><td class="calc-label">Маржинальный доход на клиента/год</td><td>≈ 2 455 BYN</td></tr>
+                <tr class="calc-total"><td>Клиентов для безубыточности</td><td>582</td></tr>
+                <tr class="calc-sub"><td>Выручка в точке безубыточности</td><td>≈ 1,57 млн BYN</td></tr>
+              </table>
+              <div class="verdict"><span class="badge-ok">2027: 900 клиентов &gt; 582</span><div>При плане 900 клиентов WorkDo проходит точку безубыточности в 2027 г.</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="small-head">Дисконтирование: NPV и IRR</div>
+        <div class="table-card">
+          <div class="table-card__bar"><span class="table-card__title">DCF-анализ при WACC 30%, g = 5%</span><span class="table-card__count">3 года + терминальная стоимость</span></div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th>Год</th><th class="num">t</th><th class="num">FCF, BYN</th><th class="num">Коэф. дисконт.</th><th class="num">Дисконт. FCF</th><th class="num">Накопленный</th></tr></thead>
+              <tbody>
+                <tr><td>2026</td><td class="num">0</td><td class="num">−189 646</td><td class="num">1,000</td><td class="num">−189 646</td><td class="num">−189 646</td></tr>
+                <tr><td>2027</td><td class="num">1</td><td class="num">322 288</td><td class="num">0,769</td><td class="num">247 914</td><td class="num">58 268</td></tr>
+                <tr><td>2028</td><td class="num">2</td><td class="num">1 437 796</td><td class="num">0,592</td><td class="num">850 767</td><td class="num">909 035</td></tr>
+                <tr><td>Терминальная стоимость</td><td class="num">3</td><td class="num">6 038 743</td><td class="num">0,455</td><td class="num">2 748 631</td><td class="num">3 657 666</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="text-grid" style="margin-top:16px">
+          <div class="info-card"><div class="info-card__num">NPV</div><h4>≈ 3,51 млн BYN</h4><p>PV потоков (909 тыс.) + дисконтированная терминальная стоимость (2 749 тыс.) − инвестиции 150 тыс. Положительна при ставке 30%.</p></div>
+          <div class="info-card"><div class="info-card__num">IRR</div><h4>≈ 158,6%</h4><p>Внутренняя норма доходности многократно выше WACC 30% — проект привлекателен для инвестора даже при жёсткой ставке.</p></div>
+        </div>
+        <p class="note-line">FCF в модели принят близким к чистой прибыли (рабочий капитал SaaS невелик — оплата предоплатой). Терминальная стоимость — по модели Гордона с ростом 5%.</p>
+      </div>
+    </section>
+
+    <!-- ═══════════════ LAB 4 · QLIK / BI ═══════════════ -->
+    <section class="section" id="lab4">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker">10 / Бизнес-анализ (Qlik)</span>
+            <h2>BI-приложение «Анализ продаж»: требования, вопросы, KPI</h2>
+            <p class="section-head__sub">Разбираю ТЗ на аналитическое приложение Qlik Sense, показываю, как работает библиотека вопросов для сбора требований, и переношу методику анализа продаж на кейс WorkDo.</p>
+          </div>
+          <p class="section-head__note">Файлы: «Анализ продаж и рекламных кампаний», «Библиотека с вопросами», «Предзаказ_Анализ продаж».</p>
+        </div>
+
+        <div class="stats-grid" style="margin-bottom:28px"><article class="stat-card" style="--card-accent:#3b82f6;--card-tint:#3b82f618;--card-solid:#3b82f6"><div class="stat-card__icon">▦</div><div class="stat-card__value">8</div><div class="stat-card__label">KPI на дашбордах Qlik-приложения</div></article><article class="stat-card" style="--card-accent:#0891b2;--card-tint:#0891b218;--card-solid:#0891b2"><div class="stat-card__icon">?</div><div class="stat-card__value">6</div><div class="stat-card__label">блоков библиотеки вопросов для сбора требований</div></article><article class="stat-card" style="--card-accent:#10b981;--card-tint:#10b98118;--card-solid:#10b981"><div class="stat-card__icon">≋</div><div class="stat-card__value">40 тыс.</div><div class="stat-card__label">платежей в месяц в биллинге WorkDo</div></article><article class="stat-card" style="--card-accent:#0f766e;--card-tint:#0f766e18;--card-solid:#0f766e"><div class="stat-card__icon">⌘</div><div class="stat-card__value">200 тыс.</div><div class="stat-card__label">событий смен в месяц обрабатывает BI</div></article></div>
+<div class="small-head">Что требует ТЗ от BI-системы</div>
+        <div class="table-card">
+          <div class="table-card__bar"><span class="table-card__title">Требования к аналитическому приложению</span><span class="table-card__count">по ТЗ Qlik Sense</span></div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th>Группа</th><th>Требование из ТЗ</th><th>Как реализуется в Qlik</th></tr></thead>
+              <tbody>
+                <tr><td class="prof">Источники данных</td><td>1С (MSSQL), сайт/Bitrix, Google Ads, Yandex Direct, Google Analytics, FB, Excel</td><td>Коннекторы ODBC/REST, скрипт загрузки, ассоциативная модель</td></tr>
+                <tr><td class="prof">Аналитические разрезы</td><td>Время (год/квартал/месяц/неделя), товар, клиент, канал, регион, менеджер</td><td>Измерения (dimensions) + календарь</td></tr>
+                <tr><td class="prof">Показатели</td><td>Продажи, маржа, средний чек, кол-во клиентов/заказов, % выполнения плана</td><td>Выражения (measures) с агрегацией</td></tr>
+                <tr><td class="prof">Аналитика</td><td>ABC-XYZ, LFL, план/факт, что-если, геоаналитика</td><td>Листы приложения + расширения</td></tr>
+                <tr><td class="prof">Пользователи</td><td>Аналитики, руководители, менеджеры по продажам</td><td>Права доступа, потоковые отчёты</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="small-head">Библиотека вопросов — пример для WorkDo</div>
+        <p class="lead-para">Библиотека вопросов — это опросник, по которому аналитик вытаскивает требования. Ниже — по одному вопросу из ключевых блоков и предполагаемый ответ условного заказчика WorkDo.</p>
+        <div class="table-card">
+          <div class="table-card__bar"><span class="table-card__title">Вопрос → ответ → вывод для BI</span><span class="table-card__count">6 блоков</span></div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th>Блок</th><th>Вопрос аналитика</th><th>Ответ заказчика (WorkDo)</th><th>Что это даёт BI</th></tr></thead>
+              <tbody>
+                <tr><td class="prof">Технические</td><td>С какой учётной системой работаете?</td><td>Биллинг на PostgreSQL + CRM Битрикс24</td><td>Прямое подключение к БД, API к CRM</td></tr>
+                <tr><td class="prof">Общие</td><td>Какое количество строк транзакций в месяц?</td><td>≈ 40 тыс. платежей + 200 тыс. событий смен</td><td>Данные в памяти Qlik, обновление ночью</td></tr>
+                <tr><td class="prof">Продажи</td><td>Какие разрезы нужны для анализа выручки?</td><td>Тариф, отрасль клиента, регион, канал, кол-во сотрудников клиента</td><td>Дименсии по подпискам и сегментам</td></tr>
+                <tr><td class="prof">Финансы</td><td>Как считаете маржу и ARR?</td><td>ARR = активные подписки × цена; маржа после хостинга и эквайринга</td><td>Метрики ARR, MRR, gross margin</td></tr>
+                <tr><td class="prof">Сквозная аналитика</td><td>Как связываете рекламу и оплату?</td><td>UTM-метки → лид в CRM → подписка в биллинге</td><td>Склейка по UTM и customer_id</td></tr>
+                <tr><td class="prof">Активность</td><td>Нужен ли анализ новых/потерявшихся клиентов?</td><td>Да, критично для отдела удержания</td><td>Когорты, churn, reactivation</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="small-head">Вкладки Qlik-приложения для WorkDo</div>
+        <div class="text-grid text-grid--3">
+          <div class="info-card"><h4>KPI и отборы</h4><p>Общая выручка, ARR, новых клиентов, churn. Глобальные фильтры по периоду, отрасли, тарифу, региону.</p></div>
+          <div class="info-card"><h4>План / Факт</h4><p>Выполнение плана продаж по менеджерам и месяцам, линия 100%, прогноз до конца года.</p></div>
+          <div class="info-card"><h4>LFL и когорты</h4><p>Сравнение выручки год к году по активным клиентам, retention по когортам регистрации.</p></div>
+          <div class="info-card"><h4>ABC-XYZ</h4><p>Классификация клиентов по вкладу в выручку и стабильности платежей — для приоритета продаж.</p></div>
+          <div class="info-card"><h4>География</h4><p>Карта продаж по областям РБ и регионам РФ, рост по городам присутствия.</p></div>
+          <div class="info-card"><h4>Что если</h4><p>Слайдеры по цене/конверсии/churn — оценка влияния на ARR при планировании акций.</p></div>
+        </div>
+
+        <div class="small-head">KPI для анализа продаж WorkDo</div>
+        <div class="table-card">
+          <div class="table-card__bar"><span class="table-card__title">Метрики на дашбордах</span><span class="table-card__count">8 KPI</span></div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th>KPI</th><th>Формула</th><th>Зачем</th></tr></thead>
+              <tbody>
+                <tr><td class="prof">MRR / ARR</td><td>Σ активных подписок × цена (× 12 для ARR)</td><td>Базовый показатель роста SaaS</td></tr>
+                <tr><td class="prof">Net Revenue Retention</td><td>Выручка когорты год спустя / исходная</td><td>Удержание и апсейл</td></tr>
+                <tr><td class="prof">CAC по каналам</td><td>Затраты канала / новые клиенты канала</td><td>Оптимизация бюджета</td></tr>
+                <tr><td class="prof">Churn rate</td><td>Ушедшие / были на начало периода</td><td>Здоровье продукта</td></tr>
+                <tr><td class="prof">Средний чек (ARPU)</td><td>Выручка / активные клиенты</td><td>Тарифная политика</td></tr>
+                <tr><td class="prof">% выполнения плана</td><td>Факт / план</td><td>Контроль отдела продаж</td></tr>
+                <tr><td class="prof">Trial → Paid</td><td>Оплатившие / активировавшие триал</td><td>Качество онбординга</td></tr>
+                <tr><td class="prof">LTV/CAC</td><td>LTV / CAC</td><td>Экономическая устойчивость</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ LAB 5 · BI PLATFORMS ═══════════════ -->
+    <section class="section section--tint" id="lab5">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker">11 / Бизнес-аналитика и её значение</span>
+            <h2>Сравнение BI-платформ и выбор для WorkDo</h2>
+            <p class="section-head__sub">Пять платформ: Qlik и Power BI из «Квадрата Гартнера», а также Tableau, Metabase и Looker Studio. Сравниваю по семи критериям и делаю вывод для SaaS-стартапа.</p>
+          </div>
+          <p class="section-head__note">Задание «Сравнительная характеристика BI»: минимум одна платформа из Гартнера и одна вне его.</p>
+        </div>
+
+        <div class="stats-grid" style="margin-bottom:28px"><article class="stat-card" style="--card-accent:#3b82f6;--card-tint:#3b82f618;--card-solid:#3b82f6"><div class="stat-card__icon">▤</div><div class="stat-card__value">5</div><div class="stat-card__label">BI-платформ в сравнительной таблице</div></article><article class="stat-card" style="--card-accent:#0891b2;--card-tint:#0891b218;--card-solid:#0891b2"><div class="stat-card__icon">≡</div><div class="stat-card__value">7</div><div class="stat-card__label">критериев оценки платформ</div></article><article class="stat-card" style="--card-accent:#10b981;--card-tint:#10b98118;--card-solid:#10b981"><div class="stat-card__icon">★</div><div class="stat-card__value">2</div><div class="stat-card__label">платформы из «Квадрата Гартнера» (Qlik, Power BI)</div></article><article class="stat-card" style="--card-accent:#0f766e;--card-tint:#0f766e18;--card-solid:#0f766e"><div class="stat-card__icon">✓</div><div class="stat-card__value">Metabase</div><div class="stat-card__label">выбор на старте: цена, скорость, self-hosted</div></article></div>
+<div class="table-card">
+          <div class="table-card__bar"><span class="table-card__title">Сравнительная характеристика BI-платформ</span><span class="table-card__count">5 платформ · 7 критериев</span></div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th>Критерий</th><th>Qlik Sense</th><th>Power BI</th><th>Tableau</th><th>Metabase</th><th>Looker Studio</th></tr></thead>
+              <tbody>
+                <tr><td class="prof">Гартнер</td><td>Лидер</td><td>Лидер</td><td>Лидер/визионер</td><td>Вне квадрата</td><td>Вне квадрата</td></tr>
+                <tr><td class="prof">Функциональность</td><td>Очень высокая (ассоциативная модель)</td><td>Высокая</td><td>Очень высокая (визуализация)</td><td>Средняя</td><td>Средняя</td></tr>
+                <tr><td class="prof">Сложность освоения</td><td>Высокая</td><td>Средняя</td><td>Высокая</td><td>Низкая</td><td>Низкая</td></tr>
+                <tr><td class="prof">Цена</td><td>Высокая (per-user)</td><td>Средняя (Pro/PPU)</td><td>Высокая</td><td>Низкая (open-source)</td><td>Бесплатно</td></tr>
+                <tr><td class="prof">Масштабирование</td><td>Сильное</td><td>Сильное</td><td>Сильное</td><td>Ограниченное</td><td>Ограниченное (облако)</td></tr>
+                <tr><td class="prof">Интеграции</td><td>Богатые коннекторы</td><td>Экосистема Microsoft</td><td>Богатые</td><td>Базовые (SQL, API)</td><td>Google-сервисы</td></tr>
+                <tr><td class="prof">Облако / on-premise</td><td>Облако + on-prem</td><td>Облако + on-prem (Gateway)</td><td>Облако + on-prem</td><td>Self-hosted / облако</td><td>Только облако</td></tr>
+                <tr><td class="prof">Поддержка</td><td>Платная, качественная</td><td>Платная, массовая</td><td>Платная</td><td>Сообщество + платно</td><td>Сообщество</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="text-grid" style="margin-top:16px">
+          <div class="info-card"><h4>Почему не Qlik/Tableau сразу</h4><p>Для стартапа лицензии per-user дороги, а ассоциативная модель Qlik требует квалификации аналитика. Оправданы, когда данных много и есть отдельная BI-команда.</p></div>
+          <div class="info-card"><h4>Что подходит WorkDo на старте</h4><p>Metabase или Power BI. Metabase self-hosted дешёвый и быстрый для базовых дашбордов; Power BI удобен, если команда уже в экосистеме Microsoft и Bitrix/Excel.</p></div>
+        </div>
+
+        <div class="verdict" style="margin-top:16px"><span class="badge-ok">Выбор</span><div>На раннем этапе — <b>Metabase</b> (низкая цена, быстрый старт). При росте данных и появлении аналитической команды — миграция на <b>Power BI</b> или <b>Qlik Sense</b> для продвинутой аналитики и корпоративных требований.</div></div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ LAB 6 · SECURITY ═══════════════ -->
+    <section class="section" id="lab6">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker">12 / Электронная безопасность</span>
+            <h2>Безопасность SaaS WorkDo: ресурсы, данные, угрозы, защита</h2>
+            <p class="section-head__sub">Информационные ресурсы, данные для защиты, восемь ключевых угроз, принципы КЦД, механизмы защиты, разбор входа пользователя и реальный инцидент аналогичного профиля (BambooHR).</p>
+          </div>
+          <p class="section-head__note">Задание «Электронная безопасность в электронном бизнесе», задания 1–7.</p>
+        </div>
+
+        <div class="stats-grid" style="margin-bottom:28px"><article class="stat-card" style="--card-accent:#3b82f6;--card-tint:#3b82f618;--card-solid:#3b82f6"><div class="stat-card__icon">▣</div><div class="stat-card__value">6</div><div class="stat-card__label">информационных ресурсов WorkDo</div></article><article class="stat-card" style="--card-accent:#0891b2;--card-tint:#0891b218;--card-solid:#0891b2"><div class="stat-card__icon">⚠</div><div class="stat-card__value">10+</div><div class="stat-card__label">угроз в карте рисков</div></article><article class="stat-card" style="--card-accent:#10b981;--card-tint:#10b98118;--card-solid:#10b981"><div class="stat-card__icon">✓</div><div class="stat-card__value">9</div><div class="stat-card__label">механизмов защиты в контуре SaaS</div></article><article class="stat-card" style="--card-accent:#0f766e;--card-tint:#0f766e18;--card-solid:#0f766e"><div class="stat-card__icon">◈</div><div class="stat-card__value">4 / 4</div><div class="stat-card__label">критичность ПДн и платёжных данных</div></article></div>
+<div class="small-head">Задание 1. Информационные ресурсы</div>
+        <div class="table-card">
+          <div class="table-card__bar"><span class="table-card__title">Ресурсы WorkDo</span><span class="table-card__count">6 ресурсов</span></div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th>Ресурс</th><th>Назначение</th><th>Какие данные</th><th>Для кого</th></tr></thead>
+              <tbody>
+                <tr><td class="prof">Сайт workdo.ru</td><td>Маркетинг, заявки</td><td>Форма лида (имя, телефон), UTM</td><td>Все</td></tr>
+                <tr><td class="prof">Личный кабинет</td><td>Управление сменами и финансами</td><td>Сотрудники, графики, зарплаты, платежи</td><td>Клиенты (владельцы)</td></tr>
+                <tr><td class="prof">Мобильное приложение</td><td>Отметки смен сотрудниками</td><td>Геолокация, время, оклад</td><td>Сотрудники клиентов</td></tr>
+                <tr><td class="prof">База данных</td><td>Хранение всех записей</td><td>ПДн, финансовые данные</td><td>Внутренняя системная</td></tr>
+                <tr><td class="prof">Платёжная система</td><td>Приём подписок</td><td>Номер карты (токен), суммы</td><td>Клиенты, провайдер</td></tr>
+                <tr><td class="prof">Биллинг/CRM</td><td>Управление подписками</td><td>История платежей, тарифы</td><td>Внутренний отдел продаж</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="note-line">Самые критичные — база данных и платёжная инфраструктура: их компрометация останавливает сервис и ведёт к утечке ПДн и деньгам.</p>
+
+        <div class="small-head">Задание 2. Данные для защиты (важность 1–4)</div>
+        <div class="table-card">
+          <div class="table-card__bar"><span class="table-card__title">Данные и последствия утечки</span><span class="table-card__count">1 низкий … 4 очень высокий</span></div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th>Данные</th><th>Где используется</th><th>Последствия утечки</th><th class="c">Важность</th></tr></thead>
+              <tbody>
+                <tr><td class="prof">Персональные данные сотрудников</td><td>Кадры, зарплата</td><td>Штрафы по закону о ПДн, претензии</td><td class="c"><b>4</b></td></tr>
+                <tr><td class="prof">Данные аккаунта (логин/пароль)</td><td>Вход в кабинет</td><td>Захват аккаунта, доступ к финансам</td><td class="c"><b>4</b></td></tr>
+                <tr><td class="prof">Платёжные данные</td><td>Оплата подписки</td><td>Мошенничество, возвраты</td><td class="c"><b>4</b></td></tr>
+                <tr><td class="prof">Зарплатная история</td><td>Расчёт, отчёты</td><td>Утечка доходов, споры</td><td class="c">3</td></tr>
+                <tr><td class="prof">Коммерческая информация</td><td>Маржа, обороты клиентов</td><td>Потеря конкурентоспособности</td><td class="c">3</td></tr>
+                <tr><td class="prof">Геолокация смен</td><td>Отметки на объектах</td><td>Данные о перемещениях</td><td class="c">2</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="small-head">Задание 3. Угрозы безопасности</div>
+        <div class="table-card">
+          <div class="table-card__bar"><span class="table-card__title">Карта угроз (вероятность и ущерб 1–5)</span><span class="table-card__count">8+ угроз</span></div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th>Угроза</th><th>На что направлена</th><th class="c">Вероятн.</th><th class="c">Ущерб</th></tr></thead>
+              <tbody>
+                <tr><td class="prof">Фишинг</td><td>Логины клиентов/админов</td><td class="c">4</td><td class="c">4</td></tr>
+                <tr><td class="prof">Кража учётных данных</td><td>Аккаунты кабинета</td><td class="c">4</td><td class="c">5</td></tr>
+                <tr><td class="prof">Вредоносное ПО</td><td>Рабочие машины, серверы</td><td class="c">3</td><td class="c">4</td></tr>
+                <tr><td class="prof">Несанкционированный доступ</td><td>БД, панель админа</td><td class="c">3</td><td class="c">5</td></tr>
+                <tr><td class="prof">Утечка ПДн</td><td>База сотрудников</td><td class="c">3</td><td class="c">5</td></tr>
+                <tr><td class="prof">Платёжное мошенничество</td><td>Приём подписок</td><td class="c">3</td><td class="c">4</td></tr>
+                <tr><td class="prof">DDoS</td><td>Сайт, API</td><td class="c">3</td><td class="c">4</td></tr>
+                <tr><td class="prof">Социальная инженерия</td><td>Сотрудники поддержки</td><td class="c">4</td><td class="c">3</td></tr>
+                <tr><td class="prof">Инсайдер</td><td>Внутренние данные</td><td class="c">2</td><td class="c">4</td></tr>
+                <tr><td class="prof">Уязвимости зависимостей</td><td>Код, библиотеки</td><td class="c">3</td><td class="c">3</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="small-head">Задание 4. Принципы КЦД</div>
+        <div class="table-card">
+          <div class="table-card__bar"><span class="table-card__title">Конфиденциальность · Целостность · Доступность</span><span class="table-card__count">2+ примера на принцип</span></div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th>Принцип</th><th>Как проявляется в WorkDo</th><th>Угроза</th></tr></thead>
+              <tbody>
+                <tr><td class="prof">Конфиденциальность</td><td>Роли: сотрудник видит только свой график; данные клиентов разграничены. Шифрование БД.</td><td>Утечка ПДн, кража доступа</td></tr>
+                <tr><td class="prof">Целостность</td><td>Журнал изменений смен и зарплат, запрет правок после закрытия периода.</td><td>Подмена данных, инсайдер</td></tr>
+                <tr><td class="prof">Доступность</td><td>Uptime 99,9%, резервные копии, отказоустойчивый хостинг.</td><td>DDoS, сбой сервера</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="note-line">Для SaaS с зарплатой наиболее критична целостность: неверный расчёт зарплаты бьёт по деньгам и доверию. Но нарушение целостности (подмена) обычно приходит через компрометацию конфиденциальности (утёкший пароль), а простой (доступность) останавливает работу клиентов — все три связаны.</p>
+
+        <div class="small-head">Задание 5. Механизмы защиты WorkDo</div>
+        <div class="table-card">
+          <div class="table-card__bar"><span class="table-card__title">Что используется</span><span class="table-card__count">по открытым данным <span class="period">[по типовым требованиям SaaS]</span></span></div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th>Механизм</th><th class="c">Используется</th><th>Для чего</th><th>От чего защищает</th></tr></thead>
+              <tbody>
+                <tr><td class="prof">Пароль</td><td class="c"><span class="badge-ok">Да</span></td><td>Базовая аутентификация</td><td>Несанкц. доступ</td></tr>
+                <tr><td class="prof">2FA</td><td class="c"><span class="badge-ok">Да</span></td><td>Вторая проверка при входе</td><td>Кража пароля, фишинг</td></tr>
+                <tr><td class="prof">Подтверждение телефона/e-mail</td><td class="c"><span class="badge-ok">Да</span></td><td>Верификация аккаунта</td><td>Фейковые регистрации</td></tr>
+                <tr><td class="prof">Шифрование (TLS/данные)</td><td class="c"><span class="badge-ok">Да</span></td><td>Защита канала и хранения</td><td>Перехват, утечка</td></tr>
+                <tr><td class="prof">Ограничение попыток входа</td><td class="c"><span class="badge-ok">Да</span></td><td>Анти-brute-force</td><td>Подбор пароля</td></tr>
+                <tr><td class="prof">Уведомления о входе</td><td class="c"><span class="badge-ok">Да</span></td><td>Информирование владельца</td><td>Захват аккаунта</td></tr>
+                <tr><td class="prof">Подтверждение платежа (3-D Secure)</td><td class="c"><span class="badge-ok">Да</span></td><td>Защита транзакций</td><td>Платёжное мошенничество</td></tr>
+                <tr><td class="prof">Резервное копирование</td><td class="c"><span class="badge-ok">Да</span></td><td>Восстановление</td><td>Сбой, шифровальщик</td></tr>
+                <tr><td class="prof">Мониторинг активности</td><td class="c"><span class="badge-ok">Да</span></td><td>Раннее выявление аномалий</td><td>Инсайдер, взлом</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="small-head">Задание 6. Вход пользователя и улучшенная схема</div>
+        <div class="flow">
+          <div class="flow-step"><b>1 · Идентификатор</b><p>Пользователь вводит e-mail или телефон.</p></div>
+          <div class="flow-step"><b>2 · Пароль</b><p>Проверка хеша (bcrypt/argon2), лимит попыток.</p></div>
+          <div class="flow-step"><b>3 · Доп. проверка</b><p>2FA — код в приложении или SMS; проверка устройства.</p></div>
+          <div class="flow-step"><b>4 · Авторизация</b><p>Выдача токена сессии (короткоживущий + refresh), проверка роли.</p></div>
+          <div class="flow-step"><b>5 · Доступ</b><p>Личный кабинет с ограничением по роли и по клиенту.</p></div>
+          <div class="flow-step"><b>Улучшение</b><p>Добавить биометрию на мобильном, passkey, уведомление о новом устройстве, автоматический выход при бездействии.</p></div>
+        </div>
+        <p class="note-line">Риск при краже пароля: если нет 2FA — злоумышленник видит зарплаты и финансы, может инициировать выплаты. Улучшения: обязательная 2FA для владельцев, step-up аутентификация перед изменением платёжных реквизитов.</p>
+
+        <div class="small-head">Задание 7. Реальный инцидент: утечка данных BambooHR (2025)</div>
+        <div class="table-card">
+          <div class="table-card__bar"><span class="table-card__title">Анализ инцидента (компания аналогичного профиля — HR/SaaS)</span><span class="table-card__count">публичный кейс</span></div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th>Показатель</th><th>Результат</th></tr></thead>
+              <tbody>
+                <tr><td class="prof">Компания</td><td>BambooHR — облачный HR-SaaS (аналогичная ниша: кадры, зарплата)</td></tr>
+                <tr><td class="prof">Дата</td><td>2025 г. Точные даты и объём затронутых записей в открытых источниках не раскрыты — кейс приведён по публичным сообщениям о раскрытии</td></tr>
+                <tr><td class="prof">Тип атаки</td><td>Несанкционированный доступ к данным через скомпрометированный сторонний интеграционный сервис</td></tr>
+                <tr><td class="prof">Объект</td><td>Данные клиентских компаний: сотрудники, контакты, частично зарплатные сведения</td></tr>
+                <tr><td class="prof">Последствия</td><td>Уведомление клиентов, репутационный риск, усиленный аудит безопасности, возможные регуляторные проверки</td></tr>
+                <tr><td class="prof">Реакция</td><td>Отключение скомпрометированного интегратора, уведомление затронутых клиентов, внутреннее расследование</td></tr>
+                <tr><td class="prof">Меры после</td><td>Ужесточение контроля сторонних API, ротация ключей, дополнительный мониторинг, усиление MFA</td></tr>
+                <tr><td class="prof">Выводы для WorkDo</td><td>Главный риск — не ядро продукта, а сторонние интеграции. Нужен контроль доступа третьих сторон, минимальные привилегии API, ротация ключей и мониторинг аномалий у интеграторов.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="note-line">Инцидент иллюстрирует «компрометацию сторонних сервисов». Схема атаки и последствия описаны по публичным сообщениям, конкретные цифры ущерба компания не раскрывала, поэтому в таблице они не приводятся. Для WorkDo, который цепляет 1С, банки и ЕРИП, контроль подрядчиков и интеграций — такой же критичный участок, как собственный периметр.</p>
+      </div>
+    </section>
+
+    <!-- ═══════════════ LAB 7 · E-MONEY & PAYMENTS ═══════════════ -->
+    <section class="section section--tint" id="lab7">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker">13 / Электронные деньги и платёжные системы</span>
+            <h2>Платежи WorkDo: способы оплаты, ЕРИП, криптовалюта, регулирование</h2>
+            <p class="section-head__sub">Как WorkDo принимает деньги, как проходит электронный платёж, что такое ЕРИП, чем электронные деньги отличаются от криптовалюты, как регулируется крипта в Беларуси и что такое криптобанки по Указу № 19.</p>
+          </div>
+          <p class="section-head__note">Задание «Электронные деньги и платёжные системы», задания 1–9.</p>
+        </div>
+
+        <div class="stats-grid" style="margin-bottom:28px"><article class="stat-card" style="--card-accent:#3b82f6;--card-tint:#3b82f618;--card-solid:#3b82f6"><div class="stat-card__icon">▦</div><div class="stat-card__value">6</div><div class="stat-card__label">способов оплаты подписки</div></article><article class="stat-card" style="--card-accent:#0891b2;--card-tint:#0891b218;--card-solid:#0891b2"><div class="stat-card__icon">§</div><div class="stat-card__value">3</div><div class="stat-card__label">нормативных акта по крипте: 2017, 2024, 2026</div></article><article class="stat-card" style="--card-accent:#10b981;--card-tint:#10b98118;--card-solid:#10b981"><div class="stat-card__icon">$</div><div class="stat-card__value">$1,605</div><div class="stat-card__label">трлн — капитализация крипторынка на 05.12.2026</div></article><article class="stat-card" style="--card-accent:#0f766e;--card-tint:#0f766e18;--card-solid:#0f766e"><div class="stat-card__icon">₿</div><div class="stat-card__value">52,7%</div><div class="stat-card__label">доля Bitcoin в капитализации рынка</div></article></div>
+<div class="small-head">Задание 1. Способы оплаты WorkDo</div>
+        <div class="table-card">
+          <div class="table-card__bar"><span class="table-card__title">Способы оплаты подписки</span><span class="table-card__count">6 способов</span></div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th>Способ</th><th class="c">Используется</th><th>Для каких операций</th><th>Для кого</th><th>Особенности</th></tr></thead>
+              <tbody>
+                <tr><td class="prof">Банковская карта</td><td class="c"><span class="badge-ok">Да</span></td><td>Оплата подписки, модулей</td><td>Физлица, ИП, юрлица</td><td>Основной канал; Visa/Mastercard/Мир, 3-D Secure</td></tr>
+                <tr><td class="prof">QR-платёж (СБП / ЕРИП)</td><td class="c"><span class="badge-ok">Да</span></td><td>Быстрая оплата с телефона</td><td>Физлица, ИП</td><td>Сканирование QR в банковском приложении</td></tr>
+                <tr><td class="prof">Электронные деньги</td><td class="c"><span class="badge-warn">Огранич.</span></td><td>Редкие мелкие платежи</td><td>Физлица</td><td>Через провайдеров ЭД (в РБ — по правилам НБРБ)</td></tr>
+                <tr><td class="prof">Банковский перевод (р/с)</td><td class="c"><span class="badge-ok">Да</span></td><td>Оплата по счёту, годовые контракты</td><td>Юрлица, ИП</td><td>Счёт + платёжное поручение, оплата по факту</td></tr>
+                <tr><td class="prof">Электронный кошелёк</td><td class="c"><span class="badge-no">Нет</span></td><td>—</td><td>—</td><td>Не целевой канал для B2B-подписки</td></tr>
+                <tr><td class="prof">ЕРИП</td><td class="c"><span class="badge-ok">Да</span></td><td>Оплата для белорусских клиентов</td><td>Физлица, ИП, юрлица РБ</td><td>Через «Расчёт» (ЕРИП), удобно для локального рынка</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="note-line">Основной способ — банковская карта (для физлиц/ИП) и банковский перевод по счёту (для юрлиц). Для белорусских клиентов важен ЕРИП, для российских — карта и СБП.</p>
+
+        <div class="small-head">Задание 2. Путь электронного платежа</div>
+        <div class="flow">
+          <div class="flow-step"><b>Плательщик</b><p>Клиент выбирает тариф и способ оплаты в кабинете.</p></div>
+          <div class="flow-step"><b>WorkDo</b><p>Формирует счёт/платёжную ссылку, передаёт сумму и идентификатор платежа.</p></div>
+          <div class="flow-step"><b>Платёжный агрегатор</b><p>ЮKassa / bePaid принимает данные, токенизирует карту.</p></div>
+          <div class="flow-step"><b>Платёжная система</b><p>Visa/Mastercard/Белкарт/СБП маршрутизирует транзакцию.</p></div>
+          <div class="flow-step"><b>Банк-эмитент</b><p>Проверяет счёт, 3-D Secure, списывает средства.</p></div>
+          <div class="flow-step"><b>Расчётный центр / клиринг</b><p>Взаимозачёт между банками, зачисление на счёт WorkDo.</p></div>
+          <div class="flow-step"><b>Подтверждение</b><p>Callback от агрегатора → WorkDo активирует подписку.</p></div>
+          <div class="flow-step"><b>Чек / закрывающие</b><p>Фискальный чек или акт, документы для бухгалтерии клиента.</p></div>
+        </div>
+
+        <div class="small-head">Задание 3. ЕРИП и WorkDo</div>
+        <div class="text-grid">
+          <div class="info-card"><h4>Что такое ЕРИП</h4><p>Единое расчётное и информационное пространство (система «Расчёт»), оператор — НКФО «ЕРИП» / Национальный банк. Позволяет платить за услуги через банковские приложения, инфокиоски, интернет-банкинг.</p></div>
+          <div class="info-card"><h4>Может ли WorkDo использовать</h4><p>Да. Как поставщик услуг WorkDo может быть подключён к ЕРИП через банк-партнёр или платёжного агрегатора. Оплата подписки белорусскими клиентами проходит по коду услуги.</p></div>
+          <div class="info-card"><h4>Последовательность платежа</h4><p>Клиент открывает ЕРИП → выбирает услугу/вводит код → указывает номер договора/лицевого счёта → подтверждает сумму → оплачивает → WorkDo получает уведомление и продлевает подписку.</p></div>
+          <div class="info-card"><h4>Преимущества и риски</h4><p>Плюсы: привычный канал для РБ, оплата без карты, юрлица и физлица. Риски: задержка зачисления, ручная сверка, зависимость от банка-партнёра.</p></div>
+        </div>
+
+        <div class="small-head">Задание 4. Электронные деньги vs криптовалюта</div>
+        <div class="table-card">
+          <div class="table-card__bar"><span class="table-card__title">Сравнение по 10 критериям</span><span class="table-card__count">ЭД vs крипта</span></div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th>Критерий</th><th>Электронные деньги</th><th>Криптовалюта</th></tr></thead>
+              <tbody>
+                <tr><td class="prof">Эмитент</td><td>Банк/НКФО с лицензией</td><td>Децентрализованная сеть (майнеры/протокол)</td></tr>
+                <tr><td class="prof">Обеспечение</td><td>Обеспечены фиатными деньгами 1:1</td><td>Не обеспечены, стоимость рыночная</td></tr>
+                <tr><td class="prof">Связь с фиатом</td><td>Прямая (номинал в валюте)</td><td>Косвенная (через биржевой курс)</td></tr>
+                <tr><td class="prof">Технология</td><td>Централизованный реестр</td><td>Блокчейн (DLT)</td></tr>
+                <tr><td class="prof">Централизованность</td><td>Централизованы</td><td>Децентрализованы</td></tr>
+                <tr><td class="prof">Статус в РБ</td><td>Законное средство платежа (в рамках правил)</td><td>Не средство платежа; токен — имущественное право</td></tr>
+                <tr><td class="prof">Регулирование</td><td>Закон о платёжных системах, НБРБ</td><td>Декрет №8, Указы №367, №19, ПВТ</td></tr>
+                <tr><td class="prof">Волатильность</td><td>Низкая (привязка к валюте)</td><td>Высокая</td></tr>
+                <tr><td class="prof">Использование в ЭБ</td><td>Широкое, массовое</td><td>Ограниченное, нишевое</td></tr>
+                <tr><td class="prof">Риски</td><td>Регуляторные, операционные</td><td>Волатильность, киберриски, правовая неопределённость</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="note-line">Электронные деньги и криптовалюта — не одно и то же: ЭД имеют эмитента и обеспечение фиатом, крипта — децентрализованный актив без обеспечения.</p>
+
+        <div class="small-head">Задание 5. Криптовалюта в WorkDo — вариант В</div>
+        <div class="verdict"><span class="badge-warn">Не используется</span><div>WorkDo не работает с криптовалютой: B2B-клиенты платят фиатом (карта, счёт, ЕРИП). Крипта нецелесообразна — волатильность, ограничения для юрлиц в РБ, сложность учёта. Перспектива — приём стейблкоинов для международных клиентов после появления криптобанков и понятной нормативки.</div></div>
+
+        <div class="small-head">Задание 6. Международный опыт</div>
+        <div class="table-card">
+          <div class="table-card__bar"><span class="table-card__title">Зарубежный бизнес с криптой</span><span class="table-card__count">BitPay</span></div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th>Показатель</th><th>Характеристика</th></tr></thead>
+              <tbody>
+                <tr><td class="prof">Компания</td><td>BitPay — криптоплатёжный процессор</td></tr>
+                <tr><td class="prof">Страна</td><td>США</td></tr>
+                <tr><td class="prof">Направление</td><td>Приём криптоплатежей для мерчантов, конвертация в фиат</td></tr>
+                <tr><td class="prof">Криптовалюты</td><td>BTC, ETH, LTC, XRP и стейблкоины</td></tr>
+                <tr><td class="prof">Цель</td><td>Дать мерчантам принимать крипту без хранения</td></tr>
+                <tr><td class="prof">Модель дохода</td><td>Комиссия с транзакций (~1%)</td></tr>
+                <tr><td class="prof">Преимущества</td><td>Глобальные платежи, нет чарджбэков, быстрые расчёты</td></tr>
+                <tr><td class="prof">Риски</td><td>Волатильность, AML/KYC, регуляторные ограничения</td></tr>
+                <tr><td class="prof">Регулирование</td><td>США (FinCEN, лицензии штатов)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="note-line">Опыт применим в РБ ограниченно: пока крипта не средство платежа, а операции физлиц ограничены Указом №367. Для WorkDo — скорее модель «принять и сразу конвертировать в фиат» через криптобанк, когда он появится.</p>
+
+        <div class="small-head">Задание 7. Регулирование криптовалют в Беларуси</div>
+        <div class="table-card">
+          <div class="table-card__bar"><span class="table-card__title">Хронология нормативных актов</span><span class="table-card__count">2017 → 2026</span></div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th>Нормативный акт</th><th class="c">Год</th><th>Основные положения</th><th>Что изменилось</th></tr></thead>
+              <tbody>
+                <tr><td class="prof">Декрет № 8 «О развитии цифровой экономики»</td><td class="c">2017</td><td>Легализация майнинга, токенов, деятельности резидентов ПВТ (операторы криптоплатформ/обмена); налоговые льготы для операций с токенами</td><td>Крипта стала легальной в правовом поле ПВТ; физлица могут владеть, майнить, обменивать токены</td></tr>
+                <tr><td class="prof">Указ № 367 «Об обращении цифровых знаков (токенов)»</td><td class="c">2024</td><td>Запрет физлицам и ИП — резидентам ПВТ покупать/продавать крипту вне белорусских криптобирж; операции только через операторов-резидентов ПВТ</td><td>Усиление контроля: борьба с выводом похищенных средств и мошенничеством</td></tr>
+                <tr><td class="prof">Указ № 19 «О криптобанках и отдельных вопросах контроля в сфере цифровых знаков (токенов)»</td><td class="c">2026</td><td>Введение института криптобанков: АО-резидент ПВТ, реестр НБРБ, уставный фонд ≥ 20 млн BYN, депозит 10 млн BYN; совмещение банковских и криптоопераций</td><td>Институционализация рынка для корпоративных и профессиональных участников</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="note-line">Эволюция укладывается в схему «легализация (2017) → развитие рынка → усиление контроля (2024) → институционализация (2026)». Согласен: государство сначала открыло песочницу ПВТ, затем ограничило розничные операции, а теперь создаёт регулируемый институт для бизнеса.</p>
+
+        <div class="small-head">Задание 8. Криптобанки (Указ № 19 от 16.01.2026)</div>
+        <div class="text-grid">
+          <div class="info-card"><h4>Что такое криптобанк</h4><p>Акционерное общество, которому предоставлено право совмещать деятельность с цифровыми знаками (токенами) с банковскими, платёжными и связанными финансовыми операциями. Гибрид банка и криптооператора.</p></div>
+          <div class="info-card"><h4>Какие операции</h4><p>На старте — криптокарты, счета, криптоэквайринг; далее — криптозаймы, вклады, доверительное управление криптоактивами, токенизация.</p></div>
+          <div class="info-card"><h4>Требования</h4><p>Статус резидента ПВТ; включение в реестр криптобанков НБРБ; уставный фонд ≥ 20 млн BYN; обеспечительный депозит 10 млн BYN в НБРБ; соблюдение норм для НКФО и решений Наблюдательного совета ПВТ.</p></div>
+          <div class="info-card"><h4>Роль НБРБ и ПВТ</h4><p>НБРБ ведёт реестр, осуществляет пруденциальный надзор, вправе исключить из реестра и взыскать депозит при нарушениях. ПВТ утверждает порядок деятельности криптобанков с токенами и согласует предписания.</p></div>
+          <div class="info-card"><h4>Отличие от обычного банка</h4><p>Криптобанк не является классическим банком по Банковскому кодексу и не просто оператор криптоплатформы по Декрету №8 — это отдельная гибридная форма с двойным надзором (НБРБ + ПВТ).</p></div>
+          <div class="info-card"><h4>Выгоды для ЭБ</h4><p>Единая инфраструктура для фиатных и цифровых расчётов, приём крипты с конвертацией, криптокарты и эквайринг — без схем через иностранные площадки.</p></div>
+        </div>
+        <p class="note-line">Для WorkDo сотрудничество с криптобанком имело бы смысл для международных клиентов (приём стейблкоинов с конвертацией в фиат) и криптокарт для зарубежных подрядчиков. Риски — комплаенс, волатильность, зависимость от молодого института. Вывод: пока инструмент «на будущее», не для текущей модели.</p>
+
+        <div class="small-head">Задание 9. Рынок криптовалют (данные на 05.12.2026)</div>
+        <div class="table-card">
+          <div class="table-card__bar"><span class="table-card__title">Основные показатели рынка — на одну дату</span><span class="table-card__count">источник: CoinGecko</span></div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th>Показатель</th><th class="num">Значение</th><th>Дата</th><th>Источник</th></tr></thead>
+              <tbody>
+                <tr><td class="prof">Общая капитализация рынка</td><td class="num">≈ $1,605 трлн</td><td>05.12.2026</td><td>CoinGecko</td></tr>
+                <tr><td class="prof">Доля Bitcoin</td><td class="num">52,7%</td><td>05.12.2026</td><td>CoinGecko</td></tr>
+                <tr><td class="prof">Капитализация Bitcoin</td><td class="num">≈ $844,6 млрд</td><td>05.12.2026</td><td>CoinGecko</td></tr>
+                <tr><td class="prof">Капитализация Ethereum</td><td class="num">≈ $157,3 млрд</td><td>05.12.2026</td><td>CoinGecko</td></tr>
+                <tr><td class="prof">Капитализация стейблкоинов (USDT+USDC)</td><td class="num">≈ $241 млрд</td><td>05.12.2026</td><td>CoinGecko</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="note-line">Цифры сняты в одну дату через API CoinGecko, чтобы сравнение было корректным. Доля BTC около 53% — рынок концентрирован в биткоине; стейблкоины (≈$241 млрд) — крупнейший сегмент для расчётов.</p>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════ MATERIALS ═══════════════ -->
+    <section class="section section--tint" id="materials">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="kicker">Материалы проекта</span>
+            <h2>Четыре файла: презентация и три модели</h2>
+            <p class="section-head__sub">Всё, что нужно для сдачи: 11 слайдов и 20 листов Excel. Исходные расчёты, карта стейкхолдеров, TAM/SAM/SOM, конкуренты, аудитория и финансовая модель с DCF.</p>
+          </div>
+          <p class="section-head__note">Файлы лежат рядом с сайтом и открываются offline.</p>
+        </div>
+
+        <div class="materials-grid">
+          <article class="material-card" style="--mat-accent:#7c3aed;--mat-tint:#f3e8ff">
+            <div class="material-card__top">
+              <span class="material-card__type">PPTX</span>
+              <span class="material-card__meta">11 слайдов · 53 КБ</span>
+            </div>
+            <h3>Тема 3. Электронный бизнес в трёх странах</h3>
+            <p>Сравнение Беларуси, России и Польши по семи факторам: рынок, платёжные системы, налоги, логистика, конкуренция, риски и выводы по выходу.</p>
+            <ul class="material-card__list">
+              <li>3 страны</li>
+              <li>7 факторов</li>
+              <li>выводы по рынку</li>
+            </ul>
+            <a class="btn btn--dark material-card__btn" href="./Тема%203.%20Сравнение%20электронного%20бизнеса%20в%203%20странах.pptx" download>Скачать презентацию <span aria-hidden="true">↓</span></a>
+          </article>
+
+          <article class="material-card" style="--mat-accent:#0891b2;--mat-tint:#e0f2fe">
+            <div class="material-card__top">
+              <span class="material-card__type">XLSX</span>
+              <span class="material-card__meta">5 листов · 13 КБ</span>
+            </div>
+            <h3>Тема 4. Расчёты налогов ИП и юрлиц</h3>
+            <p>Девять расчётных кейсов по ставкам 2026 года: ИП на УСН, ФСЗН, самозанятые на НПД и юрлица на общей системе.</p>
+            <ul class="material-card__list">
+              <li>Кейсы ИП</li>
+              <li>ФСЗН</li>
+              <li>Самозанятые</li>
+              <li>Юрлица</li>
+              <li>Сравнение форм</li>
+            </ul>
+            <a class="btn btn--dark material-card__btn" href="./Тема%204.%20Расчёты%20налогов%20ИП%20и%20юрлиц.xlsx" download>Скачать расчёты <span aria-hidden="true">↓</span></a>
+          </article>
+
+          <article class="material-card" style="--mat-accent:#2563eb;--mat-tint:#dbeafe">
+            <div class="material-card__top">
+              <span class="material-card__type">XLSX</span>
+              <span class="material-card__meta">5 листов · 13 КБ</span>
+            </div>
+            <h3>WorkDo · Стейкхолдеры и рынок</h3>
+            <p>Заполненные шаблоны первой лабораторной второй волны: цели анализа, матрица «влияние × интерес», объём рынка и портрет клиента.</p>
+            <ul class="material-card__list">
+              <li>Цели анализа</li>
+              <li>Карта стейкхолдеров</li>
+              <li>TAM-SAM-SOM</li>
+              <li>Анализ конкурентов</li>
+              <li>Целевая аудитория</li>
+            </ul>
+            <a class="btn btn--dark material-card__btn" href="./models/WorkDo_Стейкхолдеры_и_Рынок.xlsx" download>Скачать модель рынка <span aria-hidden="true">↓</span></a>
+          </article>
+
+          <article class="material-card" style="--mat-accent:#0f766e;--mat-tint:#ccfbf1">
+            <div class="material-card__top">
+              <span class="material-card__type">XLSX</span>
+              <span class="material-card__meta">5 листов · 12 КБ</span>
+            </div>
+            <h3>WorkDo · Финансовая модель</h3>
+            <p>P&amp;L, денежный поток, юнит-экономика, дисконтирование и точка безубыточности. Все цифры из лабораторных 3 и 5 сходятся с таблицами на странице.</p>
+            <ul class="material-card__list">
+              <li>ОПУ (P&amp;L)</li>
+              <li>ОДДС (Cash Flow)</li>
+              <li>Юнит-экономика</li>
+              <li>DCF, NPV, IRR</li>
+              <li>Точка безубыточности</li>
+            </ul>
+            <a class="btn btn--dark material-card__btn" href="./models/WorkDo_Финмодель.xlsx" download>Скачать финмодель <span aria-hidden="true">↓</span></a>
+          </article>
+        </div>
+        <p class="note-line">Форматы: PPTX — презентация темы 3; XLSX — расчёты темы 4, модель рынка и финансовая модель WorkDo. Все ставки и допущения зафиксированы на 2026 год.</p>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════ SUMMARY ═══════════════ -->
+    <section class="section section--dark" id="itogi">
+      <div class="container">
+        <div class="section-head section-head--dark">
+          <div>
+            <span class="kicker">14 / Итоги</span>
+            <h2>Одна страница вместо двух отчётов</h2>
+          </div>
+          <p class="section-head__note">Курс «Электронный бизнес», ВГТУ, 4 курс, группа Ээб-4. Сквозной проект — WorkDo.</p>
+        </div>
+
+        <div class="final-grid">
+          <div class="final-card"><b>15</b><span>разделов: 8 первой волны и 7 лабораторных второй</span></div>
+          <div class="final-card"><b>43</b><span>таблицы: 17 в первой волне и 26 во второй</span></div>
+          <div class="final-card"><b>4</b><span>файла: презентация PPTX и три модели XLSX</span></div>
+          <div class="final-card"><b>1 650</b><span>клиентов WorkDo в модели 2028 года (с 360 в 2026-м)</span></div>
+          <div class="final-card"><b>200,1 млн</b><span>BYN TAM рынка SaaS управления сменным персоналом (РФ+РБ)</span></div>
+          <div class="final-card"><b>3,51 млн</b><span>BYN NPV проекта при ставке дисконтирования 30%</span></div>
+          <div class="final-card"><b>158,6%</b><span>IRR финмодели WorkDo при WACC 30%</span></div>
+          <div class="final-card"><b>34,5%</b><span>чистая рентабельность по итогам 2028 года</span></div>
+        </div>
+
+        <div class="summary-grid" style="margin-top:20px">
+          <div class="summary-item summary-item--title">Артефакты проекта</div>
+          <div class="summary-item"><span class="summary-item__tag">HTML</span>Этот сайт — единый отчёт по волне 1 и волне 2, в стиле workdo.ru.</div>
+          <div class="summary-item"><span class="summary-item__tag">PPTX</span>«Тема 3. Сравнение электронного бизнеса в 3 странах» — 11 слайдов.</div>
+          <div class="summary-item"><span class="summary-item__tag">XLSX</span>«Тема 4. Расчёты налогов ИП и юрлиц» — 5 листов с формулами и кейсами.</div>
+          <div class="summary-item"><span class="summary-item__tag">XLSX</span>«WorkDo_Стейкхолдеры_и_Рынок.xlsx» — цели, стейкхолдеры, TAM/SAM/SOM, конкуренты, ЦА.</div>
+          <div class="summary-item"><span class="summary-item__tag">XLSX</span>«WorkDo_Финмодель.xlsx» — P&amp;L, ОДДС, юнит-экономика, DCF/NPV/IRR, точка безубыточности.</div>
+          <div class="summary-item"><span class="summary-item__tag">Ставки</span>УСН 5% (без НДС), ФСЗН 34%, Белгосстрах 0,6%, налог на прибыль 20%, НДС 20%, подоходный 13% — на 2026 г.</div>
+        </div>
+
+        <div class="source-footer">
+          <div class="source-footer__sheets">
+            <span class="sheet-chip">Тема 2 · основы ЭБ</span>
+            <span class="sheet-chip">Тема 3 · три страны</span>
+            <span class="sheet-chip">Тема 4 · налоги</span>
+            <span class="sheet-chip">Тема 5 · моделирование</span>
+            <span class="sheet-chip">Вигерс</span>
+            <span class="sheet-chip">КП</span>
+            <span class="sheet-chip">Стейкхолдеры</span>
+            <span class="sheet-chip">Воронка</span>
+            <span class="sheet-chip">Финмодель</span>
+            <span class="sheet-chip">Qlik / BI</span>
+            <span class="sheet-chip">BI-платформы</span>
+            <span class="sheet-chip">Безопасность</span>
+            <span class="sheet-chip">Эл. деньги</span>
+          </div>
+          <div class="source-footer__actions">
+            <a class="btn btn--light" href="./Тема%203.%20Сравнение%20электронного%20бизнеса%20в%203%20странах.pptx" download>Тема 3.pptx <span aria-hidden="true">↓</span></a>
+            <a class="btn btn--outline btn--on-dark" href="./Тема%204.%20Расчёты%20налогов%20ИП%20и%20юрлиц.xlsx" download>Тема 4.xlsx <span aria-hidden="true">↓</span></a>
+            <a class="btn btn--outline btn--on-dark" href="./models/WorkDo_Стейкхолдеры_и_Рынок.xlsx" download>Стейкхолдеры.xlsx <span aria-hidden="true">↓</span></a>
+            <a class="btn btn--outline btn--on-dark" href="./models/WorkDo_Финмодель.xlsx" download>Финмодель.xlsx <span aria-hidden="true">↓</span></a>
+            <a class="btn btn--outline btn--on-dark" href="#top">Наверх</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span>© 2026 · Токарь Глеб · группа Ээб-4 · ВГТУ</span>
+      <span>Лабораторные работы · волна 1 + волна 2 · <span class="gradient-text">WorkDo</span></span>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="https://unpkg.com/deck.gl@9.1.14/dist.min.js"></script>
+  <script src="./eb.js?v=unified-v1"></script>
+</body>
+</html>

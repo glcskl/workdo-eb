@@ -161,3 +161,9 @@ h3, h4, h5, h6 { font-size: 14pt !important; }
 .wd-pest__impact em, .wd-pest__meter i.is-on, .wd-force .force-meter i.on { background: #555 !important; }
 .wd-pest__detailtop > span { background: #f2f2f2 !important; color: #000 !important; }
 .wd-pest__action b { color: #000 !important; }
+
+/* Flip-карточки: показываем лицевую сторону */
+[data-flip] .wd-flip__inner { transform: none !important; }
+[data-flip] .wd-flip__back { display: none !important; }
+[data-flip] .wd-flip__hint { display: none !important; }
+.info-card[data-flip], .req-card[data-flip] { break-inside: avoid; page-break-inside: avoid; }

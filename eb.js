@@ -1385,6 +1385,65 @@
     });
   }
 
+  /* ─────────────────────────  Flip-карточки  ───────────────────────── */
+
+  function initFlipCards() {
+    qsa(document, '[data-flip]').forEach(function (card) {
+      if (card.getAttribute('data-flip-ready')) return;
+      var backText = card.getAttribute('data-back');
+      if (!backText) return;
+
+      var inner = document.createElement('div');
+      inner.className = 'wd-flip__inner';
+      var front = document.createElement('div');
+      front.className = 'wd-flip__front';
+      while (card.firstChild) front.appendChild(card.firstChild);
+
+      var hint = document.createElement('span');
+      hint.className = 'wd-flip__hint';
+      hint.textContent = 'нажмите, чтобы перевернуть';
+      front.appendChild(hint);
+
+      var back = document.createElement('div');
+      back.className = 'wd-flip__back';
+      var kicker = document.createElement('span');
+      kicker.className = 'wd-flip__backkick';
+      kicker.textContent = card.getAttribute('data-back-kicker') || 'Что это значит';
+      var text = document.createElement('p');
+      text.textContent = backText;
+      var backHint = document.createElement('span');
+      backHint.className = 'wd-flip__backhint';
+      backHint.textContent = 'нажмите, чтобы вернуть';
+      back.appendChild(kicker);
+      back.appendChild(text);
+      back.appendChild(backHint);
+
+      inner.appendChild(front);
+      inner.appendChild(back);
+      card.appendChild(inner);
+      card.classList.add('wd-flip');
+      card.setAttribute('data-flip-ready', '1');
+      card.setAttribute('role', 'button');
+      card.setAttribute('tabindex', '0');
+      card.setAttribute('aria-expanded', 'false');
+      var title = card.querySelector('h4');
+      card.setAttribute('aria-label', (title ? title.textContent + '. ' : '') + 'Нажмите, чтобы увидеть пояснение.');
+
+      function toggle() {
+        var open = card.classList.toggle('is-open');
+        card.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+      card.addEventListener('click', toggle);
+      card.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+        if (e.key === 'Escape' && card.classList.contains('is-open')) {
+          card.classList.remove('is-open');
+          card.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+  }
+
   /* ─────────────────────────  Тема 5: канва, PEST, пять сил  ───────────────────────── */
 
   function initCanvas() {
@@ -1923,6 +1982,7 @@
   initRadar();
   initGoals();
   initShare();
+  initFlipCards();
   initCanvas();
   initPest();
   initForces();

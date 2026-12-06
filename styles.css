@@ -1396,3 +1396,42 @@ a.sheet-chip:hover { background: rgba(255,255,255,.14); border-color: rgba(255,2
   .wd-canvas__cell small { margin-top: 2px; }
   .wd-canvas__detail, .wd-pest__detail, .wd-forces__detail { padding: 17px; }
 }
+
+/* ─── Flip-карточки темы 2 и темы 4 ─── */
+.info-card[data-flip], .req-card[data-flip] {
+  position: relative; padding: 0; cursor: pointer; outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.info-card[data-flip] { --flip-pad: 24px 26px; }
+.req-card[data-flip] { --flip-pad: 22px 24px; }
+.info-card[data-flip]:hover, .req-card[data-flip]:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: #d4d4d4; }
+.info-card[data-flip]:focus-visible, .req-card[data-flip]:focus-visible { box-shadow: 0 0 0 3px rgba(16,185,129,.32); border-color: #10b981; }
+.wd-flip__inner {
+  position: relative; min-height: 100%; transform-style: preserve-3d;
+  transition: transform .66s cubic-bezier(.22,.61,.36,1);
+}
+[data-flip].is-open .wd-flip__inner { transform: rotateY(180deg); }
+.wd-flip__front, .wd-flip__back {
+  -webkit-backface-visibility: hidden; backface-visibility: hidden;
+}
+.wd-flip__front { padding: var(--flip-pad, 22px 24px); height: 100%; }
+.wd-flip__back {
+  position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 8px;
+  padding: var(--flip-pad, 22px 24px); border-radius: 18px; overflow: auto;
+  background: radial-gradient(120% 130% at 100% 0%, rgba(16,185,129,.2), transparent 55%), #101010;
+  color: #fff; transform: rotateY(180deg);
+}
+.wd-flip__backkick { font-size: 9px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: #6ee7b7; }
+.wd-flip__back p { margin: 0; font-size: 12px; line-height: 1.6; color: rgba(255,255,255,.82); }
+.wd-flip__backhint { margin-top: auto; font-size: 9px; color: rgba(255,255,255,.42); }
+.wd-flip__hint {
+  display: block; margin-top: 13px; padding-top: 10px; border-top: 1px dashed rgba(0,0,0,.08);
+  font-size: 9px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: #a3a3a3;
+}
+.wd-flip__hint::after { content: ' ↻'; font-size: 11px; }
+[data-flip].is-open .wd-flip__hint { visibility: hidden; }
+
+@media (max-width: 480px) {
+  .info-card[data-flip] { --flip-pad: 20px 21px; }
+  .req-card[data-flip] { --flip-pad: 19px 20px; }
+}

@@ -86,3 +86,32 @@ h3, h4, h5, h6 { font-size: 14pt !important; }
 .material-card { break-inside: avoid; page-break-inside: avoid; }
 .material-card::before { background: #555 !important; }
 .material-card__type { background: #f2f2f2 !important; color: #000 !important; }
+
+/* ─── Интерактивные компоненты: печать ─── */
+.wd-hint, .wd-tabs__bar, .wd-pay__actions, .wd-pay__rail, .wd-regimes,
+.wd-chip-row { display: none !important; }
+.wd-panel { display: block !important; }
+.wd-panel[hidden] { display: block !important; }
+.wd-kpi, .wd-card, .wd-detail__big, .wd-detail__meta div, .wd-risk__detail,
+.wd-calc, .wd-pay__body, .wd-block, .wd-pyramid__row, .wd-stage, .wd-yearbar,
+.wd-risk__cell {
+  break-inside: avoid; page-break-inside: avoid;
+}
+.wd-grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+.wd-grid--3 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+.wd-split, .wd-calc, .wd-risk-wrap, .wd-detail, .wd-donut-wrap { grid-template-columns: 1fr !important; }
+.wd-kpi, .wd-kpi--dark, .wd-kpi--accent, .wd-card, .wd-detail__big,
+.wd-detail__meta div, .wd-risk__detail, .wd-calc__out div, .wd-pay__body,
+.wd-pyramid__note, .wd-calc__best {
+  background: #fff !important;
+  border: 1px solid #bcbcbc !important;
+  box-shadow: none !important;
+}
+.wd-donut { background: conic-gradient(#555 0 50%, #bbb 50% 100%) !important; }
+.wd-bar__fill, .wd-pyramid__bar, .wd-yearbar i, .wd-legend i, .wd-yearlegend i {
+  background: #555 !important;
+}
+.wd-bar__fill { width: var(--w) !important; }
+.wd-yearbar i:last-child { background: #999 !important; }
+.wd-risk__cell--low, .wd-risk__cell--mid, .wd-risk__cell--high { background: #f2f2f2 !important; }
+.wd-risk__threat { display: inline-block !important; border: 1px solid #bcbcbc !important; background: #fff !important; color: #000 !important; }

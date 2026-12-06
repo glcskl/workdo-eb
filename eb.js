@@ -785,9 +785,320 @@
     }
   }
 
+
+  /* ─────────────────────────  Interactive widgets  ───────────────────────── */
+
+  function qsa(root, sel) {
+    return Array.prototype.slice.call(root.querySelectorAll(sel));
+  }
+
+  function initTabs() {
+    qsa(document, '[data-tabs]').forEach(function (wrap) {
+      var buttons = qsa(wrap, '[data-tab]');
+      var panels = qsa(wrap, '[data-tab-panel]');
+      if (!buttons.length) return;
+
+      function activate(name) {
+        buttons.forEach(function (b) {
+          var on = b.getAttribute('data-tab') === name;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+          b.setAttribute('tabindex', on ? '0' : '-1');
+        });
+        panels.forEach(function (p) {
+          var on = p.getAttribute('data-tab-panel') === name;
+          p.classList.toggle('is-active', on);
+          if (on) p.removeAttribute('hidden');
+          else p.setAttribute('hidden', '');
+        });
+      }
+
+      buttons.forEach(function (b) {
+        b.setAttribute('role', 'tab');
+        b.addEventListener('click', function () { activate(b.getAttribute('data-tab')); });
+        b.addEventListener('keydown', function (e) {
+          var i = buttons.indexOf(b);
+          var next = null;
+          if (e.key === 'ArrowRight') next = buttons[(i + 1) % buttons.length];
+          if (e.key === 'ArrowLeft') next = buttons[(i - 1 + buttons.length) % buttons.length];
+          if (next) { e.preventDefault(); next.focus(); next.click(); }
+        });
+      });
+
+      var initial = buttons.filter(function (b) { return b.classList.contains('is-active'); })[0] || buttons[0];
+      activate(initial.getAttribute('data-tab'));
+    });
+  }
+
+  function initDonuts() {
+    qsa(document, '[data-donut]').forEach(function (donut) {
+      var wrap = donut.closest('[data-donut-wrap]') || donut.parentElement;
+      var buttons = qsa(wrap, '[data-donut-seg]');
+      var valueEl = wrap.querySelector('[data-donut-value]');
+      var labelEl = wrap.querySelector('[data-donut-label]');
+      if (!buttons.length) return;
+
+      function apply(btn) {
+        var p = btn.getAttribute('data-p') || '50';
+        var c1 = btn.getAttribute('data-color') || '#3b82f6';
+        var c2 = btn.getAttribute('data-color2') || '#14b8a6';
+        donut.style.background = 'conic-gradient(' + c1 + ' 0 ' + p + '%, ' + c2 + ' ' + p + '% 100%)';
+        if (valueEl) valueEl.textContent = btn.getAttribute('data-value') || '';
+        if (labelEl) labelEl.textContent = btn.getAttribute('data-label') || '';
+        buttons.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+      }
+
+      buttons.forEach(function (b) {
+        b.addEventListener('click', function () { apply(b); });
+      });
+      apply(buttons[0]);
+    });
+  }
+
+  function initPyramid() {
+    qsa(document, '[data-pyramid]').forEach(function (row) {
+      var wrap = row.closest('[data-pyramid-wrap]') || row.parentElement;
+      var rows = qsa(wrap, '[data-pyramid]');
+      var note = wrap.querySelector('[data-pyramid-note]');
+
+      function apply(r) {
+        rows.forEach(function (x) { x.classList.toggle('is-active', x === r); });
+        if (note) note.textContent = r.getAttribute('data-note') || '';
+      }
+
+      rows.forEach(function (r) {
+        r.addEventListener('click', function () { apply(r); });
+      });
+      var active = rows.filter(function (r) { return r.classList.contains('is-active'); })[0] || rows[0];
+      if (active) apply(active);
+    });
+  }
+
+  function initStages() {
+    qsa(document, '[data-stages]').forEach(function (wrap) {
+      var buttons = qsa(wrap, '[data-stage]');
+      var fields = {
+        value: wrap.querySelector('[data-stage-value]'),
+        label: wrap.querySelector('[data-stage-label]'),
+        conv: wrap.querySelector('[data-stage-conv]'),
+        metric: wrap.querySelector('[data-stage-metric]'),
+        what: wrap.querySelector('[data-stage-what]')
+      };
+      if (!buttons.length) return;
+
+      function apply(btn) {
+        buttons.forEach(function (b) {
+          var on = b === btn;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        if (fields.value) fields.value.textContent = btn.getAttribute('data-value') || '';
+        if (fields.label) fields.label.textContent = btn.getAttribute('data-label') || '';
+        if (fields.conv) fields.conv.textContent = btn.getAttribute('data-conv') || '—';
+        if (fields.metric) fields.metric.textContent = btn.getAttribute('data-metric') || '—';
+        if (fields.what) fields.what.textContent = btn.getAttribute('data-what') || '';
+      }
+
+      buttons.forEach(function (b) {
+        b.addEventListener('click', function () { apply(b); });
+      });
+      apply(buttons[0]);
+    });
+  }
+
+  function initYears() {
+    qsa(document, '[data-years]').forEach(function (wrap) {
+      var buttons = qsa(wrap, '[data-year]');
+      var fields = qsa(wrap, '[data-year-field]');
+      var subFill = wrap.querySelector('[data-year-sub]');
+      var implFill = wrap.querySelector('[data-year-impl]');
+      var note = wrap.querySelector('[data-year-note]');
+      if (!buttons.length) return;
+
+      function apply(btn) {
+        buttons.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+        fields.forEach(function (el) {
+          var key = el.getAttribute('data-year-field');
+          var v = btn.getAttribute('data-' + key);
+          if (v != null) el.textContent = v;
+        });
+        if (subFill) subFill.style.width = (btn.getAttribute('data-subw') || '0') + '%';
+        if (implFill) implFill.style.width = (btn.getAttribute('data-implw') || '0') + '%';
+        if (note) note.textContent = btn.getAttribute('data-note') || '';
+      }
+
+      buttons.forEach(function (b) {
+        b.addEventListener('click', function () { apply(b); });
+      });
+      var initial = buttons.filter(function (b) { return b.classList.contains('is-active'); })[0] || buttons[0];
+      if (initial) apply(initial);
+    });
+  }
+
+  function initRisk() {
+    qsa(document, '[data-risk-wrap]').forEach(function (wrap) {
+      var buttons = qsa(wrap, '[data-risk]');
+      var title = wrap.querySelector('[data-risk-title]');
+      var meta = wrap.querySelector('[data-risk-meta]');
+      var note = wrap.querySelector('[data-risk-note]');
+      if (!buttons.length) return;
+
+      function apply(btn) {
+        buttons.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+        if (title) title.textContent = btn.getAttribute('data-risk') || '';
+        if (meta) {
+          meta.textContent = 'Вероятность ' + btn.getAttribute('data-prob') + ' / 5 · ущерб ' +
+            btn.getAttribute('data-damage') + ' / 5 · зона: ' + btn.getAttribute('data-zone');
+        }
+        if (note) note.textContent = btn.getAttribute('data-note') || '';
+      }
+
+      buttons.forEach(function (b) {
+        b.addEventListener('click', function () { apply(b); });
+      });
+      apply(buttons[0]);
+    });
+  }
+
+  function initTax() {
+    qsa(document, '[data-taxcalc]').forEach(function (wrap) {
+      var revInput = wrap.querySelector('[data-tax-revenue]');
+      var costInput = wrap.querySelector('[data-tax-costshare]');
+      if (!revInput || !costInput) return;
+      var revOut = wrap.querySelector('[data-tax-rev]');
+      var costOut = wrap.querySelector('[data-tax-costs]');
+      var taxOut = wrap.querySelector('[data-tax-tax]');
+      var netOut = wrap.querySelector('[data-tax-net]');
+      var effOut = wrap.querySelector('[data-tax-eff]');
+      var regimeOut = wrap.querySelector('[data-tax-regime]');
+      var bestOut = wrap.querySelector('[data-tax-best]');
+      var buttons = qsa(wrap, '[data-regime]');
+      var bars = qsa(wrap, '[data-tax-bar]');
+      var regimes = [
+        { id: 'usn', name: 'УСН 5% + 1%', rate: 0.06, base: 'revenue' },
+        { id: 'income', name: 'Подоходный 13%', rate: 0.13, base: 'profit' },
+        { id: 'general', name: 'Общая система 20%', rate: 0.20, base: 'profit' },
+        { id: 'pvt', name: 'ПВТ 0%', rate: 0, base: 'revenue' }
+      ];
+      var active = 'usn';
+
+      function fmt(n) { return Math.round(n).toLocaleString('ru-RU'); }
+
+      function calc() {
+        var rev = +revInput.value;
+        var costShare = +costInput.value;
+        var costs = rev * costShare / 100;
+        var profit = Math.max(0, rev - costs);
+        if (revOut) revOut.textContent = fmt(rev) + ' BYN';
+        if (costOut) costOut.textContent = costShare + '%';
+
+        var results = regimes.map(function (r) {
+          var tax = r.base === 'profit' ? profit * r.rate : rev * r.rate;
+          return { r: r, tax: tax, net: rev - costs - tax, eff: rev ? tax / rev * 100 : 0 };
+        });
+        var current = results.filter(function (x) { return x.r.id === active; })[0] || results[0];
+        if (taxOut) taxOut.textContent = fmt(current.tax) + ' BYN';
+        if (netOut) netOut.textContent = fmt(current.net) + ' BYN';
+        if (effOut) effOut.textContent = current.eff.toFixed(1).replace('.', ',') + '%';
+        if (regimeOut) regimeOut.textContent = current.r.name;
+
+        var min = results.reduce(function (a, b) { return b.tax < a.tax ? b : a; });
+        if (bestOut) {
+          bestOut.textContent = 'Минимальный налог в этой модели — ' + min.r.name + ': ' + fmt(min.tax) +
+            ' BYN. ПВТ требует регистрации и условий; для точного расчёта — XLSX.';
+        }
+
+        results.forEach(function (x) {
+          var bar = bars.filter(function (b) { return b.getAttribute('data-tax-bar') === x.r.id; })[0];
+          if (!bar) return;
+          var fill = bar.querySelector('.wd-bar__fill');
+          var val = bar.querySelector('.wd-bar__value');
+          if (fill) fill.style.setProperty('--w', Math.min(100, x.eff).toFixed(1) + '%');
+          if (val) val.textContent = fmt(x.tax) + ' BYN';
+          bar.classList.toggle('is-active', x.r.id === active);
+        });
+      }
+
+      function select(id) {
+        active = id;
+        buttons.forEach(function (b) {
+          b.classList.toggle('is-active', b.getAttribute('data-regime') === id);
+        });
+        calc();
+      }
+
+      buttons.forEach(function (b) {
+        b.addEventListener('click', function () { select(b.getAttribute('data-regime')); });
+      });
+      bars.forEach(function (b) {
+        b.addEventListener('click', function () { select(b.getAttribute('data-tax-bar')); });
+      });
+      revInput.addEventListener('input', calc);
+      costInput.addEventListener('input', calc);
+      select(active);
+    });
+  }
+
+  function initPay() {
+    qsa(document, '[data-pay]').forEach(function (wrap) {
+      var dots = qsa(wrap, '[data-pay-step]');
+      var title = wrap.querySelector('[data-pay-title]');
+      var text = wrap.querySelector('[data-pay-text]');
+      var badge = wrap.querySelector('[data-pay-badge]');
+      var prev = wrap.querySelector('[data-pay-prev]');
+      var next = wrap.querySelector('[data-pay-next]');
+      if (!dots.length) return;
+      var index = 0;
+
+      function apply() {
+        var dot = dots[index];
+        dots.forEach(function (d, i) { d.classList.toggle('is-active', i === index); });
+        if (title) title.textContent = dot.getAttribute('data-title') || '';
+        if (text) text.textContent = dot.getAttribute('data-text') || '';
+        if (badge) badge.textContent = 'Шаг ' + (index + 1) + ' из ' + dots.length;
+        if (prev) prev.disabled = index === 0;
+        if (next) next.disabled = index === dots.length - 1;
+      }
+
+      dots.forEach(function (d, i) {
+        d.addEventListener('click', function () { index = i; apply(); });
+      });
+      if (prev) prev.addEventListener('click', function () { if (index > 0) { index--; apply(); } });
+      if (next) next.addEventListener('click', function () { if (index < dots.length - 1) { index++; apply(); } });
+      apply();
+    });
+  }
+
+  function initChips() {
+    qsa(document, '[data-chips]').forEach(function (wrap) {
+      var chips = qsa(wrap, '[data-chip-target]');
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          chips.forEach(function (c) { c.classList.toggle('is-active', c === chip); });
+          var target = document.getElementById(chip.getAttribute('data-chip-target'));
+          if (!target) return;
+          target.classList.remove('is-flash');
+          void target.offsetWidth;
+          target.classList.add('is-flash');
+          target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          setTimeout(function () { target.classList.remove('is-flash'); }, 1800);
+        });
+      });
+    });
+  }
+
   /* ─────────────────────────  Boot  ───────────────────────── */
 
   initChrome();
+  initTabs();
+  initDonuts();
+  initPyramid();
+  initStages();
+  initYears();
+  initRisk();
+  initTax();
+  initPay();
+  initChips();
   initReveal();
   initMap();
 })();

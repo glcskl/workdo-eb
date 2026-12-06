@@ -474,7 +474,7 @@
       </div>
     </section>
 
-<section class="section section--tint" id="tema2">
+<section class="section section--tint" id="tema2" data-deck>
       <div class="container">
         <div class="section-head">
           <div>
@@ -676,7 +676,7 @@
       </div>
     </section>
 
-    <section class="section section--tint" id="tema4">
+    <section class="section section--tint" id="tema4" data-deck>
       <div class="container">
         <div class="section-head">
           <div>
@@ -935,7 +935,7 @@
       </div>
     </section>
 
-    <section class="section" id="tema5">
+    <section class="section" id="tema5" data-deck>
       <div class="container">
         <div class="section-head">
           <div>
@@ -979,11 +979,78 @@
         <p class="note-line">Главные угрозы — заменители и чувствительность клиента к цене. Ответ WorkDo — отраслевые модули и ценность «всё в одном», которую Excel не даёт.</p>
 
         <div class="small-head" style="margin-top:30px">SWOT-анализ WorkDo</div>
-        <div class="swot-grid">
-          <div class="swot-card swot-card--s"><h5>Сильные стороны</h5><ul><li>Единая платформа «от кадров до финансов»</li><li>Отраслевые модули для сменного персонала</li><li>Облако без ИТ-отдела у клиента</li><li>Позиционирование и понятный бренд</li></ul></div>
-          <div class="swot-card swot-card--w"><h5>Слабые стороны</h5><ul><li>Малый бренд против 1С и Битрикс24</li><li>Зависимость от отраслей с тонкой маржой</li><li>Ограниченный маркетинговый бюджет</li><li>Лимит ресурсов на все модули сразу</li></ul></div>
-          <div class="swot-card swot-card--o"><h5>Возможности</h5><ul><li>Кадровый дефицит ускоряет автоматизацию</li><li>Выход на рынок РФ и масштабирование</li><li>Льготы ПВТ и НДС-преференции</li><li>Партнёрства с бухгалтерами</li></ul></div>
-          <div class="swot-card swot-card--t"><h5>Угрозы</h5><ul><li>Конкуренция крупных игроков</li><li>Регулирование персданных и биометрии</li><li>Экономическая нестабильность в регионе</li><li>Уход кадров из отрасли</li></ul></div>
+        <div class="wd-block wd-swot" data-swot data-reveal>
+          <div class="wd-block__head">
+            <div>
+              <span class="kicker kicker--dark">SWOT · 16 факторов</span>
+              <h3>Нажмите на фактор — увидите разбор и действие</h3>
+              <p>Сильные и слабые стороны — внутри компании, возможности и угрозы — снаружи. У каждого пункта есть приоритет и управленческий ответ.</p>
+            </div>
+            <span class="wd-hint">16 факторов</span>
+          </div>
+
+          <div class="wd-swot__scale">
+            <div class="wd-swot__stat wd-swot__stat--s"><b>4</b><span>сильные стороны</span></div>
+            <div class="wd-swot__stat wd-swot__stat--w"><b>4</b><span>слабые стороны</span></div>
+            <div class="wd-swot__stat wd-swot__stat--o"><b>4</b><span>возможности</span></div>
+            <div class="wd-swot__stat wd-swot__stat--t"><b>4</b><span>угрозы</span></div>
+            <div class="wd-swot__stat wd-swot__stat--sum"><b>8 / 8</b><span>внутренние / внешние</span></div>
+          </div>
+
+          <div class="wd-swot__layout">
+            <div class="wd-swot__matrix">
+              <div class="wd-swot__quad wd-swot__quad--s">
+                <div class="wd-swot__head"><span>S</span><div><b>Сильные стороны</b><small>внутри · опора</small></div><em>4</em></div>
+                <div class="wd-swot__list">
+                  <button class="wd-swot__item" type="button" data-swot-item data-cat="S" data-prio="5" data-title="Единая платформа «от кадров до финансов»" data-note="Один контур вместо Excel, чатов и разрозненных сервисов: меньше ручных переносов, меньше ошибок в зарплате и финансах." data-action="Продавать пакетом и считать экономию на интеграциях: одна подписка дешевле связки из трёх систем.">Единая платформа «от кадров до финансов»<i>5</i></button>
+                  <button class="wd-swot__item" type="button" data-swot-item data-cat="S" data-prio="5" data-title="Отраслевые модули для сменного персонала" data-note="Графики 2/2, сутки, ночные, объекты и надбавки уже учтены в логике продукта — клиенту не нужно дорабатывать систему." data-action="Углублять 2–3 отрасли: охрана, клининг и сервис. Отраслевые кейсы усиливают продажи лучше универсальных лендингов.">Отраслевые модули для сменного персонала<i>5</i></button>
+                  <button class="wd-swot__item" type="button" data-swot-item data-cat="S" data-prio="4" data-title="Облако без ИТ-отдела у клиента" data-note="Запуск за дни: не нужны сервер, админ и установка. Доступ с любого устройства, обновления приходят автоматически." data-action="Сделать 14-дневный триал и импорт из Excel первым шагом онбординга — это снимает главный барьер входа.">Облако без ИТ-отдела у клиента<i>4</i></button>
+                  <button class="wd-swot__item" type="button" data-swot-item data-cat="S" data-prio="3" data-title="Позиционирование и понятный бренд" data-note="Формула «бизнес под контролем» считывается за 10 секунд и объясняет ценность без длинного текста." data-action="Усиливать позиционирование кейсами по отраслям и сравнением стоимости владения с 1С и Битрикс24.">Позиционирование и понятный бренд<i>3</i></button>
+                </div>
+              </div>
+
+              <div class="wd-swot__quad wd-swot__quad--w">
+                <div class="wd-swot__head"><span>W</span><div><b>Слабые стороны</b><small>внутри · ограничения</small></div><em>4</em></div>
+                <div class="wd-swot__list">
+                  <button class="wd-swot__item" type="button" data-swot-item data-cat="W" data-prio="5" data-title="Малый бренд против 1С и Битрикс24" data-note="Узнаваемость и количество отзывов ниже, чем у крупных игроков. Клиенту сложнее решиться на молодой сервис." data-action="Компенсировать доверием: кейсы, отраслевые рекомендации, партнёрство с бухгалтерами и прозрачные условия пилота.">Малый бренд против 1С и Битрикс24<i>5</i></button>
+                  <button class="wd-swot__item" type="button" data-swot-item data-cat="W" data-prio="4" data-title="Зависимость от отраслей с тонкой маржой" data-note="В охранных и клининговых компаниях маржа ограничена, поэтому они чувствительны к цене подписки." data-action="Считать цену от ценности: экономия времени руководителя и отсутствие ошибок в зарплате должны быть видны в деньгах.">Зависимость от отраслей с тонкой маржой<i>4</i></button>
+                  <button class="wd-swot__item" type="button" data-swot-item data-cat="W" data-prio="4" data-title="Ограниченный маркетинговый бюджет" data-note="Конкурировать закупкой трафика с 1С и Битрикс24 нельзя: стоимость лида будет выше допустимой." data-action="Держать ставку на контент, SEO и партнёрский канал с CAC ниже 310 BYN; рекламу включать точечно по отраслям.">Ограниченный маркетинговый бюджет<i>4</i></button>
+                  <button class="wd-swot__item" type="button" data-swot-item data-cat="W" data-prio="4" data-title="Лимит ресурсов на все модули сразу" data-note="Попытка закрыть все функции сразу распыляет команду и замедляет выпуск того, за что клиент платит." data-action="Держать roadmap из 2–3 приоритетных модулей, остальное закрывать интеграциями и партнёрами.">Лимит ресурсов на все модули сразу<i>4</i></button>
+                </div>
+              </div>
+
+              <div class="wd-swot__quad wd-swot__quad--o">
+                <div class="wd-swot__head"><span>O</span><div><b>Возможности</b><small>снаружи · рост</small></div><em>4</em></div>
+                <div class="wd-swot__list">
+                  <button class="wd-swot__item" type="button" data-swot-item data-cat="O" data-prio="5" data-title="Кадровый дефицит ускоряет автоматизацию" data-note="Когда людей меньше, а смены закрывать нужно, ручной учёт становится критическим риском. Спрос на автоматизацию растёт." data-action="Запустить отраслевые кампании про экономию времени: «график на месяц за 15 минут вместо 10 часов в Excel».">Кадровый дефицит ускоряет автоматизацию<i>5</i></button>
+                  <button class="wd-swot__item" type="button" data-swot-item data-cat="O" data-prio="5" data-title="Выход на рынок РФ и масштабирование" data-note="Тот же язык и близкая культура потребления, но рынок в разы больше. Это главный вектор роста после Беларуси." data-action="Локализовать платежи и поддержку, выйти через локальных интеграторов и бухгалтерские фирмы.">Выход на рынок РФ и масштабирование<i>5</i></button>
+                  <button class="wd-swot__item" type="button" data-swot-item data-cat="O" data-prio="4" data-title="Льготы ПВТ и НДС-преференции" data-note="Статус резидента ПВТ даёт нулевой налог на прибыль и льготы по НДС и ФСЗН — это прямо улучшает экономику SaaS." data-action="Оформить статус ПВТ до выхода на большую выручку, чтобы не платить лишнее в период роста.">Льготы ПВТ и НДС-преференции<i>4</i></button>
+                  <button class="wd-swot__item" type="button" data-swot-item data-cat="O" data-prio="4" data-title="Партнёрства с бухгалтерами" data-note="Бухгалтер уже пользуется доверием клиента и видит его боль в зарплате и кадрах. Это готовый канал с низким CAC." data-action="Запустить реферальную программу: демо, скрипты, процент с подписки и отдельный кабинет партнёра.">Партнёрства с бухгалтерами<i>4</i></button>
+                </div>
+              </div>
+
+              <div class="wd-swot__quad wd-swot__quad--t">
+                <div class="wd-swot__head"><span>T</span><div><b>Угрозы</b><small>снаружи · риски</small></div><em>4</em></div>
+                <div class="wd-swot__list">
+                  <button class="wd-swot__item" type="button" data-swot-item data-cat="T" data-prio="5" data-title="Конкуренция крупных игроков" data-note="1С и Битрикс24 могут демпинговать и добавлять функции в свои экосистемы, выдавливая нишевые продукты." data-action="Не воевать ценой: побеждать отраслевой глубиной, скоростью внедрения и качеством поддержки.">Конкуренция крупных игроков<i>5</i></button>
+                  <button class="wd-swot__item" type="button" data-swot-item data-cat="T" data-prio="4" data-title="Регулирование персданных и биометрии" data-note="Требования к ПДн и биометрии ужесточаются, а штрафы и проверки бьют по репутации SaaS-провайдера." data-action="Встроить compliance-by-design: 2FA, шифрование, разграничение ролей, DPA с клиентами и аудит доступа.">Регулирование персданных и биометрии<i>4</i></button>
+                  <button class="wd-swot__item" type="button" data-swot-item data-cat="T" data-prio="4" data-title="Экономическая нестабильность в регионе" data-note="Колебания курса и доходов SMB сжимают бюджеты на ПО: клиент может отложить покупку или уйти на бесплатную альтернативу." data-action="Предлагать годовые тарифы, рассрочку и пакеты с понятной экономией; показывать ценность в деньгах, а не в функциях.">Экономическая нестабильность в регионе<i>4</i></button>
+                  <button class="wd-swot__item" type="button" data-swot-item data-cat="T" data-prio="3" data-title="Уход кадров из отрасли" data-note="Сменный персонал уходит, вместе с ним меняются команды клиентов и падает потребность в части функций." data-action="Снижать зависимость от людей: автоматизация, шаблоны, удержание клиентов и расширение на смежные отрасли.">Уход кадров из отрасли<i>3</i></button>
+                </div>
+              </div>
+            </div>
+
+            <div class="wd-swot__detail" data-swot-detail>
+              <div class="wd-swot__detail-top">
+                <span class="wd-swot__badge wd-swot__badge--s" data-swot-badge>S</span>
+                <div><small data-swot-kind>Сильная сторона</small><h4 data-swot-title>Единая платформа «от кадров до финансов»</h4></div>
+              </div>
+              <div class="wd-swot__prio"><span>Приоритет</span><b data-swot-prio>5 / 5</b><i><em data-swot-prio-bar style="width:100%"></em></i></div>
+              <p data-swot-note>Один контур вместо Excel, чатов и разрозненных сервисов: меньше ручных переносов, меньше ошибок в зарплате и финансах.</p>
+              <div class="wd-swot__action"><span>Что делать</span><b data-swot-action>Продавать пакетом и считать экономию на интеграциях: одна подписка дешевле связки из трёх систем.</b></div>
+            </div>
+          </div>
+          <p class="wd-note">Каждый пункт кликабелен. Приоритет 5 — делать сейчас, 4 — в ближайший квартал, 3 — держать в плане.</p>
         </div>
 
         <div class="results-panel" style="margin-top:16px">
@@ -997,7 +1064,7 @@
       </div>
     </section>
 
-    <section class="section section--tint" id="vigirs">
+    <section class="section section--tint" id="vigirs" data-deck>
       <div class="container">
         <div class="section-head">
           <div>
@@ -1094,7 +1161,7 @@
             </div>
           </div>
           <div class="kp__body">
-            <div class="kp__main">
+            <div class="kp__main" data-minideck>
               <h4>Проблема</h4>
               <p>Охранные, клининговые, сервисные и строительные компании держат смены в Excel, графики — в чатах, а зарплату считают вручную. В итоге переработки не учитываются, зарплата считается с ошибками, а руководитель не видит реальную картину до конца месяца.</p>
 
@@ -1176,7 +1243,7 @@
     </section>
 
 <!-- ═══════════════ LAB 1 · STAKEHOLDERS & MARKET ═══════════════ -->
-    <section class="section section--tint" id="lab1">
+    <section class="section section--tint" id="lab1" data-deck>
       <div class="container">
         <div class="section-head">
           <div>
@@ -1267,12 +1334,31 @@
         </div>
         <p class="note-line">Вывод: WorkDo выигрывает за счёт связки «смены + зарплата + финансы» и локализации под РБ/РФ. Слабое место — интеграции и HR-модуль, где сильны 1С и BambooHR. Глобальные Tanda и BambooHR плохо подходят по локализации и цене.</p>
 
-        <div class="small-head">SWOT WorkDo</div>
-        <div class="swot-grid">
-          <div class="swot-card swot-card--s"><h5>S · Сильные стороны</h5><ul><li>Фокус на сменном персонале, а не «на всех»</li><li>Смены, зарплата и финансы в одном окне</li><li>Быстрый запуск без IT-отдела</li><li>Локализация под РФ и Беларусь</li></ul></div>
-          <div class="swot-card swot-card--w"><h5>W · Слабые стороны</h5><ul><li>Молодой бренд, мало отзывов</li><li>Меньше интеграций, чем у 1С/Битрикс24</li><li>Ограниченный HR-модуль</li></ul></div>
-          <div class="swot-card swot-card--o"><h5>O · Возможности</h5><ul><li>Дефицит кадров → рост агентств</li><li>Регулирование ПДн → спрос на защищённые решения</li><li>Приём через ЕРИП и СБП</li></ul></div>
-          <div class="swot-card swot-card--t"><h5>T · Угрозы</h5><ul><li>Демпинг крупных игроков</li><li>Рост комплаенс-требований</li><li>Кибератаки на SaaS</li><li>Макроэкономическая нестабильность</li></ul></div>
+        <div class="small-head">SWOT → TOWS: стратегии WorkDo</div>
+        <div class="wd-block wd-tows" data-tows-block data-reveal>
+          <div class="wd-block__head">
+            <div>
+              <span class="kicker kicker--dark">Из SWOT в действия</span>
+              <h3>Четыре стратегии на стыке квадрантов</h3>
+              <p>SWOT показывает факторы, TOWS превращает их в решения. Нажмите на стратегию — увидите логику, шаги и метрику.</p>
+            </div>
+            <span class="wd-hint">4 стратегии</span>
+          </div>
+          <div class="wd-grid wd-grid--2 wd-tows__grid">
+            <button class="wd-tows__card is-active" type="button" data-tows data-cat="SO" data-title="Отраслевая глубина × кадровый дефицит" data-note="Сильные стороны S1–S2 совпадают с возможностями O1 и O4: рынку нужны готовые отраслевые решения, а бухгалтеры и ассоциации могут их продавать." data-actions="Упаковать «охранный» и «клининговый» пакеты|Продавать через бухгалтеров и отраслевые ассоциации|Считать экономию времени и стоимость ошибок в зарплате" data-metric="2–3 отрасли · CAC партнёрского канала ≤ 310 BYN"><span class="wd-tows__tag">SO</span><b>Отраслевая глубина × кадровый дефицит</b><small>Силы + возможности: наступать там, где рынок уже готов платить.</small></button>
+            <button class="wd-tows__card" type="button" data-tows data-cat="WO" data-title="Партнёрский канал вместо бюджета" data-note="Слабости W1 и W3 компенсируются возможностью O4: партнёры дают доверие и лиды дешевле, чем реклама против 1С и Битрикс24." data-actions="Запустить реферальную программу для бухгалтеров|Дать партнёрам демо, скрипты и процент с подписки|Выйти в РФ через локальных интеграторов" data-metric="Доля партнёрских сделок ≥ 20% · CAC ≤ 310 BYN"><span class="wd-tows__tag">WO</span><b>Партнёрский канал вместо бюджета</b><small>Слабости + возможности: закрыть нехватку бренда чужим доверием.</small></button>
+            <button class="wd-tows__card" type="button" data-tows data-cat="ST" data-title="Комплаенс и отраслевая глубина против угроз" data-note="Сильные S1 и S3 помогают выдержать T1 и T2: единый защищённый контур и облако — аргумент в пользу WorkDo, когда растут требования к ПДн." data-actions="Сделать 2FA, шифрование и DPA частью оффера|Показать сравнение с 1С по стоимости владения|Держать фокус на отраслях, где конкуренты слабее" data-metric="0 критичных инцидентов · рост доли выигранных сделок против 1С"><span class="wd-tows__tag">ST</span><b>Комплаенс и отраслевая глубина против угроз</b><small>Силы + угрозы: превратить безопасность в преимущество.</small></button>
+            <button class="wd-tows__card" type="button" data-tows data-cat="WT" data-title="Фокус и удержание" data-note="Ограниченные ресурсы W4 и нестабильность T3–T4 требуют не распыляться: лучше 2–3 отрасли и низкий отток, чем все модули сразу." data-actions="Заморозить неприоритетные модули|Сфокусироваться на удержании и онбординге|Годовые тарифы и рассрочка для снижения чувствительности к цене" data-metric="Churn ≤ 2% в месяц · NRR ≥ 100%"><span class="wd-tows__tag">WT</span><b>Фокус и удержание</b><small>Слабости + угрозы: сократить фронт и пережить нестабильность.</small></button>
+          </div>
+          <div class="wd-tows__detail" data-tows-detail>
+            <div class="wd-tows__detail-head">
+              <span class="wd-tows__detailtag" data-tows-tag>SO</span>
+              <h4 data-tows-title>Отраслевая глубина × кадровый дефицит</h4>
+            </div>
+            <p data-tows-note>Сильные стороны S1–S2 совпадают с возможностями O1 и O4: рынку нужны готовые отраслевые решения, а бухгалтеры и ассоциации могут их продавать.</p>
+            <ol data-tows-actions><li>Упаковать «охранный» и «клининговый» пакеты</li><li>Продавать через бухгалтеров и отраслевые ассоциации</li><li>Считать экономию времени и стоимость ошибок в зарплате</li></ol>
+            <div class="wd-tows__metric"><span>Метрика</span><b data-tows-metric>2–3 отрасли · CAC партнёрского канала ≤ 310 BYN</b></div>
+          </div>
         </div>
 
         <div class="small-head">Аватар клиента и бизнес-процесс</div>
@@ -1331,7 +1417,7 @@
     </section>
 
     <!-- ═══════════════ LAB 2 · SALES FUNNEL ═══════════════ -->
-    <section class="section" id="lab2">
+    <section class="section" id="lab2" data-deck>
       <div class="container">
         <div class="section-head">
           <div>
@@ -1470,7 +1556,7 @@
     </section>
 
     <!-- ═══════════════ LAB 3 · FINANCIAL MODEL ═══════════════ -->
-    <section class="section section--tint" id="lab3">
+    <section class="section section--tint" id="lab3" data-deck>
       <div class="container">
         <div class="section-head">
           <div>
@@ -1609,7 +1695,7 @@
     </section>
 
     <!-- ═══════════════ LAB 4 · QLIK / BI ═══════════════ -->
-    <section class="section" id="lab4">
+    <section class="section" id="lab4" data-deck>
       <div class="container">
         <div class="section-head">
           <div>
@@ -1782,7 +1868,74 @@
         </div>
 
         <div class="stats-grid" style="margin-bottom:28px"><article class="stat-card" style="--card-accent:#3b82f6;--card-tint:#3b82f618;--card-solid:#3b82f6"><div class="stat-card__icon">▤</div><div class="stat-card__value">5</div><div class="stat-card__label">BI-платформ в сравнительной таблице</div></article><article class="stat-card" style="--card-accent:#0891b2;--card-tint:#0891b218;--card-solid:#0891b2"><div class="stat-card__icon">≡</div><div class="stat-card__value">7</div><div class="stat-card__label">критериев оценки платформ</div></article><article class="stat-card" style="--card-accent:#10b981;--card-tint:#10b98118;--card-solid:#10b981"><div class="stat-card__icon">★</div><div class="stat-card__value">2</div><div class="stat-card__label">платформы из «Квадрата Гартнера» (Qlik, Power BI)</div></article><article class="stat-card" style="--card-accent:#0f766e;--card-tint:#0f766e18;--card-solid:#0f766e"><div class="stat-card__icon">✓</div><div class="stat-card__value">Metabase</div><div class="stat-card__label">выбор на старте: цена, скорость, self-hosted</div></article></div>
-<div class="table-card">
+<div class="wd-block" data-reveal>
+          <div class="wd-block__head">
+            <div>
+              <span class="kicker kicker--dark">Выбор платформы</span>
+              <h3>Переключите платформу: кому и когда подходит</h3>
+              <p>Пять BI-инструментов в одном переключателе. Ниже — та же сравнительная таблица по семи критериям.</p>
+            </div>
+            <span class="wd-hint">5 платформ</span>
+          </div>
+          <div class="wd-tabs" data-tabs>
+            <div class="wd-tabs__bar" role="tablist" aria-label="BI-платформы">
+              <button class="wd-tab is-active" type="button" data-tab="bi-qlik">Qlik Sense</button>
+              <button class="wd-tab" type="button" data-tab="bi-power">Power BI</button>
+              <button class="wd-tab" type="button" data-tab="bi-tableau">Tableau</button>
+              <button class="wd-tab" type="button" data-tab="bi-metabase">Metabase</button>
+              <button class="wd-tab" type="button" data-tab="bi-looker">Looker Studio</button>
+            </div>
+            <div class="wd-tabs__panels">
+              <div class="wd-panel is-active" data-tab-panel="bi-qlik">
+                <div class="wd-grid wd-grid--4">
+                  <div class="wd-kpi"><b>Лидер</b><span>позиция в «Квадрате Гартнера»</span></div>
+                  <div class="wd-kpi"><b>Ассоциативная модель</b><span>сильная сторона для сложных данных</span></div>
+                  <div class="wd-kpi"><b>Высокая</b><span>цена per-user</span></div>
+                  <div class="wd-kpi wd-kpi--accent"><b>BI-команда</b><span>когда данных много и есть аналитики</span></div>
+                </div>
+                <p class="wd-note">Qlik Sense — выбор для зрелой аналитики: ассоциативная модель и богатые коннекторы. Для стартапа дорого и требует квалификации.</p>
+              </div>
+              <div class="wd-panel" data-tab-panel="bi-power" hidden>
+                <div class="wd-grid wd-grid--4">
+                  <div class="wd-kpi"><b>Лидер</b><span>позиция в «Квадрате Гартнера»</span></div>
+                  <div class="wd-kpi"><b>Экосистема Microsoft</b><span>сила интеграций и знакомый интерфейс</span></div>
+                  <div class="wd-kpi"><b>Средняя</b><span>цена Pro / PPU</span></div>
+                  <div class="wd-kpi wd-kpi--accent"><b>Microsoft-стек</b><span>когда команда уже в Excel, Azure и Bitrix</span></div>
+                </div>
+                <p class="wd-note">Power BI — компромисс между ценой и возможностями. Хорошо ложится на команду, которая уже работает в экосистеме Microsoft.</p>
+              </div>
+              <div class="wd-panel" data-tab-panel="bi-tableau" hidden>
+                <div class="wd-grid wd-grid--4">
+                  <div class="wd-kpi"><b>Лидер / визионер</b><span>позиция в «Квадрате Гартнера»</span></div>
+                  <div class="wd-kpi"><b>Визуализация</b><span>сильная сторона сторителлинга данных</span></div>
+                  <div class="wd-kpi"><b>Высокая</b><span>цена лицензий</span></div>
+                  <div class="wd-kpi wd-kpi--accent"><b>Презентации</b><span>когда важны красивые и сложные дашборды</span></div>
+                </div>
+                <p class="wd-note">Tableau — про визуальную аналитику и презентации. Для ежедневных операционных дашбордов WorkDo это избыточно и дорого.</p>
+              </div>
+              <div class="wd-panel" data-tab-panel="bi-metabase" hidden>
+                <div class="wd-grid wd-grid--4">
+                  <div class="wd-kpi"><b>Вне квадрата</b><span>не входит в лидеры Гартнера</span></div>
+                  <div class="wd-kpi"><b>Низкая цена</b><span>open-source и self-hosted</span></div>
+                  <div class="wd-kpi"><b>Быстрый старт</b><span>базовые дашборды за дни</span></div>
+                  <div class="wd-kpi wd-kpi--accent"><b>Стартап</b><span>выбор WorkDo на раннем этапе</span></div>
+                </div>
+                <p class="wd-note">Metabase закрывает базовые дашборды без затрат на лицензии. Ограничение — масштабирование и сложная аналитика, поэтому при росте нужна миграция.</p>
+              </div>
+              <div class="wd-panel" data-tab-panel="bi-looker" hidden>
+                <div class="wd-grid wd-grid--4">
+                  <div class="wd-kpi"><b>Вне квадрата</b><span>не входит в лидеры Гартнера</span></div>
+                  <div class="wd-kpi"><b>Google-стек</b><span>сила интеграций с Analytics и Sheets</span></div>
+                  <div class="wd-kpi"><b>Бесплатно</b><span>цена входа</span></div>
+                  <div class="wd-kpi wd-kpi--accent"><b>Простые отчёты</b><span>когда нужны лёгкие дашборды в облаке</span></div>
+                </div>
+                <p class="wd-note">Looker Studio удобен для простых отчётов и Google-источников. Для финансовой модели и сложных связей данных возможностей не хватает.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-card">
           <div class="table-card__bar"><span class="table-card__title">Сравнительная характеристика BI-платформ</span><span class="table-card__count">5 платформ · 7 критериев</span></div>
           <div class="table-scroll">
             <table class="data-table">
@@ -1811,7 +1964,7 @@
     </section>
 
     <!-- ═══════════════ LAB 6 · SECURITY ═══════════════ -->
-    <section class="section" id="lab6">
+    <section class="section" id="lab6" data-deck>
       <div class="container">
         <div class="section-head">
           <div>
@@ -2039,7 +2192,7 @@
     </section>
 
     <!-- ═══════════════ LAB 7 · E-MONEY & PAYMENTS ═══════════════ -->
-    <section class="section section--tint" id="lab7">
+    <section class="section section--tint" id="lab7" data-deck>
       <div class="container">
         <div class="section-head">
           <div>

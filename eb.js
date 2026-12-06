@@ -1087,9 +1087,311 @@
     });
   }
 
+  /* ─────────────────────────  Section decks: длинный текст → вкладки  ───────────────────────── */
+
+  var DECK_LABELS = {
+    tema2: ['Задание 1', 'Задание 2', 'Задание 3', 'Задание 4'],
+    tema4: ['Теория', 'Кейсы НПД', 'ИП', 'ФСЗН', 'Самозанятые', 'Юрлица', 'Практика'],
+    tema5: ['Задание 1', 'Остервальдер', 'PEST', 'Портер', 'SWOT'],
+    vigirs: ['Обзор', 'Типы требований', 'Различия'],
+    lab1: ['Сводка', 'Стейкхолдеры', 'Ключевые', 'TAM / SAM / SOM', 'Конкуренты', 'TOWS', 'Аватар', 'BPMN'],
+    lab2: ['Сводка', 'Каналы', 'Воронка', 'Юнит-экономика', 'План'],
+    lab3: ['Сводка', 'P&L', 'Юнит-экономика', 'NPV / IRR'],
+    lab4: ['Сводка', 'Требования ТЗ', 'Вопросы', 'Qlik', 'KPI'],
+    lab6: ['Сводка', 'Ресурсы', 'Данные', 'Угрозы', 'КЦД', 'Защита', 'Вход', 'Инцидент'],
+    lab7: ['Сводка', 'Способы оплаты', 'Путь платежа', 'ЕРИП', 'Деньги / крипта', 'Крипта WorkDo', 'Мир', 'Регулирование', 'Криптобанки', 'Рынок']
+  };
+
+  function deckLabel(text) {
+    var s = (text || '').replace(/\s+/g, ' ').trim();
+    s = s.replace(/^Задание\s*(\d+)\.\s*/i, '$1 · ');
+    s = s.replace(/^Задачи\.\s*/i, '');
+    if (s.length > 34) s = s.slice(0, 32).replace(/[\s,.;:—–-]+$/, '') + '…';
+    return s || 'Раздел';
+  }
+
+  function initDecks() {
+    qsa(document, '[data-deck]').forEach(function (section) {
+      if (section.getAttribute('data-deck-ready')) return;
+      var container = section.querySelector('.container');
+      if (!container) return;
+
+      var nodes = Array.prototype.slice.call(container.children).filter(function (el) {
+        return !el.classList.contains('section-head') && !el.classList.contains('wd-deck');
+      });
+      if (nodes.length < 4) return;
+
+      var groups = [];
+      var current = null;
+      nodes.forEach(function (el) {
+        if (el.classList.contains('small-head')) {
+          current = { head: el, items: [el] };
+          groups.push(current);
+        } else {
+          if (!current) {
+            current = { head: null, items: [] };
+            groups.push(current);
+          }
+          current.items.push(el);
+        }
+      });
+
+      if (groups.length < 2) return;
+
+      var labels = DECK_LABELS[section.id] || [];
+      var deck = document.createElement('div');
+      deck.className = 'wd-deck';
+      var bar = document.createElement('div');
+      bar.className = 'wd-deck__bar';
+      bar.setAttribute('role', 'tablist');
+      bar.setAttribute('aria-label', 'Подразделы: ' + section.id);
+      var panels = document.createElement('div');
+      panels.className = 'wd-deck__panels';
+      var buttons = [];
+      var panelEls = [];
+
+      groups.forEach(function (group, i) {
+        var label = labels[i] || deckLabel(group.head ? group.head.textContent : '');
+        var id = 'deck-' + section.id + '-' + i;
+
+        var panel = document.createElement('div');
+        panel.className = 'wd-deck__panel' + (i === 0 ? ' is-active' : '');
+        panel.id = id;
+        panel.setAttribute('role', 'tabpanel');
+
+        group.items.forEach(function (el) { panel.appendChild(el); });
+        panels.appendChild(panel);
+        panelEls.push(panel);
+
+        var btn = document.createElement('button');
+        btn.className = 'wd-deck__tab' + (i === 0 ? ' is-active' : '');
+        btn.type = 'button';
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-controls', id);
+        btn.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+        btn.setAttribute('tabindex', i === 0 ? '0' : '-1');
+        btn.textContent = label;
+        btn.title = group.head ? group.head.textContent.trim() : label;
+        bar.appendChild(btn);
+        buttons.push(btn);
+      });
+
+      deck.appendChild(bar);
+      deck.appendChild(panels);
+      container.appendChild(deck);
+      section.setAttribute('data-deck-ready', '1');
+
+      function activate(index, focus) {
+        buttons.forEach(function (b, i) {
+          var on = i === index;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+          b.setAttribute('tabindex', on ? '0' : '-1');
+          panelEls[i].classList.toggle('is-active', on);
+          if (on) {
+            panelEls[i].removeAttribute('hidden');
+            qsa(panelEls[i], '[data-reveal]').forEach(function (el) { el.classList.add('in'); });
+          } else {
+            panelEls[i].setAttribute('hidden', '');
+          }
+        });
+        if (focus) buttons[index].focus();
+      }
+
+      buttons.forEach(function (btn, i) {
+        btn.addEventListener('click', function () { activate(i, false); });
+        btn.addEventListener('keydown', function (e) {
+          var next = null;
+          if (e.key === 'ArrowRight') next = (i + 1) % buttons.length;
+          if (e.key === 'ArrowLeft') next = (i - 1 + buttons.length) % buttons.length;
+          if (e.key === 'Home') next = 0;
+          if (e.key === 'End') next = buttons.length - 1;
+          if (next != null) { e.preventDefault(); activate(next, true); }
+        });
+      });
+
+      activate(0, false);
+
+      /* Если в URL есть якорь на скрытый элемент — открыть его вкладку. */
+      function syncHash() {
+        var id = (window.location.hash || '').replace('#', '');
+        if (!id) return;
+        var target = document.getElementById(id);
+        if (!target || !panelEls.some(function (p) { return p.contains(target); })) return;
+        for (var i = 0; i < panelEls.length; i++) {
+          if (panelEls[i].contains(target)) { activate(i, false); break; }
+        }
+      }
+      window.addEventListener('hashchange', syncHash);
+      syncHash();
+    });
+  }
+
+  function initMiniDecks() {
+    qsa(document, '[data-minideck]').forEach(function (root) {
+      if (root.getAttribute('data-minideck-ready')) return;
+      var nodes = Array.prototype.slice.call(root.children);
+      var groups = [];
+      var current = null;
+      nodes.forEach(function (el) {
+        if (el.tagName === 'H4') {
+          current = { title: el.textContent.trim(), items: [el] };
+          groups.push(current);
+        } else {
+          if (!current) { current = { title: 'Введение', items: [] }; groups.push(current); }
+          current.items.push(el);
+        }
+      });
+      if (groups.length < 2) return;
+
+      var deck = document.createElement('div');
+      deck.className = 'wd-deck wd-deck--mini';
+      var bar = document.createElement('div');
+      bar.className = 'wd-deck__bar';
+      bar.setAttribute('role', 'tablist');
+      var panels = document.createElement('div');
+      panels.className = 'wd-deck__panels';
+      var buttons = [];
+      var panelEls = [];
+
+      groups.forEach(function (group, i) {
+        var id = 'minideck-' + i + '-' + Math.random().toString(36).slice(2, 7);
+        var panel = document.createElement('div');
+        panel.className = 'wd-deck__panel' + (i === 0 ? ' is-active' : '');
+        panel.id = id;
+        group.items.forEach(function (el) { panel.appendChild(el); });
+        panels.appendChild(panel);
+        panelEls.push(panel);
+
+        var btn = document.createElement('button');
+        btn.className = 'wd-deck__tab' + (i === 0 ? ' is-active' : '');
+        btn.type = 'button';
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-controls', id);
+        btn.textContent = group.title;
+        bar.appendChild(btn);
+        buttons.push(btn);
+      });
+
+      deck.appendChild(bar);
+      deck.appendChild(panels);
+      root.appendChild(deck);
+      root.setAttribute('data-minideck-ready', '1');
+
+      function activate(index) {
+        buttons.forEach(function (b, i) {
+          b.classList.toggle('is-active', i === index);
+          b.setAttribute('aria-selected', i === index ? 'true' : 'false');
+          panelEls[i].classList.toggle('is-active', i === index);
+          if (i === index) panelEls[i].removeAttribute('hidden');
+          else panelEls[i].setAttribute('hidden', '');
+        });
+      }
+
+      buttons.forEach(function (btn, i) {
+        btn.addEventListener('click', function () { activate(i); });
+      });
+      activate(0);
+    });
+  }
+
+  /* ─────────────────────────  SWOT и TOWS  ───────────────────────── */
+
+  var SWOT_KIND = {
+    S: 'Сильная сторона',
+    W: 'Слабая сторона',
+    O: 'Возможность',
+    T: 'Угроза'
+  };
+
+  function initSwot() {
+    qsa(document, '[data-swot]').forEach(function (wrap) {
+      var items = qsa(wrap, '[data-swot-item]');
+      if (!items.length) return;
+      var badge = wrap.querySelector('[data-swot-badge]');
+      var kind = wrap.querySelector('[data-swot-kind]');
+      var title = wrap.querySelector('[data-swot-title]');
+      var prio = wrap.querySelector('[data-swot-prio]');
+      var prioBar = wrap.querySelector('[data-swot-prio-bar]');
+      var note = wrap.querySelector('[data-swot-note]');
+      var action = wrap.querySelector('[data-swot-action]');
+
+      function apply(btn) {
+        var cat = btn.getAttribute('data-cat') || 'S';
+        var p = +(btn.getAttribute('data-prio') || 3);
+        items.forEach(function (b) {
+          var on = b === btn;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        if (badge) {
+          badge.textContent = cat;
+          badge.className = 'wd-swot__badge wd-swot__badge--' + cat.toLowerCase();
+        }
+        if (kind) kind.textContent = SWOT_KIND[cat] || '';
+        if (title) title.textContent = btn.getAttribute('data-title') || '';
+        if (prio) prio.textContent = p + ' / 5';
+        if (prioBar) prioBar.style.width = Math.max(0, Math.min(100, p / 5 * 100)) + '%';
+        if (note) note.textContent = btn.getAttribute('data-note') || '';
+        if (action) action.textContent = btn.getAttribute('data-action') || '';
+      }
+
+      items.forEach(function (btn) {
+        btn.setAttribute('aria-pressed', btn.classList.contains('is-active') ? 'true' : 'false');
+        btn.addEventListener('click', function () { apply(btn); });
+      });
+      var active = items.filter(function (b) { return b.classList.contains('is-active'); })[0] || items[0];
+      apply(active);
+    });
+  }
+
+  function initTows() {
+    qsa(document, '[data-tows-block]').forEach(function (wrap) {
+      var cards = qsa(wrap, '[data-tows]');
+      if (!cards.length) return;
+      var tag = wrap.querySelector('[data-tows-tag]');
+      var title = wrap.querySelector('[data-tows-title]');
+      var note = wrap.querySelector('[data-tows-note]');
+      var actions = wrap.querySelector('[data-tows-actions]');
+      var metric = wrap.querySelector('[data-tows-metric]');
+
+      function apply(card) {
+        cards.forEach(function (c) {
+          var on = c === card;
+          c.classList.toggle('is-active', on);
+          c.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        if (tag) tag.textContent = card.getAttribute('data-cat') || '';
+        if (title) title.textContent = card.getAttribute('data-title') || '';
+        if (note) note.textContent = card.getAttribute('data-note') || '';
+        if (metric) metric.textContent = card.getAttribute('data-metric') || '';
+        if (actions) {
+          actions.innerHTML = '';
+          (card.getAttribute('data-actions') || '').split('|').forEach(function (text) {
+            if (!text.trim()) return;
+            var li = document.createElement('li');
+            li.textContent = text.trim();
+            actions.appendChild(li);
+          });
+        }
+      }
+
+      cards.forEach(function (card) {
+        card.setAttribute('aria-pressed', card.classList.contains('is-active') ? 'true' : 'false');
+        card.addEventListener('click', function () { apply(card); });
+      });
+      var active = cards.filter(function (c) { return c.classList.contains('is-active'); })[0] || cards[0];
+      apply(active);
+    });
+  }
+
   /* ─────────────────────────  Boot  ───────────────────────── */
 
   initChrome();
+  initDecks();
+  initMiniDecks();
+  initSwot();
+  initTows();
   initTabs();
   initDonuts();
   initPyramid();

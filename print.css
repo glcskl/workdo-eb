@@ -89,9 +89,22 @@ h3, h4, h5, h6 { font-size: 14pt !important; }
 
 /* ─── Интерактивные компоненты: печать ─── */
 .wd-hint, .wd-tabs__bar, .wd-pay__actions, .wd-pay__rail, .wd-regimes,
-.wd-chip-row { display: none !important; }
-.wd-panel { display: block !important; }
-.wd-panel[hidden] { display: block !important; }
+.wd-chip-row, .wd-deck__bar { display: none !important; }
+.wd-panel, .wd-deck__panel { display: block !important; }
+.wd-panel[hidden], .wd-deck__panel[hidden] { display: block !important; }
+.wd-deck { margin-top: 0 !important; }
+.wd-deck__panels { margin-top: 0 !important; }
+.wd-deck__panel { margin-bottom: 22px !important; }
+.wd-deck__panel + .wd-deck__panel { border-top: 1px solid #bcbcbc !important; padding-top: 22px !important; }
+.wd-deck__panel > .small-head { margin-top: 0 !important; }
+.wd-swot__layout, .wd-tows__grid { grid-template-columns: 1fr !important; }
+.wd-swot__scale { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
+.wd-swot__detail, .wd-tows__detail { position: static !important; }
+.wd-swot__quad, .wd-swot__item, .wd-tows__card, .wd-swot__detail,
+.wd-tows__detail, .wd-deck__panel { break-inside: avoid; page-break-inside: avoid; }
+.wd-swot__item, .wd-tows__card { background: #fff !important; border: 1px solid #bcbcbc !important; color: #000 !important; }
+.wd-swot__badge, .wd-tows__tag, .wd-tows__detailtag { background: #f2f2f2 !important; color: #000 !important; }
+.wd-swot__prio em, .wd-tows__metric { background: #555 !important; }
 .wd-kpi, .wd-card, .wd-detail__big, .wd-detail__meta div, .wd-risk__detail,
 .wd-calc, .wd-pay__body, .wd-block, .wd-pyramid__row, .wd-stage, .wd-yearbar,
 .wd-risk__cell {

@@ -1385,6 +1385,128 @@
     });
   }
 
+  /* ─────────────────────────  Тема 5: канва, PEST, пять сил  ───────────────────────── */
+
+  function initCanvas() {
+    qsa(document, '[data-canvas]').forEach(function (wrap) {
+      var cells = qsa(wrap, '[data-canvas-cell]');
+      if (!cells.length) return;
+      var kicker = wrap.querySelector('[data-canvas-kicker]');
+      var title = wrap.querySelector('[data-canvas-title]');
+      var note = wrap.querySelector('[data-canvas-note]');
+      var list = wrap.querySelector('[data-canvas-list]');
+      var metric = wrap.querySelector('[data-canvas-metric]');
+      var metricLabel = wrap.querySelector('[data-canvas-metric-label]');
+      var detail = wrap.querySelector('[data-canvas-detail]');
+
+      function apply(cell) {
+        cells.forEach(function (c) {
+          var on = c === cell;
+          c.classList.toggle('is-active', on);
+          c.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        var num = cells.indexOf(cell) + 1;
+        if (kicker) kicker.textContent = 'Блок ' + ('0' + num).slice(-2) + ' / 09 · ' + (cell.getAttribute('data-kicker') || '');
+        if (title) title.textContent = cell.getAttribute('data-title') || '';
+        if (note) note.textContent = cell.getAttribute('data-note') || '';
+        if (metric) metric.textContent = cell.getAttribute('data-metric') || '';
+        if (metricLabel) metricLabel.textContent = cell.getAttribute('data-metric-label') || '';
+        if (list) {
+          list.innerHTML = '';
+          (cell.getAttribute('data-bullets') || '').split('|').forEach(function (text) {
+            if (!text.trim()) return;
+            var li = document.createElement('li');
+            li.textContent = text.trim();
+            list.appendChild(li);
+          });
+        }
+        if (detail) detail.style.setProperty('--tone', cell.getAttribute('data-tone') || '#10b981');
+      }
+
+      cells.forEach(function (cell) {
+        cell.addEventListener('click', function () { apply(cell); });
+      });
+      apply(cells.filter(function (c) { return c.classList.contains('is-active'); })[0] || cells[0]);
+    });
+  }
+
+  function initPest() {
+    qsa(document, '[data-pest]').forEach(function (wrap) {
+      var cards = qsa(wrap, '[data-pest-card]');
+      if (!cards.length) return;
+      var letter = wrap.querySelector('[data-pest-letter]');
+      var title = wrap.querySelector('[data-pest-title]');
+      var trend = wrap.querySelector('[data-pest-trend]');
+      var note = wrap.querySelector('[data-pest-note]');
+      var action = wrap.querySelector('[data-pest-action]');
+      var score = wrap.querySelector('[data-pest-score]');
+      var bar = wrap.querySelector('[data-pest-bar]');
+      var detail = wrap.querySelector('[data-pest-detail]');
+
+      function apply(card) {
+        cards.forEach(function (c) {
+          var on = c === card;
+          c.classList.toggle('is-active', on);
+          c.setAttribute('aria-pressed', on ? 'true' : 'false');
+          var level = +(c.getAttribute('data-impact') || 0);
+          qsa(c, '.wd-pest__meter i').forEach(function (seg, i) {
+            seg.classList.toggle('is-on', i < level);
+          });
+        });
+        var impact = +(card.getAttribute('data-impact') || 0);
+        var tone = card.getAttribute('data-tone') || '#3b82f6';
+        if (letter) letter.textContent = card.getAttribute('data-letter') || '';
+        if (title) title.textContent = card.getAttribute('data-title') || '';
+        if (trend) trend.textContent = card.getAttribute('data-trend') || '';
+        if (note) note.textContent = card.getAttribute('data-note') || '';
+        if (action) action.textContent = card.getAttribute('data-action') || '';
+        if (score) score.textContent = impact + ' / 5';
+        if (bar) bar.style.width = (impact / 5 * 100) + '%';
+        if (detail) detail.style.setProperty('--tone', tone);
+      }
+
+      cards.forEach(function (card) {
+        card.addEventListener('click', function () { apply(card); });
+      });
+      apply(cards.filter(function (c) { return c.classList.contains('is-active'); })[0] || cards[0]);
+    });
+  }
+
+  function initForces() {
+    qsa(document, '[data-forces]').forEach(function (wrap) {
+      var forces = qsa(wrap, '[data-force]');
+      if (!forces.length) return;
+      var title = wrap.querySelector('[data-force-title]');
+      var note = wrap.querySelector('[data-force-note]');
+      var action = wrap.querySelector('[data-force-action]');
+      var level = wrap.querySelector('[data-force-level]');
+      var label = wrap.querySelector('[data-force-label]');
+      var bar = wrap.querySelector('[data-force-bar]');
+      var detail = wrap.querySelector('[data-forces-detail]');
+
+      function apply(force) {
+        forces.forEach(function (f) {
+          var on = f === force;
+          f.classList.toggle('is-active', on);
+          f.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        var value = +(force.getAttribute('data-level') || 0);
+        if (title) title.textContent = force.getAttribute('data-title') || '';
+        if (note) note.textContent = force.getAttribute('data-note') || '';
+        if (action) action.textContent = force.getAttribute('data-action') || '';
+        if (level) level.textContent = value + ' / 5';
+        if (label) label.textContent = force.getAttribute('data-label') || '';
+        if (bar) bar.style.width = (value / 5 * 100) + '%';
+        if (detail) detail.style.setProperty('--tone', force.getAttribute('data-tone') || '#3b82f6');
+      }
+
+      forces.forEach(function (force) {
+        force.addEventListener('click', function () { apply(force); });
+      });
+      apply(forces.filter(function (f) { return f.classList.contains('is-active'); })[0] || forces[0]);
+    });
+  }
+
   /* ─────────────────────────  KPI: flip + счётчики  ───────────────────────── */
 
   var KPI_DETAIL = {
@@ -1801,6 +1923,9 @@
   initRadar();
   initGoals();
   initShare();
+  initCanvas();
+  initPest();
+  initForces();
   initDecks();
   initMiniDecks();
   initSwot();

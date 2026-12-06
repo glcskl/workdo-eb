@@ -140,3 +140,24 @@ h3, h4, h5, h6 { font-size: 14pt !important; }
 .wd-yearbar i:last-child { background: #999 !important; }
 .wd-risk__cell--low, .wd-risk__cell--mid, .wd-risk__cell--high { background: #f2f2f2 !important; }
 .wd-risk__threat { display: inline-block !important; border: 1px solid #bcbcbc !important; background: #fff !important; color: #000 !important; }
+
+/* Тема 5: канва, PEST и пять сил */
+.wd-canvas__layout, .wd-pest__layout, .wd-forces__layout { grid-template-columns: 1fr !important; }
+.wd-canvas__grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+.wd-pest__grid { grid-template-columns: 1fr 1fr !important; }
+.wd-canvas__cell, .wd-pest__card, .wd-force, .wd-canvas__detail,
+.wd-pest__detail, .wd-forces__detail { break-inside: avoid; page-break-inside: avoid; }
+.wd-canvas__detail, .wd-forces__detail { background: #fff !important; color: #000 !important; border: 1px solid #bcbcbc !important; box-shadow: none !important; }
+.wd-canvas__detail h4, .wd-forces__detail h4, .wd-canvas__detail > p,
+.wd-forces__detail > p, .wd-canvas__list li, .wd-canvas__metric span,
+.wd-forces__action b, .wd-forces__level span { color: #000 !important; }
+.wd-canvas__metric b, .wd-forces__level b, .wd-canvas__detailkick,
+.wd-forces__kick, .wd-forces__action span { color: #555 !important; }
+.wd-canvas__list li::before { background: #555 !important; }
+.wd-canvas__metric, .wd-forces__level { border-color: #ccc !important; }
+.wd-canvas__detail, .wd-canvas__metric, .wd-forces__level, .wd-forces__action { box-shadow: none !important; }
+.wd-canvas__cell.is-active, .wd-pest__card.is-active, .wd-force.is-active { border-color: #555 !important; box-shadow: none !important; background: #fff !important; }
+.wd-pest__detail, .wd-pest__action { background: #fff !important; }
+.wd-pest__impact em, .wd-pest__meter i.is-on, .wd-force .force-meter i.on { background: #555 !important; }
+.wd-pest__detailtop > span { background: #f2f2f2 !important; color: #000 !important; }
+.wd-pest__action b { color: #000 !important; }

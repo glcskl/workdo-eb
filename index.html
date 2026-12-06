@@ -8,7 +8,7 @@
   <title>Лабораторные работы · Электронный бизнес · WorkDo</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="./fonts/fonts.css" />
-  <link rel="stylesheet" href="./styles.css?v=unified-v1" />
+  <link rel="stylesheet" href="./styles.css?v=unified-v2" />
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
   <script>document.documentElement.classList.add('js');</script>
   <style>
@@ -39,12 +39,6 @@
 .avatar-card dt { color: var(--muted); }
 .avatar-card dd { margin: 0; color: #2d2d2d; }
 @media (max-width:820px){ .avatar-grid{grid-template-columns:1fr;} .avatar-card dl{grid-template-columns:1fr;} }
-.chart-bars { display: grid; gap: 10px; margin-top: 6px; }
-.cb-row { display: grid; grid-template-columns: 190px 1fr 76px; align-items: center; gap: 12px; font-size: 12.5px; }
-.cb-track { height: 10px; border-radius: 99px; background: var(--tint); overflow: hidden; }
-.cb-fill { height: 100%; border-radius: 99px; background: var(--w-grad, var(--grad)); }
-.cb-val { text-align: right; font-weight: 650; font-variant-numeric: tabular-nums; }
-@media (max-width:560px){ .cb-row{grid-template-columns:1fr auto; gap:2px 10px;} .cb-row .cb-track{grid-column:1/-1;} }
 .tag-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
 
 
@@ -141,7 +135,7 @@
 }
 
   </style>
-  <link rel="stylesheet" href="./print.css?v=unified-v1" media="print" />
+  <link rel="stylesheet" href="./print.css?v=unified-v2" media="print" />
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -189,7 +183,7 @@
           <a class="btn btn--outline btn--lg" href="#wave1">Волна 1: основы и расчёты</a>
         </div>
         <div class="hero__meta">
-          <span>15 разделов</span><i></i><span>43 таблицы</span><i></i><span>4 файла</span><i></i><span>1 650 клиентов</span>
+          <span>6 клиентов сейчас</span><i></i><span>1 650 к 2028</span><i></i><span>58 BYN/мес</span><i></i><span>43 таблицы</span>
         </div>
       </div>
     </section>
@@ -198,21 +192,21 @@
       <div class="container">
         <div class="section-head" data-reveal>
           <div>
-            <span class="kicker">География выручки · 2028</span>
+            <span class="kicker">01 / География выручки · 2028</span>
             <h2>Карта выручки WorkDo: Россия и Беларусь</h2>
-            <p class="section-head__sub" id="mapDescription">1 650 клиентов и 3,67 млн BYN выручки подписки превращаются в 3D-рельеф: высота и цвет гексагонов — плотность выручки по городам присутствия.</p>
+            <p class="section-head__sub" id="mapDescription">1 650 клиентов и 3 672 000 BYN выручки подписки к 2028 году — 28 городов присутствия. Сейчас у WorkDo 6 клиентов и 348 BYN/мес по тарифу 58 BYN. Высота и цвет гексагонов — плотность выручки.</p>
           </div>
-          <p class="section-head__note">Распределение клиентов по городам — модельное допущение для визуализации. Сумма сходится с финмоделью: 1 650 клиентов, 3,67 млн BYN подписки.</p>
+          <p class="section-head__note">Сейчас — <b>6 реальных клиентов</b> и 348 BYN/мес по минимальному тарифу WorkDo 58 BYN. Карта показывает прогнозную географию к 2028 году; распределение клиентов по городам — модельное допущение, сумма сходится с финмоделью: 1 650 клиентов и 3,67 млн BYN подписки.</p>
         </div>
 
         <div class="map-card" data-reveal>
           <div class="map-card__bar">
-            <div class="map-card__title"><span class="pulse-dot"></span> Плотность выручки — 3D-гексагоны</div>
+            <div class="map-card__title"><span class="pulse-dot"></span> Плотность выручки — 3D-гексагоны <span class="map-live" title="Реальные данные WorkDo: 6 клиентов × 58 BYN/мес">сейчас 6 клиентов</span></div>
             <div class="map-card__controls">
               <div class="segmented" id="mapMetric" role="group" aria-label="Режим карты">
-                <button type="button" data-metric="revenue" class="is-active">Выручка</button>
-                <button type="button" data-metric="clients">Клиенты</button>
+                <button type="button" data-metric="relief" class="is-active">Рельеф 3D</button>
                 <button type="button" data-metric="dots">Точки</button>
+                <button type="button" data-metric="cities">Города</button>
               </div>
               <button class="map-icon-btn" id="mapZoomIn" type="button" aria-label="Приблизить">+</button>
               <button class="map-icon-btn" id="mapZoomOut" type="button" aria-label="Отдалить">−</button>
@@ -232,7 +226,7 @@
         </div>
 
         <div class="city-grid" id="cityGrid"></div>
-        <p class="note-line">Показаны 12 городов с наибольшей выручкой подписки из 28 городов присутствия. Выручка города = клиенты × средняя годовая выручка на клиента (≈ 2 225 BYN).</p>
+        <p class="note-line">Показаны все 28 городов присутствия, отсортированные по выручке подписки. Выручка города = клиенты × средняя годовая выручка на клиента (≈ 2 225 BYN). Сейчас у WorkDo 6 клиентов; распределение по городам — прогноз на 2028 год.</p>
       </div>
     </section>
 
@@ -1161,15 +1155,15 @@
           </div>
           <div class="panel">
             <div class="panel__head"><div><span class="kicker">Bar chart</span><h3>Конверсии по этапам воронки</h3></div></div>
-            <div class="chart-bars">
-              <div class="cb-row"><span>CTR (показ→клик)</span><div class="cb-track"><div class="cb-fill" style="width:4%"></div></div><span class="cb-val">4,0%</span></div>
-              <div class="cb-row"><span>Сайт → лид</span><div class="cb-track"><div class="cb-fill" style="width:5%"></div></div><span class="cb-val">5,0%</span></div>
-              <div class="cb-row"><span>Лид → MQL</span><div class="cb-track"><div class="cb-fill" style="width:50%"></div></div><span class="cb-val">50,0%</span></div>
-              <div class="cb-row"><span>MQL → SQL</span><div class="cb-track"><div class="cb-fill" style="width:40%"></div></div><span class="cb-val">40,0%</span></div>
-              <div class="cb-row"><span>SQL → демо</span><div class="cb-track"><div class="cb-fill" style="width:62.5%"></div></div><span class="cb-val">62,5%</span></div>
-              <div class="cb-row"><span>Демо → триал</span><div class="cb-track"><div class="cb-fill" style="width:60%"></div></div><span class="cb-val">60,0%</span></div>
-              <div class="cb-row"><span>Триал → оплата</span><div class="cb-track"><div class="cb-fill" style="width:50%"></div></div><span class="cb-val">50,0%</span></div>
-              <div class="cb-row"><span>Retention 12 мес.</span><div class="cb-track"><div class="cb-fill" style="width:70%"></div></div><span class="cb-val">70,0%</span></div>
+            <div class="chart chart--bars">
+              <div class="bar-row"><span class="bar-row__label">CTR (показ→клик)</span><div class="bar-track"><span class="bar-fill" style="--w:4%"></span></div><span class="bar-row__value">4,0%</span></div>
+              <div class="bar-row"><span class="bar-row__label">Сайт → лид</span><div class="bar-track"><span class="bar-fill" style="--w:5%"></span></div><span class="bar-row__value">5,0%</span></div>
+              <div class="bar-row"><span class="bar-row__label">Лид → MQL</span><div class="bar-track"><span class="bar-fill" style="--w:50%"></span></div><span class="bar-row__value">50,0%</span></div>
+              <div class="bar-row"><span class="bar-row__label">MQL → SQL</span><div class="bar-track"><span class="bar-fill" style="--w:40%"></span></div><span class="bar-row__value">40,0%</span></div>
+              <div class="bar-row"><span class="bar-row__label">SQL → демо</span><div class="bar-track"><span class="bar-fill" style="--w:62.5%"></span></div><span class="bar-row__value">62,5%</span></div>
+              <div class="bar-row"><span class="bar-row__label">Демо → триал</span><div class="bar-track"><span class="bar-fill" style="--w:60%"></span></div><span class="bar-row__value">60,0%</span></div>
+              <div class="bar-row"><span class="bar-row__label">Триал → оплата</span><div class="bar-track"><span class="bar-fill" style="--w:50%"></span></div><span class="bar-row__value">50,0%</span></div>
+              <div class="bar-row"><span class="bar-row__label">Retention 12 мес.</span><div class="bar-track"><span class="bar-fill" style="--w:70%"></span></div><span class="bar-row__value">70,0%</span></div>
             </div>
             <p class="note-line">Слабое звено — «сайт → лид» (5%) и «триал → оплата» (50%). Именно туда стоит вкладывать A/B-тесты и работу с онбордингом.</p>
           </div>
@@ -1873,6 +1867,7 @@
 
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
   <script src="https://unpkg.com/deck.gl@9.1.14/dist.min.js"></script>
-  <script src="./eb.js?v=unified-v1"></script>
+  <script src="./map-geo.js?v=unified-v2"></script>
+  <script src="./eb.js?v=unified-v2"></script>
 </body>
 </html>

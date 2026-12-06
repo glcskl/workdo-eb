@@ -96,7 +96,6 @@
       '.summary-grid > *',
       '.matrix',
       '.chart',
-      '.chart-bars',
       '.wave-band',
       '.info-card',
       '.req-grid > *',
@@ -208,23 +207,39 @@
       if (document.visibilityState !== 'hidden') revealVisible();
     }, 350);
 
-    /* старый bar-chart в lab2: переносим ширину в --w и анимируем */
-    $$('.chart-bars .cb-fill').forEach(function (el) {
-      var w = el.style.width;
-      if (w) el.style.setProperty('--w', w);
-      el.style.width = '';
-    });
   }
 
-  /* ─────────────────────────  Revenue map  ───────────────────────── */
+  /* ─────────────────────────  Revenue map · 1:1 с эталоном WorkDoCustDev  ───────────────────────── */
 
-  var REV_PER_CLIENT = 3672000 / 1650; // ≈ 2 225,45 BYN в год на клиента
+  var MAP_GEO = window.WORKDO_MAP || { fill: [], border: [], pattern: { core: [], region: [] } };
+  var MAP_DATA = MAP_GEO;
+
+  /* Точные цвета и параметры рельефа из deck.gl hexagon-layer (эталон). */
+  var RELIEF_COLORS = [
+    [1, 152, 189], [73, 227, 206], [216, 254, 181],
+    [254, 237, 177], [254, 173, 84], [209, 55, 78]
+  ];
+  var DOT_COLORS = RELIEF_COLORS;
+  var CITY_CHARSET = Array.from(new Set(
+    'АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдеёжзийклмнопрстуфхцчшщъыьэюя -'
+  ));
+  var MAP_HOME = { center: [47.75, 56.25], zoom: 5.2, pitch: 40.5, bearing: -27 };
+  var EXAMPLE_RADIUS = 2000;
+  var EXAMPLE_ELEVATION_SCALE = 50;
+
+  /* Реальные данные WorkDo: 6 клиентов, тариф от 58 BYN/мес (1 740 ₽). */
+  var REAL_CLIENTS = 6;
+  var REAL_PRICE_BYN = 58;
+  var REAL_MRR = REAL_CLIENTS * REAL_PRICE_BYN;
+
+  /* Прогноз 2028: 28 городов, 1 650 клиентов, 3 672 000 BYN подписки. */
+  var REV_PER_CLIENT = 3672000 / 1650;
 
   var CITIES = [
     ['Минск', 27.5590, 53.9006, 308],
     ['Гомель', 30.9931, 52.4412, 110],
     ['Гродно', 23.8258, 53.6694, 95],
-    ['Витебск', 30.2049, 55.1904, 90],
+    ['Витебск', 30.2049, 55.1904, 108],
     ['Брест', 23.7000, 52.0933, 85],
     ['Могилёв', 30.3325, 53.9000, 80],
     ['Бобруйск', 29.2214, 53.1384, 40],
@@ -233,7 +248,6 @@
     ['Пинск', 26.0953, 52.1111, 24],
     ['Мозырь', 29.2455, 52.0495, 22],
     ['Солигорск', 27.5422, 52.7876, 20],
-    ['Орша', 30.4212, 54.5138, 18],
     ['Новополоцк', 28.6606, 55.5318, 16],
     ['Лида', 25.2997, 53.8833, 14],
     ['Молодечно', 26.8500, 54.3167, 12],
@@ -260,21 +274,38 @@
   });
 
   var TOTAL_CLIENTS = CITIES.reduce(function (s, c) { return s + c.clients; }, 0);
-  var TOTAL_REVENUE = CITIES.reduce(function (s, c) { return s + c.revenue; }, 0);
+  /* Точная цифра финмодели: 1 650 клиентов × ARPU 2028 = 3 672 000 BYN. */
+  var TOTAL_REVENUE = 3672000;
 
-  var RELIEF_COLORS = [
-    [1, 152, 189], [73, 227, 206], [216, 254, 181],
-    [254, 237, 177], [254, 173, 84], [209, 55, 78]
+  var MAJOR_NAMES = CITIES.slice().sort(function (a, b) { return b.revenue - a.revenue; })
+    .slice(0, 5).map(function (c) { return c.name; });
+  var MAJOR_SET = new Set(MAJOR_NAMES);
+
+  /* Города-ориентиры эталонной карты: нужны для силуэта рельефа и масштаба. */
+  var MILLION_CITIES = [
+    ['Москва', 37.6173, 55.7558], ['Санкт-Петербург', 30.3351, 59.9343],
+    ['Новосибирск', 82.9357, 55.0084], ['Екатеринбург', 60.5975, 56.8389],
+    ['Казань', 49.1064, 55.7963], ['Нижний Новгород', 44.0059, 56.3269],
+    ['Челябинск', 61.4035, 55.1644], ['Самара', 50.1002, 53.1959],
+    ['Омск', 73.3242, 54.9885], ['Ростов-на-Дону', 39.7231, 47.2357],
+    ['Уфа', 55.9721, 54.7388], ['Красноярск', 92.8932, 56.0153],
+    ['Воронеж', 39.1836, 51.6720], ['Пермь', 56.2265, 58.0105],
+    ['Волгоград', 44.5133, 48.7080], ['Краснодар', 38.9760, 45.0355],
+    ['Саратов', 46.0343, 51.5336], ['Тюмень', 65.5302, 57.1526],
+    ['Тольятти', 49.4187, 53.5078], ['Ижевск', 53.1959, 56.8525],
+    ['Барнаул', 83.7899, 53.3549], ['Ульяновск', 48.3143, 54.3146],
+    ['Иркутск', 104.3050, 52.2864], ['Хабаровск', 135.0838, 48.4827],
+    ['Владивосток', 131.8855, 43.1155], ['Якутск', 129.6755, 62.0355],
+    ['Махачкала', 47.5028, 42.9764], ['Минск', 27.5590, 53.9006]
   ];
 
-  var MAP_HOME = { center: [32.5, 56.0], zoom: 4.55, pitch: 42, bearing: -24 };
-  var CITY_CHARSET = Array.from(new Set(
-    CITIES.map(function (c) { return c.name; }).join('') + ' -'
-  ));
+  var mapOverlay = null;
+  var mapMode = 'relief';
+  var heatCache = null;
 
-  function hash(seed) {
-    var v = Math.sin(seed * 127.1 + 311.7) * 43758.5453;
-    return v - Math.floor(v);
+  function hashNoise(a, b) {
+    var value = Math.sin(a * 12.9898 + b * 78.233) * 43758.5453;
+    return value - Math.floor(value);
   }
 
   function fmt(n) {
@@ -285,28 +316,139 @@
     return fmt(n) + ' BYN';
   }
 
-  /* Точки-«население» вокруг города: детерминированный диск */
-  function buildPoints(metric) {
-    var points = [];
-    CITIES.forEach(function (city, ci) {
-      var n = Math.max(8, Math.min(180, Math.round(city.clients / 2)));
-      var spread = 0.16 + Math.sqrt(city.clients) * 0.012;
-      for (var i = 0; i < n; i++) {
-        var a = hash(ci * 131 + i * 17.3) * Math.PI * 2;
-        var r = Math.sqrt(hash(ci * 57.7 + i * 7.1)) * spread;
-        points.push({
-          position: [
-            city.lon + Math.cos(a) * r * 1.25,
-            city.lat + Math.sin(a) * r * 0.78
-          ],
-          city: city.name,
-          clients: city.clients / n,
-          revenue: city.revenue / n,
-          weight: metric === 'revenue' ? city.revenue / n : city.clients / n
-        });
-      }
+  function esc(value) {
+    return String(value == null ? '' : value)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function stampPattern(lines, lon, lat, regLon, regLat, coreLon, coreLat, weight, meta) {
+    var pattern = MAP_DATA.pattern || { core: [], region: [] };
+    (pattern.region || []).forEach(function (uv) {
+      lines.push({
+        position: [lon + uv[0] * regLon, lat + uv[1] * regLat],
+        weight: weight,
+        city: meta ? meta.name : null,
+        clients: meta ? meta.clientsPerPoint : 0,
+        revenue: meta ? meta.revenuePerPoint : 0,
+        reference: !!(meta && meta.reference)
+      });
     });
+    (pattern.core || []).forEach(function (uv) {
+      lines.push({
+        position: [lon + uv[0] * coreLon, lat + uv[1] * coreLat],
+        weight: weight,
+        city: meta ? meta.name : null,
+        clients: meta ? meta.clientsPerPoint : 0,
+        revenue: meta ? meta.revenuePerPoint : 0,
+        reference: !!(meta && meta.reference)
+      });
+    });
+  }
+
+  function cityData() {
+    var known = new Set(CITIES.map(function (c) { return c.name; }));
+    var regular = CITIES.filter(function (c) { return !MAJOR_SET.has(c.name); })
+      .map(function (c) { return Object.assign({}, c, { kind: 'city', major: false }); });
+    var major = CITIES.filter(function (c) { return MAJOR_SET.has(c.name); })
+      .map(function (c) { return Object.assign({}, c, { kind: 'city', major: true }); });
+    var million = MILLION_CITIES
+      .filter(function (row) { return !known.has(row[0]); })
+      .map(function (row) {
+        return {
+          name: row[0], lon: row[1], lat: row[2], position: [row[1], row[2]],
+          kind: 'city', major: false, reference: true, clients: 0, revenue: 0
+        };
+      });
+    return { regular: regular, major: major, million: million };
+  }
+
+  /* Рельеф: та же геометрия и тот же рисунок кластеров, что в эталоне.
+     Вес точек нормирован на прогнозную выручку городов, поэтому высота
+     и цвет гексагонов читаются как плотность выручки. */
+  function buildHeatData() {
+    var points = [];
+    var add = function (lon, lat, weight, meta) {
+      points.push({
+        position: [lon, lat],
+        weight: weight,
+        city: meta ? meta.name : null,
+        clients: meta ? meta.clientsPerPoint : 0,
+        revenue: meta ? meta.revenuePerPoint : 0,
+        reference: !!(meta && meta.reference)
+      });
+    };
+
+    MAP_DATA.fill.forEach(function (d) {
+      var scatter = hashNoise(d[0] + 4.7, d[1] + 9.1);
+      if (scatter > 0.08) return;
+      add(d[0], d[1], 0.05, null);
+      add(
+        d[0] + (hashNoise(d[1], d[0]) - 0.5) * 0.05,
+        d[1] + (hashNoise(d[0], d[1]) - 0.5) * 0.03,
+        0.05, null
+      );
+    });
+    MAP_DATA.border.forEach(function (d) {
+      if (hashNoise(d[1] + 2.2, d[0] + 5.5) > 0.06) return;
+      add(d[0], d[1], 0.05, null);
+      add(
+        d[0] + (hashNoise(d[0], d[1]) - 0.5) * 0.04,
+        d[1] + (hashNoise(d[1], d[0]) - 0.5) * 0.025,
+        0.05, null
+      );
+    });
+
+    var pattern = MAP_DATA.pattern || { core: [], region: [] };
+    var patternPoints = (pattern.region || []).length + (pattern.core || []).length;
+    var TOTAL_HEAT = 56000;
+    var major = cityData().major;
+    var regular = cityData().regular;
+    var ours = regular.concat(major);
+
+    ours.forEach(function (city, ci) {
+      var cityWeight = TOTAL_HEAT * (city.revenue / TOTAL_REVENUE);
+      var perPoint = cityWeight / (patternPoints + 55);
+      var meta = {
+        name: city.name,
+        clientsPerPoint: city.clients / (patternPoints + 55),
+        revenuePerPoint: city.revenue / (patternPoints + 55),
+        reference: false
+      };
+      for (var i = 0; i < 55; i++) {
+        var angle = hashNoise(i + ci * 17, 3.3) * Math.PI * 2;
+        var distance = Math.pow(hashNoise(i * 3, ci + 7), 1.4) * 0.1;
+        add(
+          city.lon + Math.cos(angle) * distance,
+          city.lat + Math.sin(angle) * distance * 0.7,
+          perPoint, meta
+        );
+      }
+      stampPattern(points, city.lon, city.lat, 3.0, 1.8, 0.6, 0.35, perPoint, meta);
+    });
+
+    /* Города вне географии выручки дают мягкий силуэт страны, как в эталоне. */
+    cityData().million.forEach(function (city) {
+      stampPattern(points, city.lon, city.lat, 3.0, 1.8, 0.6, 0.35, 0.3, {
+        name: city.name, clientsPerPoint: 0, revenuePerPoint: 0, reference: true
+      });
+    });
+
     return points;
+  }
+
+  function heatData() {
+    if (!heatCache) heatCache = buildHeatData();
+    return heatCache;
+  }
+
+  function buildLighting() {
+    var deck = window.deck;
+    return new deck.LightingEffect({
+      ambientLight: new deck.AmbientLight({ color: [255, 255, 255], intensity: 1 }),
+      pointLight1: new deck.PointLight({ color: [255, 255, 255], intensity: 0.8, position: [37.6173, 55.7558, 80000] }),
+      pointLight2: new deck.PointLight({ color: [255, 255, 255], intensity: 0.8, position: [135.0838, 48.4827, 8000] })
+    });
   }
 
   function basemapStyle() {
@@ -363,145 +505,178 @@
     };
   }
 
-  function buildLayers(mode) {
+  function dotLayers(mode) {
     var deck = window.deck;
+    var data = cityData();
+    var regular = data.regular, major = data.major, million = data.million;
+    var relief = mode === 'relief';
     var layers = [];
-    var points = buildPoints(mode === 'revenue' ? 'revenue' : 'clients');
 
-    if (mode !== 'dots') {
+    if (mode === 'dots') {
+      layers.push(
+        new deck.ScatterplotLayer({
+          id: 'dotmap-territory',
+          data: MAP_DATA.fill,
+          getPosition: function (d) { return [d[0], d[1]]; },
+          getFillColor: function (d) { return DOT_COLORS[d[2]] || DOT_COLORS[0]; },
+          getRadius: 1.15,
+          radiusUnits: 'pixels',
+          opacity: 0.82,
+          pickable: false
+        }),
+        new deck.ScatterplotLayer({
+          id: 'dotmap-borders',
+          data: MAP_DATA.border,
+          getPosition: function (d) { return [d[0], d[1]]; },
+          getFillColor: function (d) { return DOT_COLORS[d[2]] || DOT_COLORS[2]; },
+          getRadius: 1.5,
+          radiusUnits: 'pixels',
+          opacity: 1,
+          pickable: false
+        })
+      );
+    }
+
+    if (relief) {
       layers.push(new deck.HexagonLayer({
-        id: 'revenue-hex',
-        data: points,
+        id: 'dotmap-relief',
+        data: heatData(),
         getPosition: function (d) { return d.position; },
-        getColorWeight: function (d) {
-          return mode === 'revenue' ? d.revenue : d.clients;
-        },
+        getColorWeight: function (d) { return d.weight; },
         colorAggregation: 'SUM',
-        getElevationWeight: function (d) { return d.clients; },
+        getElevationWeight: function (d) { return d.weight; },
         elevationAggregation: 'SUM',
         elevationRange: [0, 3000],
-        elevationScale: 25,
-        radius: 15000,
+        elevationScale: EXAMPLE_ELEVATION_SCALE,
+        radius: EXAMPLE_RADIUS,
         coverage: 0.7,
         upperPercentile: 100,
         colorRange: RELIEF_COLORS,
         extruded: true,
         pickable: true,
         gpuAggregation: false,
-        material: { ambient: 0.64, diffuse: 0.6, shininess: 32, specularColor: [51, 51, 51] },
-        transitions: { elevationScale: 1600, getFillColor: 600 }
-      }));
-    } else {
-      layers.push(new deck.ScatterplotLayer({
-        id: 'revenue-dots',
-        data: points,
-        getPosition: function (d) { return d.position; },
-        getFillColor: function (d) {
-          var t = Math.min(1, Math.log(1 + d.clients) / Math.log(6));
-          return RELIEF_COLORS[Math.min(5, Math.floor(t * 6))];
+        material: {
+          ambient: 0.64, diffuse: 0.6, shininess: 32, specularColor: [51, 51, 51]
         },
-        getRadius: 1.6,
-        radiusUnits: 'pixels',
-        opacity: 0.85,
-        pickable: true
+        transitions: { elevationScale: 2000 }
       }));
     }
 
-    layers.push(new deck.ScatterplotLayer({
-      id: 'city-markers',
-      data: CITIES,
-      getPosition: function (d) { return d.position; },
-      getFillColor: [94, 234, 212, 215],
-      getLineColor: [13, 15, 19, 230],
-      getRadius: function (d) { return 3.5 + Math.sqrt(d.clients) / 2; },
-      radiusUnits: 'pixels',
-      stroked: true,
-      lineWidthUnits: 'pixels',
-      getLineWidth: 1.4,
-      pickable: true,
-      autoHighlight: true,
-      highlightColor: [255, 255, 255, 90]
-    }));
-
-    layers.push(new deck.TextLayer({
-      id: 'city-labels',
-      data: CITIES.filter(function (c) { return c.clients >= 80; }),
-      getPosition: function (d) { return d.position; },
-      getText: function (d) { return d.name; },
-      getSize: 11.5,
-      sizeUnits: 'pixels',
-      getColor: [255, 255, 255, 230],
-      getTextAnchor: 'middle',
-      getAlignmentBaseline: 'top',
-      getPixelOffset: [0, 13],
-      fontFamily: 'Inter, Arial, sans-serif',
-      fontWeight: 600,
-      characterSet: CITY_CHARSET,
-      background: true,
-      getBackgroundColor: [13, 15, 19, 175],
-      backgroundPadding: [5, 3, 5, 3],
-      pickable: false
-    }));
+    layers.push(
+      new deck.ScatterplotLayer({
+        id: 'dotmap-halos',
+        data: major,
+        getPosition: function (d) { return d.position; },
+        getFillColor: [94, 234, 212, 38],
+        getLineColor: [94, 234, 212, 130],
+        getRadius: 18,
+        radiusUnits: 'pixels',
+        stroked: true,
+        lineWidthUnits: 'pixels',
+        getLineWidth: 1,
+        pickable: false
+      }),
+      new deck.ScatterplotLayer({
+        id: 'dotmap-cities',
+        data: regular.concat(major, million),
+        getPosition: function (d) { return d.position; },
+        getFillColor: function (d) {
+          return d.major ? [94, 234, 212] : d.reference ? [216, 254, 181] : [73, 227, 206];
+        },
+        getLineColor: [13, 15, 19, 230],
+        getRadius: function (d) { return d.major ? 9 : d.reference ? 6 : 4.5; },
+        radiusUnits: 'pixels',
+        stroked: true,
+        lineWidthUnits: 'pixels',
+        getLineWidth: 1.5,
+        pickable: true,
+        autoHighlight: true,
+        highlightColor: [255, 255, 255, 80]
+      }),
+      new deck.TextLayer({
+        id: 'dotmap-labels',
+        data: major,
+        getPosition: function (d) { return d.position; },
+        getText: function (d) { return d.name; },
+        getSize: 12,
+        sizeUnits: 'pixels',
+        getColor: [255, 255, 255, 235],
+        getTextAnchor: 'middle',
+        getAlignmentBaseline: 'top',
+        getPixelOffset: [0, 14],
+        fontFamily: 'Inter, Arial, sans-serif',
+        fontWeight: 600,
+        characterSet: CITY_CHARSET,
+        background: true,
+        getBackgroundColor: [13, 15, 19, 185],
+        backgroundPadding: [5, 3, 5, 3],
+        pickable: false
+      })
+    );
 
     return layers;
   }
 
   function mapTooltip(info) {
-    var o = info.object;
-    if (!o) return null;
+    var object = info.object;
+    if (!object) return null;
     var style = {
       background: '#101318', color: '#fff', border: '1px solid rgba(255,255,255,.16)',
       borderRadius: '12px', padding: '10px 12px', boxShadow: '0 12px 32px rgba(0,0,0,.4)',
-      maxWidth: '260px', fontFamily: 'Inter, sans-serif'
+      maxWidth: '260px'
     };
-    if (o.kind === 'city') {
+
+    if (object.kind === 'city') {
+      var stats = object.reference
+        ? 'Город-ориентир · вне географии выручки'
+        : 'Клиентов: <b>' + fmt(object.clients) + '</b><br>Выручка подписки: <b>' + fmtMoney(object.revenue) + '</b>';
       return {
-        html: '<div style="font-size:12px;line-height:1.55">' +
-          '<b style="font-size:13px">' + o.name + '</b><br>' +
-          'Клиентов: <b>' + fmt(o.clients) + '</b><br>' +
-          'Выручка подписки: <b>' + fmtMoney(o.revenue) + '</b></div>',
+        html: '<div style="font-family:Inter,sans-serif;font-size:12px;line-height:1.55">' +
+          '<b style="font-size:13px">' + esc(object.name) + '</b><br>' + stats + '</div>',
         style: style
       };
     }
-    if (o.position && (o.clients !== undefined || o.revenue !== undefined)) {
-      return {
-        html: '<div style="font-size:12px;line-height:1.55">' +
-          '<b style="font-size:13px">' + (o.city || 'Точка') + '</b><br>' +
-          'Клиентов: <b>' + fmt(o.clients) + '</b><br>' +
-          'Выручка: <b>' + fmtMoney(o.revenue) + '</b></div>',
-        style: style
-      };
-    }
-    if (o.points && o.points.length) {
-      var clients = 0, revenue = 0, names = {};
-      o.points.forEach(function (p) {
+
+    if (object.points && object.points.length) {
+      var clients = 0, revenue = 0, byCity = {};
+      object.points.forEach(function (p) {
         clients += p.clients || 0;
         revenue += p.revenue || 0;
-        if (p.city) names[p.city] = (names[p.city] || 0) + 1;
+        if (p.city) byCity[p.city] = (byCity[p.city] || 0) + (p.revenue || 1);
       });
-      var top = Object.keys(names).sort(function (a, b) { return names[b] - names[a]; }).slice(0, 2).join(', ');
+      var top = Object.keys(byCity).sort(function (a, b) { return byCity[b] - byCity[a]; })[0];
+      if (revenue > 0) {
+        return {
+          html: '<div style="font-family:Inter,sans-serif;font-size:12px;line-height:1.55">' +
+            '<b style="font-size:13px">' + esc(top || 'Гексагон выручки') + '</b><br>' +
+            'Клиентов: <b>' + fmt(clients) + '</b><br>' +
+            'Выручка: <b>' + fmtMoney(revenue) + '</b></div>',
+          style: style
+        };
+      }
       return {
-        html: '<div style="font-size:12px;line-height:1.55">' +
-          '<b style="font-size:13px">' + (top || 'Гексагон выручки') + '</b><br>' +
-          'Клиентов: <b>' + fmt(clients) + '</b><br>' +
-          'Выручка: <b>' + fmtMoney(revenue) + '</b></div>',
+        html: '<div style="font-family:Inter,sans-serif;font-size:12px;line-height:1.55">' +
+          '<b style="font-size:13px">Рыночный рельеф</b><br>' +
+          (top ? 'Город-ориентир: <b>' + esc(top) + '</b><br>' : '') +
+          '<span style="opacity:.65">Вне географии выручки WorkDo</span></div>',
         style: style
       };
     }
+
     return null;
   }
 
   function renderCityGrid() {
     var grid = $('#cityGrid');
     if (!grid) return;
-    var list = CITIES.slice().sort(function (a, b) { return b.revenue - a.revenue; }).slice(0, 12);
+    var list = CITIES.slice().sort(function (a, b) { return b.revenue - a.revenue; });
     var max = list[0] ? list[0].revenue : 1;
-    grid.innerHTML = list.map(function (c) {
-      return '<article class="city-card">' +
-        '<div class="city-card__name">' + c.name + '</div>' +
-        '<div class="city-card__meta"><span>клиентов <b>' + fmt(c.clients) + '</b></span>' +
-        '<span><b>' + fmt(c.revenue) + '</b> BYN</span></div>' +
-        '<div class="city-card__bar"><i style="--w:' + Math.max(5, c.revenue / max * 100).toFixed(1) + '%"></i></div>' +
+    grid.innerHTML = list.map(function (city) {
+      return '<article class="city-card" data-reveal>' +
+        '<div class="city-card__name">' + esc(city.name) + '</div>' +
+        '<div class="city-card__meta"><span>клиентов <b>' + fmt(city.clients) + '</b></span>' +
+        '<span><b>' + fmt(city.revenue) + '</b> BYN</span></div>' +
+        '<div class="city-card__bar"><i style="--w:' + Math.max(4, city.revenue / max * 100).toFixed(1) + '%"></i></div>' +
         '</article>';
     }).join('');
   }
@@ -510,23 +685,33 @@
     var canvas = $('#deckMap');
     var fallback = $('#mapFallback');
     var desc = $('#mapDescription');
+    var hint = $('#mapHint');
     if (!canvas) return;
 
     if (desc) {
-      desc.textContent = '1 650 клиентов и 3,67 млн BYN выручки подписки превращаются в 3D-рельеф: высота и цвет гексагонов — плотность выручки по 28 городам присутствия. Всего в базе 2028 года ' + fmt(TOTAL_CLIENTS) + ' клиентов и ' + fmt(TOTAL_REVENUE) + ' BYN подписки.';
+      desc.textContent = fmt(TOTAL_CLIENTS) + ' клиентов и ' + fmtMoney(TOTAL_REVENUE) +
+        ' выручки подписки к 2028 году — 28 городов присутствия. Сейчас у WorkDo ' +
+        REAL_CLIENTS + ' клиентов и ' + fmt(REAL_MRR) + ' BYN/мес по тарифу ' +
+        REAL_PRICE_BYN + ' BYN. Высота и цвет гексагонов — плотность выручки.';
+    }
+    if (hint) {
+      var touch = window.matchMedia('(pointer: coarse)').matches;
+      hint.textContent = touch
+        ? 'Параметры рельефа deck.gl применены ко всей карте. Нажмите на город, чтобы приблизить. Карту можно тянуть одним пальцем, масштаб — двумя.'
+        : 'Параметры рельефа deck.gl применены ко всей карте. Кликните по городу, чтобы приблизить. Зажмите Shift и потяните, чтобы повернуть карту.';
     }
 
     renderCityGrid();
 
-    var hasDeck = window.deck && window.deck.HexagonLayer && window.deck.ScatterplotLayer &&
-      window.deck.TextLayer && window.deck.MapboxOverlay && window.deck.LightingEffect &&
-      window.deck.AmbientLight && window.deck.PointLight;
+    var hasDeck = window.deck && window.deck.ScatterplotLayer && window.deck.TextLayer &&
+      window.deck.HexagonLayer && window.deck.LightingEffect && window.deck.AmbientLight &&
+      window.deck.PointLight && window.deck.MapboxOverlay;
     var hasGL = !!(window.WebGLRenderingContext && document.createElement('canvas').getContext('webgl'));
 
     if (!window.maplibregl || !hasDeck || !hasGL) {
       if (fallback) {
         fallback.hidden = false;
-        fallback.textContent = 'Интерактивная 3D-карта недоступна в этом браузере (нет WebGL или не загрузились библиотеки). Все данные по городам — в карточках ниже.';
+        fallback.textContent = 'Интерактивная карта недоступна в этом браузере (нет WebGL или не загрузились библиотеки). Все данные по городам — в карточках ниже.';
       }
       return;
     }
@@ -540,49 +725,45 @@
         pitch: MAP_HOME.pitch,
         bearing: MAP_HOME.bearing,
         maxPitch: 65,
-        minZoom: 2.2,
-        maxZoom: 9,
-        maxBounds: [[12, 40], [70, 75]],
+        minZoom: 1.5,
+        maxZoom: 8,
+        maxBounds: [[19, 41], [180, 78]],
         renderWorldCopies: false,
         attributionControl: true
       });
       map.once('load', function () { canvas.classList.add('is-ready'); });
 
-      var mode = 'revenue';
-      var overlay = new window.deck.MapboxOverlay({
+      var refresh = function () {
+        if (mapOverlay) mapOverlay.setProps({ layers: dotLayers(mapMode) });
+      };
+
+      var focusCity = function (info) {
+        var city = info && info.object;
+        if (!city || city.kind !== 'city') return;
+        mapMode = 'relief';
+        $$('#mapMetric button').forEach(function (b) {
+          b.classList.toggle('is-active', b.dataset.metric === 'relief');
+        });
+        map.flyTo({
+          center: city.position, zoom: 6.6, pitch: MAP_HOME.pitch, bearing: MAP_HOME.bearing,
+          duration: 900
+        });
+        refresh();
+      };
+
+      mapOverlay = new window.deck.MapboxOverlay({
         interleaved: false,
-        layers: buildLayers(mode),
+        layers: dotLayers(mapMode),
         getTooltip: mapTooltip,
-        effects: [new window.deck.LightingEffect({
-          ambientLight: new window.deck.AmbientLight({ color: [255, 255, 255], intensity: 1.1 }),
-          pointLight: new window.deck.PointLight({ color: [255, 255, 255], intensity: 0.9, position: [37.6, 55.7, 60000] })
-        })],
-        onClick: function (info) {
-          var o = info && info.object;
-          if (!o || o.kind !== 'city') return;
-          map.flyTo({
-            center: o.position, zoom: Math.max(6, map.getZoom() + 1.2),
-            pitch: MAP_HOME.pitch, bearing: MAP_HOME.bearing, duration: 900
-          });
-        }
+        onClick: focusCity,
+        effects: [buildLighting()]
       });
-      map.addControl(overlay);
+      map.addControl(mapOverlay);
 
-      function refresh() {
-        overlay.setProps({ layers: buildLayers(mode) });
-        var lmin = $('#legendMin');
-        var lmax = $('#legendMax');
-        if (lmin && lmax) {
-          var word = mode === 'clients' ? 'клиентов' : 'выручки';
-          lmin.textContent = 'меньше ' + word;
-          lmax.textContent = 'больше ' + word;
-        }
-      }
-
-      $$('#mapMetric button').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          mode = btn.dataset.metric || 'revenue';
-          $$('#mapMetric button').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+      $$('#mapMetric button').forEach(function (button) {
+        button.addEventListener('click', function () {
+          mapMode = button.dataset.metric || 'relief';
+          $$('#mapMetric button').forEach(function (b) { b.classList.toggle('is-active', b === button); });
           refresh();
         });
       });
@@ -591,7 +772,9 @@
       if (zin) zin.addEventListener('click', function () { map.zoomIn({ duration: 350 }); });
       if (zout) zout.addEventListener('click', function () { map.zoomOut({ duration: 350 }); });
       if (zreset) zreset.addEventListener('click', function () {
-        map.jumpTo({ center: MAP_HOME.center, zoom: MAP_HOME.zoom, pitch: MAP_HOME.pitch, bearing: MAP_HOME.bearing });
+        map.jumpTo({
+          center: MAP_HOME.center, zoom: MAP_HOME.zoom, pitch: MAP_HOME.pitch, bearing: MAP_HOME.bearing
+        });
         refresh();
       });
     } catch (err) {

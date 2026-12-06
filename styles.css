@@ -410,7 +410,13 @@ table.data-table { width: 100%; border-collapse: collapse; font-size: 12.5px; mi
   display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
   padding: 16px 22px; border-bottom: 1px solid rgba(255,255,255,.1); background: #0d0f13;
 }
-.map-card__title { display: inline-flex; align-items: center; gap: 10px; color: #fff; font-size: 14px; font-weight: 600; }
+.map-card__title { display: inline-flex; align-items: center; gap: 10px; color: #fff; font-size: 14px; font-weight: 600; flex-wrap: wrap; }
+.map-live {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+  background: rgba(94,234,212,.12); border: 1px solid rgba(94,234,212,.35);
+  color: #5eead4; font-size: 11px; font-weight: 600; letter-spacing: .01em; white-space: nowrap;
+}
+.map-live::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #5eead4; box-shadow: 0 0 0 0 rgba(94,234,212,.5); animation: pulse 2.2s infinite; }
 .map-card__controls { display: flex; align-items: center; gap: 8px; }
 .map-card__controls .segmented { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.12); }
 .map-card__controls .segmented button { color: rgba(255,255,255,.6); }
@@ -733,14 +739,7 @@ table.data-table { width: 100%; border-collapse: collapse; font-size: 12.5px; mi
   .kp__cover, .kp__body { padding: 30px 24px; }
 }
 
-/* ═══════════ EB v3 · reveal, flow, animated charts ═══════════ */
-.js [data-reveal] {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity .65s var(--ease), transform .65s var(--ease);
-  will-change: opacity, transform;
-}
-.js [data-reveal].in { opacity: 1; transform: none; }
+/* ═══════════ EB v3 · flow, animated charts ═══════════ */
 
 /* Process / flow steps (BPMN, login, payment path) */
 .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 8px; }
@@ -757,16 +756,5 @@ table.data-table { width: 100%; border-collapse: collapse; font-size: 12.5px; mi
 @media (max-width: 900px) { .flow { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .flow { grid-template-columns: 1fr; } }
 
-/* Old inline conversion bars: animate on reveal */
-.js .chart-bars .cb-fill { width: 0 !important; transition: width 1.1s var(--ease); }
-.js .chart-bars.in .cb-fill { width: var(--w) !important; }
-
 /* Smoother long stat values */
 .stat-card__value { font-variant-numeric: tabular-nums; }
-
-@media (prefers-reduced-motion: reduce) {
-  .js [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
-  .js .chart-bars .cb-fill { width: var(--w) !important; transition: none !important; }
-  .bar-fill, .stack-seg, .cb-fill { transition: none !important; }
-  .hero__glow--one, .hero__glow--two { animation: none !important; }
-}

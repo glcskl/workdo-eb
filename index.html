@@ -417,14 +417,14 @@
             <span class="kicker">Цели второй волны</span>
             <h2>Пять задач, которые закрывают лабораторные</h2>
           </div>
-          <p class="section-head__note">Каждая цель — со своей цифрой и блоком ниже.</p>
+          <p class="section-head__note">Нажмите на цель — перейдёте к её расчёту. Каждая цифра связана с блоком ниже.</p>
         </div>
         <div class="goals-grid" id="goalsGrid">
-          <article class="goal-card" style="--goal-grad:linear-gradient(135deg,#3b82f6,#60a5fa)"><div class="goal-card__num">1</div><span class="goal-card__spark" aria-hidden="true">✦</span><div class="goal-card__text">Оценить рынок и стейкхолдеров: TAM/SAM/SOM, конкуренты, аватары клиента.</div></article>
-          <article class="goal-card" style="--goal-grad:linear-gradient(135deg,#0891b2,#22d3ee)"><div class="goal-card__num">2</div><span class="goal-card__spark" aria-hidden="true">⌁</span><div class="goal-card__text">Спроектировать воронку продаж и посчитать CAC, LTV, ROMI по каналам.</div></article>
-          <article class="goal-card" style="--goal-grad:linear-gradient(135deg,#10b981,#34d399)"><div class="goal-card__num">3</div><span class="goal-card__spark" aria-hidden="true">◎</span><div class="goal-card__text">Построить финмодель: P&amp;L, юнит-экономика, DCF, NPV/IRR, точка безубыточности.</div></article>
-          <article class="goal-card" style="--goal-grad:linear-gradient(135deg,#0f766e,#14b8a6)"><div class="goal-card__num">4</div><span class="goal-card__spark" aria-hidden="true">⌘</span><div class="goal-card__text">Сравнить BI-платформы и спроектировать Qlik-приложение для анализа продаж.</div></article>
-          <article class="goal-card" style="--goal-grad:linear-gradient(135deg,#059669,#6ee7b7)"><div class="goal-card__num">5</div><span class="goal-card__spark" aria-hidden="true">★</span><div class="goal-card__text">Разобрать безопасность SaaS и платёжную инфраструктуру: угрозы, КЦД, ЕРИП, крипта.</div></article>
+          <article class="goal-card" data-goal data-target="lab1" style="--goal-grad:linear-gradient(135deg,#3b82f6,#60a5fa)"><div class="goal-card__num">1</div><span class="goal-card__spark" aria-hidden="true">✦</span><div class="goal-card__text">Оценить рынок и стейкхолдеров: TAM/SAM/SOM, конкуренты, аватары клиента.</div></article>
+          <article class="goal-card" data-goal data-target="lab2" style="--goal-grad:linear-gradient(135deg,#0891b2,#22d3ee)"><div class="goal-card__num">2</div><span class="goal-card__spark" aria-hidden="true">⌁</span><div class="goal-card__text">Спроектировать воронку продаж и посчитать CAC, LTV, ROMI по каналам.</div></article>
+          <article class="goal-card" data-goal data-target="lab3" style="--goal-grad:linear-gradient(135deg,#10b981,#34d399)"><div class="goal-card__num">3</div><span class="goal-card__spark" aria-hidden="true">◎</span><div class="goal-card__text">Построить финмодель: P&amp;L, юнит-экономика, DCF, NPV/IRR, точка безубыточности.</div></article>
+          <article class="goal-card" data-goal data-target="lab4" style="--goal-grad:linear-gradient(135deg,#0f766e,#14b8a6)"><div class="goal-card__num">4</div><span class="goal-card__spark" aria-hidden="true">⌘</span><div class="goal-card__text">Сравнить BI-платформы и спроектировать Qlik-приложение для анализа продаж.</div></article>
+          <article class="goal-card" data-goal data-target="lab6" style="--goal-grad:linear-gradient(135deg,#059669,#6ee7b7)"><div class="goal-card__num">5</div><span class="goal-card__spark" aria-hidden="true">★</span><div class="goal-card__text">Разобрать безопасность SaaS и платёжную инфраструктуру: угрозы, КЦД, ЕРИП, крипта.</div></article>
         </div>
 
         <div class="results-panel" data-reveal>
@@ -2529,25 +2529,27 @@
 
         <div class="source-footer">
           <div class="source-footer__sheets">
-            <span class="sheet-chip">Тема 2 · основы ЭБ</span>
-            <span class="sheet-chip">Тема 3 · три страны</span>
-            <span class="sheet-chip">Тема 4 · налоги</span>
-            <span class="sheet-chip">Тема 5 · моделирование</span>
-            <span class="sheet-chip">Вигерс</span>
-            <span class="sheet-chip">КП</span>
-            <span class="sheet-chip">Стейкхолдеры</span>
-            <span class="sheet-chip">Воронка</span>
-            <span class="sheet-chip">Финмодель</span>
-            <span class="sheet-chip">Qlik / BI</span>
-            <span class="sheet-chip">BI-платформы</span>
-            <span class="sheet-chip">Безопасность</span>
-            <span class="sheet-chip">Эл. деньги</span>
+            <a class="sheet-chip" href="#tema2">Тема 2 · основы ЭБ</a>
+            <a class="sheet-chip" href="#tema3">Тема 3 · три страны</a>
+            <a class="sheet-chip" href="#tema4">Тема 4 · налоги</a>
+            <a class="sheet-chip" href="#tema5">Тема 5 · моделирование</a>
+            <a class="sheet-chip" href="#vigirs">Вигерс</a>
+            <a class="sheet-chip" href="#kp">КП</a>
+            <a class="sheet-chip" href="#lab1">Стейкхолдеры</a>
+            <a class="sheet-chip" href="#lab2">Воронка</a>
+            <a class="sheet-chip" href="#lab3">Финмодель</a>
+            <a class="sheet-chip" href="#lab4">Qlik / BI</a>
+            <a class="sheet-chip" href="#lab5">BI-платформы</a>
+            <a class="sheet-chip" href="#lab6">Безопасность</a>
+            <a class="sheet-chip" href="#lab7">Эл. деньги</a>
           </div>
           <div class="source-footer__actions">
             <a class="btn btn--light" href="./Тема%203.%20Сравнение%20электронного%20бизнеса%20в%203%20странах.pptx" download>Тема 3.pptx <span aria-hidden="true">↓</span></a>
             <a class="btn btn--outline btn--on-dark" href="./Тема%204.%20Расчёты%20налогов%20ИП%20и%20юрлиц.xlsx" download>Тема 4.xlsx <span aria-hidden="true">↓</span></a>
             <a class="btn btn--outline btn--on-dark" href="./models/WorkDo_Стейкхолдеры_и_Рынок.xlsx" download>Стейкхолдеры.xlsx <span aria-hidden="true">↓</span></a>
             <a class="btn btn--outline btn--on-dark" href="./models/WorkDo_Финмодель.xlsx" download>Финмодель.xlsx <span aria-hidden="true">↓</span></a>
+            <button class="btn btn--light" type="button" data-print>Печать / PDF <span aria-hidden="true">⎙</span></button>
+            <button class="btn btn--outline btn--on-dark" type="button" data-copy-link>Скопировать ссылку <span aria-hidden="true">⧉</span></button>
             <a class="btn btn--outline btn--on-dark" href="#top">Наверх</a>
           </div>
         </div>

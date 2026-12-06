@@ -1723,12 +1723,84 @@
     });
   }
 
+  /* ─────────────────────────  Goals, print и копирование ссылки  ───────────────────────── */
+
+  function toast(message) {
+    var el = document.querySelector('.wd-toast');
+    if (!el) {
+      el = document.createElement('div');
+      el.className = 'wd-toast';
+      el.setAttribute('role', 'status');
+      document.body.appendChild(el);
+    }
+    el.textContent = message;
+    el.classList.add('is-visible');
+    clearTimeout(el._timer);
+    el._timer = setTimeout(function () { el.classList.remove('is-visible'); }, 2200);
+  }
+
+  function initGoals() {
+    var cards = qsa(document, '[data-goal]');
+    if (!cards.length) return;
+    cards.forEach(function (card) {
+      card.setAttribute('role', 'link');
+      card.setAttribute('tabindex', '0');
+      card.setAttribute('aria-label', 'Перейти к расчёту: ' + card.textContent.replace(/\s+/g, ' ').trim());
+      function go() {
+        cards.forEach(function (c) { c.classList.toggle('is-active', c === card); });
+        var target = document.getElementById(card.getAttribute('data-target'));
+        if (!target) return;
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      card.addEventListener('click', go);
+      card.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
+      });
+    });
+  }
+
+  function initShare() {
+    qsa(document, '[data-print]').forEach(function (btn) {
+      btn.addEventListener('click', function () { window.print(); });
+    });
+
+    qsa(document, '[data-copy-link]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var url = window.location.href;
+        function done() { toast('Ссылка скопирована'); }
+        function fallback() {
+          var input = document.createElement('textarea');
+          input.value = url;
+          input.style.position = 'fixed';
+          input.style.opacity = '0';
+          document.body.appendChild(input);
+          input.select();
+          try { document.execCommand('copy'); done(); }
+          catch (err) { toast('Не удалось скопировать'); }
+          document.body.removeChild(input);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(done).catch(fallback);
+        } else fallback();
+      });
+    });
+
+    window.addEventListener('beforeprint', function () {
+      qsa(document, '#overviewStats .stat-card__value').forEach(function (el) {
+        var final = el.getAttribute('data-count-final');
+        if (final) el.textContent = final;
+      });
+    });
+  }
+
   /* ─────────────────────────  Boot  ───────────────────────── */
 
   initChrome();
   initKpiCards();
   initFunnelCalc();
   initRadar();
+  initGoals();
+  initShare();
   initDecks();
   initMiniDecks();
   initSwot();

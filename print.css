@@ -115,6 +115,8 @@ h3, h4, h5, h6 { font-size: 14pt !important; }
 .wd-radar__layout { grid-template-columns: 1fr !important; }
 .wd-radar__chart svg { max-height: 360px !important; }
 .wd-radar__readout { background: #fff !important; border: 1px solid #bcbcbc !important; }
+.goal-card[data-goal]::after, .wd-toast, [data-print], [data-copy-link] { display: none !important; }
+.goal-card[data-goal] { padding-bottom: 22px !important; }
 .wd-kpi, .wd-card, .wd-detail__big, .wd-detail__meta div, .wd-risk__detail,
 .wd-calc, .wd-pay__body, .wd-block, .wd-pyramid__row, .wd-stage, .wd-yearbar,
 .wd-risk__cell {

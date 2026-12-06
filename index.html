@@ -1334,6 +1334,27 @@
         </div>
         <p class="note-line">Вывод: WorkDo выигрывает за счёт связки «смены + зарплата + финансы» и локализации под РБ/РФ. Слабое место — интеграции и HR-модуль, где сильны 1С и BambooHR. Глобальные Tanda и BambooHR плохо подходят по локализации и цене.</p>
 
+        <div class="wd-block wd-radar" data-radar data-reveal style="margin-top:16px">
+          <div class="wd-block__head">
+            <div>
+              <span class="kicker kicker--dark">Колесо конкурентов</span>
+              <h3>Десять критериев — один взгляд</h3>
+              <p>Форма многоугольника показывает, где игрок силён, а где проваливается. Нажмите на игрока в легенде, чтобы включить или скрыть его слой.</p>
+            </div>
+            <span class="wd-hint">7 игроков · 10 критериев</span>
+          </div>
+          <div class="wd-radar__layout">
+            <div class="wd-radar__chart">
+              <svg data-radar-svg viewBox="0 0 360 340" role="img" aria-label="Радар конкурентоспособности WorkDo и шести конкурентов"></svg>
+            </div>
+            <div class="wd-radar__side">
+              <div class="wd-radar__legend" data-radar-legend role="group" aria-label="Игроки на радаре"></div>
+              <div class="wd-radar__readout" data-radar-readout aria-live="polite"></div>
+              <p class="wd-note">Сумма баллов: WorkDo 44 из 50, 1С — 38, Битрикс24 — 37, BambooHR — 33, Tanda — 30, Yaware и YouGile/Jira — по 28.</p>
+            </div>
+          </div>
+        </div>
+
         <div class="small-head">SWOT → TOWS: стратегии WorkDo</div>
         <div class="wd-block wd-tows" data-tows-block data-reveal>
           <div class="wd-block__head">
@@ -1476,6 +1497,25 @@
               <div><span>Метрика</span><b data-stage-metric>CPM</b></div>
               <div class="wd-detail__what"><span>Что происходит</span><b data-stage-what>Таргет и контекст видят владельцев сервисных организаций: охранных, клининговых, event-агентств.</b></div>
             </div>
+          </div>
+
+          <div class="wd-funnelcalc" data-funnelcalc>
+            <div class="wd-funnelcalc__head">
+              <div>
+                <span class="kicker kicker--dark">Бюджет S&amp;M → результат</span>
+                <h4>Подвиньте бюджет: сколько оплат он принесёт</h4>
+              </div>
+              <b class="wd-funnelcalc__budget" data-fb-budget>25 000 BYN</b>
+            </div>
+            <input class="wd-range" type="range" min="10000" max="50000" step="1000" value="25000" data-fb-range aria-label="Бюджет S&amp;M в месяц, BYN">
+            <div class="wd-funnelcalc__scale"><span>10 000</span><span>25 000</span><span>50 000 BYN</span></div>
+            <div class="wd-grid wd-grid--4">
+              <div class="wd-kpi"><b data-fb-clients>90</b><span>оплат подписки в месяц</span></div>
+              <div class="wd-kpi"><b data-fb-cac>278</b><span>BYN — CAC при фиксированной модели</span></div>
+              <div class="wd-kpi"><b data-fb-romi>3 695%</b><span>ROMI на горизонте LTV</span></div>
+              <div class="wd-kpi wd-kpi--accent"><b data-fb-revenue>949 680</b><span>BYN — выручка на горизонте LTV</span></div>
+            </div>
+            <p class="wd-note" data-fb-note>Модель держит CAC ≈ 278 BYN: бюджет пересчитывается в оплаты, а LTV с маржой 93,8% и churn 2% даёт 10 552 BYN на клиента.</p>
           </div>
         </div>
         <div class="table-card">

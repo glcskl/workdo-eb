@@ -1096,6 +1096,94 @@ table.data-table { width: 100%; border-collapse: collapse; font-size: 12.5px; mi
 .wd-swot__action span { display: block; font-size: 9px; text-transform: uppercase; letter-spacing: .07em; color: #0b8a63; font-weight: 700; }
 .wd-swot__action b { display: block; margin-top: 4px; font-size: 11px; line-height: 1.52; font-weight: 500; color: #24423a; }
 
+/* ─── KPI: переворот карточки + счётчик ─── */
+.stat-card--flip {
+  perspective: 1200px; cursor: pointer; outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.stat-card--flip:focus-visible { box-shadow: 0 0 0 3px rgba(16,185,129,.35); border-color: #10b981; }
+.stat-card--flip .stat-card__inner {
+  position: relative; min-height: 118px; transform-style: preserve-3d;
+  transition: transform .62s cubic-bezier(.22,.61,.36,1);
+}
+.stat-card--flip.is-open .stat-card__inner { transform: rotateY(180deg); }
+.stat-card__front, .stat-card__back {
+  -webkit-backface-visibility: hidden; backface-visibility: hidden;
+}
+.stat-card__front { position: relative; }
+.stat-card__back {
+  position: absolute; inset: 0; transform: rotateY(180deg);
+  display: flex; flex-direction: column; justify-content: center; gap: 8px;
+}
+.stat-card__backkick {
+  font-size: 9px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase;
+  color: var(--card-solid, var(--green));
+}
+.stat-card__back p { margin: 0; font-size: 11.5px; line-height: 1.5; color: #3f3f3f; }
+.stat-card__backhint { font-size: 9.5px; color: var(--muted-2); margin-top: auto; }
+.stat-card--flip:hover .stat-card__back p { color: #1f1f1f; }
+
+/* ─── Калькулятор бюджета S&M ─── */
+.wd-funnelcalc {
+  margin-top: 14px; padding: 18px 20px 20px;
+  border: 1px solid var(--line); border-radius: 16px; background: #fbfbfb;
+}
+.wd-funnelcalc__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.wd-funnelcalc__head h4 { margin-top: 4px; font-size: 17px; letter-spacing: -.03em; }
+.wd-funnelcalc__budget {
+  flex: none; font-size: 22px; letter-spacing: -.04em; font-variant-numeric: tabular-nums;
+  padding: 5px 11px; border-radius: 9px; background: var(--ink); color: #fff;
+}
+.wd-range {
+  -webkit-appearance: none; appearance: none; width: 100%; height: 7px; margin: 18px 0 7px;
+  border-radius: 99px; background: linear-gradient(90deg,#10b981,#34d399); outline: none; cursor: pointer;
+}
+.wd-range::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 22px; height: 22px; border-radius: 50%;
+  background: #fff; border: 2px solid var(--ink); box-shadow: 0 3px 10px rgba(0,0,0,.18);
+}
+.wd-range::-moz-range-thumb {
+  width: 20px; height: 20px; border-radius: 50%; background: #fff;
+  border: 2px solid var(--ink); box-shadow: 0 3px 10px rgba(0,0,0,.18);
+}
+.wd-funnelcalc__scale { display: flex; justify-content: space-between; font-size: 9.5px; color: var(--muted-2); }
+.wd-funnelcalc .wd-grid { margin-top: 14px; }
+.wd-funnelcalc .wd-kpi b { font-size: clamp(22px, 2.6vw, 30px); }
+.wd-funnelcalc .wd-note { margin-top: 13px; }
+
+/* ─── Радар конкурентов ─── */
+.wd-radar__layout { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 20px; align-items: center; }
+.wd-radar__chart { min-width: 0; }
+.wd-radar__chart svg { display: block; width: 100%; height: auto; max-height: 430px; }
+.wd-radar__axis { font-size: 9px; fill: var(--muted); font-family: var(--font, Inter, sans-serif); }
+.wd-radar__ring { fill: none; stroke: #e4e4e4; stroke-width: 1; }
+.wd-radar__spoke { stroke: #ececec; stroke-width: 1; }
+.wd-radar__poly { transition: opacity .35s var(--ease), transform .35s var(--ease); transform-origin: 180px 165px; }
+.wd-radar__legend { display: flex; flex-wrap: wrap; gap: 6px; }
+.wd-radar__player {
+  display: inline-flex; align-items: center; gap: 7px; padding: 7px 10px;
+  border: 1px solid var(--line); border-radius: 999px; background: #fff;
+  font-size: 10.5px; font-weight: 600; color: #555; transition: background .2s, color .2s, border-color .2s, transform .2s;
+}
+.wd-radar__player:hover { transform: translateY(-1px); border-color: #bbb; }
+.wd-radar__player i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); flex: none; }
+.wd-radar__player.is-active { background: var(--ink); border-color: var(--ink); color: #fff; }
+.wd-radar__readout {
+  margin-top: 14px; padding: 15px 16px; border: 1px solid var(--line); border-radius: 14px;
+  background: linear-gradient(145deg,#fff,#f8fbfa); min-height: 120px;
+}
+.wd-radar__readout b { display: block; font-size: 15px; letter-spacing: -.03em; }
+.wd-radar__readout span { display: block; margin-top: 3px; font-size: 10px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
+.wd-radar__readout p { margin-top: 9px; font-size: 11.5px; line-height: 1.55; color: #4a4a4a; }
+.wd-radar__score { display: flex; align-items: baseline; gap: 7px; margin-top: 10px; }
+.wd-radar__score em { font-style: normal; font-size: 27px; font-weight: 700; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.wd-radar__score i { font-style: normal; font-size: 11px; color: var(--muted); }
+.wd-radar__bars { display: grid; gap: 6px; margin-top: 11px; }
+.wd-radar__bar { display: grid; grid-template-columns: 78px minmax(0,1fr) 28px; gap: 8px; align-items: center; font-size: 10px; color: #555; }
+.wd-radar__bar i { display: block; height: 5px; border-radius: 99px; background: #ececec; overflow: hidden; }
+.wd-radar__bar i em { display: block; height: 100%; border-radius: 99px; background: var(--c); }
+.wd-radar__bar b { text-align: right; font-size: 10px; font-variant-numeric: tabular-nums; }
+
 /* ─── TOWS: стратегии из SWOT ─── */
 .wd-tows__grid { margin-top: 2px; }
 .wd-tows__card {
@@ -1137,6 +1225,7 @@ table.data-table { width: 100%; border-collapse: collapse; font-size: 12.5px; mi
 
 @media (max-width: 1000px) {
   .wd-swot__layout { grid-template-columns: 1fr; }
+  .wd-radar__layout { grid-template-columns: 1fr; }
   .wd-swot__detail { position: static; }
   .wd-swot__scale { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .wd-swot__stat--sum { grid-column: span 1; }

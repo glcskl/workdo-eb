@@ -1385,9 +1385,350 @@
     });
   }
 
+  /* ─────────────────────────  KPI: flip + счётчики  ───────────────────────── */
+
+  var KPI_DETAIL = {
+    '7': 'Семь лабораторных второй волны: рынок, воронка, финмодель, Qlik, BI, безопасность и платежи. Первая волна — ещё 8 разделов и 17 таблиц.',
+    '200,1': 'TAM — весь рынок SaaS для управления сменным персоналом в РФ и Беларуси. Оценка снизу вверх: 115 000 организаций × 145 BYN в месяц × 12.',
+    '3,58': 'SOM — реалистичная доля WorkDo на горизонте трёх лет. Среднее трёх независимых способов расчёта: доли, базы клиентов и поискового спроса.',
+    '4,17': 'Выручка 2028 года по финмодели — 4 167 000 BYN. Драйверы: 1 650 клиентов, подписка и внедрение.',
+    '34,5%': 'Чистая прибыль 2028 года делится на выручку: 1 437 796 / 4 167 000. Рентабельность растёт за счёт масштаба и низкого CAC.',
+    '3,51': 'NPV при ставке дисконтирования 30% — 3,51 млн BYN. Проект создаёт стоимость сверх требуемой доходности инвестора.',
+    '158,6%': 'IRR — внутренняя норма доходности денежных потоков. 158,6% значительно выше стоимости капитала, поэтому проект инвестиционно привлекателен.',
+    '1 650': 'Клиентская база к концу 2028 года: рост с 360 клиентов в 2026-м. 28 городов России и Беларуси, средний чек и удержание — в финмодели.'
+  };
+
+  function initKpiCards() {
+    var cards = qsa(document, '#overviewStats .stat-card');
+    if (!cards.length) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    cards.forEach(function (card) {
+      if (card.getAttribute('data-kpi-ready')) return;
+      var value = card.querySelector('.stat-card__value');
+      var label = card.querySelector('.stat-card__label');
+      if (!value || !label) return;
+
+      var raw = value.textContent.trim();
+      var note = KPI_DETAIL[raw] || label.textContent.trim();
+      var inner = document.createElement('div');
+      inner.className = 'stat-card__inner';
+      var front = document.createElement('div');
+      front.className = 'stat-card__front';
+      while (card.firstChild) front.appendChild(card.firstChild);
+
+      var back = document.createElement('div');
+      back.className = 'stat-card__back';
+      var kick = document.createElement('span');
+      kick.className = 'stat-card__backkick';
+      kick.textContent = 'Что это значит';
+      var p = document.createElement('p');
+      p.textContent = note;
+      var hint = document.createElement('span');
+      hint.className = 'stat-card__backhint';
+      hint.textContent = 'нажмите, чтобы вернуть';
+      back.appendChild(kick);
+      back.appendChild(p);
+      back.appendChild(hint);
+
+      inner.appendChild(front);
+      inner.appendChild(back);
+      card.appendChild(inner);
+      card.classList.add('stat-card--flip');
+      card.setAttribute('data-kpi-ready', '1');
+      card.setAttribute('role', 'button');
+      card.setAttribute('tabindex', '0');
+      card.setAttribute('aria-label', raw + ' — ' + label.textContent.trim() + '. Нажмите, чтобы увидеть пояснение.');
+      card.setAttribute('aria-expanded', 'false');
+
+      function toggle() {
+        var open = card.classList.toggle('is-open');
+        card.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+      card.addEventListener('click', toggle);
+      card.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+        if (e.key === 'Escape' && card.classList.contains('is-open')) { card.classList.remove('is-open'); card.setAttribute('aria-expanded', 'false'); }
+      });
+
+      value.setAttribute('data-count-final', raw);
+      value.textContent = reduce ? raw : '0';
+      if (!reduce) runCounter(value);
+    });
+
+    function runCounter(el) {
+      var raw = el.getAttribute('data-count-final') || el.textContent;
+      var m = raw.match(/^([\d\s\u00a0]+(?:,\d+)?)(.*)$/);
+      if (!m) { el.textContent = raw; return; }
+      var target = parseFloat(m[1].replace(/[\s\u00a0]/g, '').replace(',', '.'));
+      if (!isFinite(target)) { el.textContent = raw; return; }
+      var decimals = (m[1].split(',')[1] || '').length;
+      var suffix = m[2] || '';
+      var start = 0;
+      var duration = 900;
+      var done = false;
+
+      function frame(now) {
+        if (done) return;
+        if (!start) start = now;
+        var p = Math.min(1, (now - start) / duration);
+        var eased = 1 - Math.pow(1 - p, 3);
+        var val = (target * eased).toFixed(decimals).replace('.', ',');
+        if (decimals === 0) val = val.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+        el.textContent = val + suffix;
+        if (p < 1) requestAnimationFrame(frame);
+        else { el.textContent = raw; done = true; }
+      }
+
+      function startCounter() {
+        if (done) return;
+        requestAnimationFrame(frame);
+      }
+
+      if (!('IntersectionObserver' in window)) { startCounter(); return; }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          io.unobserve(entry.target);
+          startCounter();
+        });
+      }, { threshold: .2 });
+      io.observe(el.closest('.stat-card') || el);
+    }
+  }
+
+  /* ─────────────────────────  Бюджет S&M → оплаты и ROMI  ───────────────────────── */
+
+  function initFunnelCalc() {
+    qsa(document, '[data-funnelcalc]').forEach(function (wrap) {
+      var range = wrap.querySelector('[data-fb-range]');
+      if (!range) return;
+      var budgetOut = wrap.querySelector('[data-fb-budget]');
+      var clientsOut = wrap.querySelector('[data-fb-clients]');
+      var cacOut = wrap.querySelector('[data-fb-cac]');
+      var romiOut = wrap.querySelector('[data-fb-romi]');
+      var revenueOut = wrap.querySelector('[data-fb-revenue]');
+      var note = wrap.querySelector('[data-fb-note]');
+      var CAC = 278;
+      var LTV = 10552;
+
+      function fmt(n) {
+        return Math.round(n).toLocaleString('ru-RU').replace(/\u00a0/g, ' ');
+      }
+
+      function calc() {
+        var budget = +range.value;
+        var clients = Math.round(budget / CAC);
+        var revenue = clients * LTV;
+        var romi = (LTV - CAC) / CAC * 100;
+        if (budgetOut) budgetOut.textContent = fmt(budget) + ' BYN';
+        if (clientsOut) clientsOut.textContent = fmt(clients);
+        if (cacOut) cacOut.textContent = fmt(CAC);
+        if (romiOut) romiOut.textContent = fmt(Math.floor(romi)) + '%';
+        if (revenueOut) revenueOut.textContent = fmt(revenue);
+        if (note) {
+          note.textContent = 'Бюджет ' + fmt(budget) + ' BYN при CAC ≈ ' + fmt(CAC) +
+            ' BYN даёт около ' + fmt(clients) + ' оплат. LTV 10 552 BYN и маржа 93,8% превращают этот поток в ' +
+            fmt(revenue) + ' BYN выручки на горизонте жизни клиента.';
+        }
+      }
+
+      range.addEventListener('input', calc);
+      calc();
+    });
+  }
+
+  /* ─────────────────────────  Радар конкурентов  ───────────────────────── */
+
+  var RADAR_AXES = ['Смены', 'Зарплата', 'Финансы', 'Мобайл', 'Цена', 'Внедрение', 'Интеграции', 'HR', 'ПДн', 'Локализация'];
+
+  var RADAR_PLAYERS = [
+    { id: 'workdo', name: 'WorkDo', color: '#10b981', scores: [5, 5, 5, 5, 5, 5, 3, 2, 4, 5] },
+    { id: '1c', name: '1С:ЗУП', color: '#f59e0b', scores: [4, 5, 4, 3, 2, 1, 5, 5, 4, 5] },
+    { id: 'bitrix', name: 'Битрикс24', color: '#3b82f6', scores: [4, 3, 2, 4, 4, 3, 5, 3, 4, 5] },
+    { id: 'bamboo', name: 'BambooHR', color: '#14b8a6', scores: [4, 3, 1, 4, 3, 3, 4, 5, 5, 1] },
+    { id: 'yaware', name: 'Yaware', color: '#8b5cf6', scores: [3, 2, 1, 4, 3, 4, 3, 2, 4, 2] },
+    { id: 'tanda', name: 'Tanda', color: '#ec4899', scores: [5, 2, 1, 5, 2, 4, 3, 3, 4, 1] },
+    { id: 'yougile', name: 'YouGile / Jira', color: '#64748b', scores: [3, 1, 1, 3, 4, 3, 5, 1, 4, 3] }
+  ];
+
+  function initRadar() {
+    qsa(document, '[data-radar]').forEach(function (wrap) {
+      var svg = wrap.querySelector('[data-radar-svg]');
+      var legend = wrap.querySelector('[data-radar-legend]');
+      var readout = wrap.querySelector('[data-radar-readout]');
+      if (!svg || !legend) return;
+
+      var NS = 'http://www.w3.org/2000/svg';
+      var cx = 180, cy = 168, radius = 118;
+      var active = { workdo: true, '1c': true, bitrix: true, bamboo: true };
+      var selected = 'workdo';
+
+      function point(i, value) {
+        var angle = -Math.PI / 2 + i * 2 * Math.PI / RADAR_AXES.length;
+        var r = radius * value / 5;
+        return [cx + Math.cos(angle) * r, cy + Math.sin(angle) * r];
+      }
+
+      function el(name, attrs) {
+        var node = document.createElementNS(NS, name);
+        Object.keys(attrs || {}).forEach(function (k) { node.setAttribute(k, attrs[k]); });
+        return node;
+      }
+
+      /* Сетка радара: кольца и лучи. */
+      for (var level = 1; level <= 5; level++) {
+        var pts = [];
+        for (var i = 0; i < RADAR_AXES.length; i++) {
+          var p = point(i, level);
+          pts.push(p[0].toFixed(1) + ',' + p[1].toFixed(1));
+        }
+        svg.appendChild(el('polygon', { points: pts.join(' '), class: 'wd-radar__ring' }));
+      }
+      RADAR_AXES.forEach(function (axis, i) {
+        var end = point(i, 5);
+        svg.appendChild(el('line', {
+          x1: cx, y1: cy, x2: end[0].toFixed(1), y2: end[1].toFixed(1), class: 'wd-radar__spoke'
+        }));
+        var label = point(i, 5.35);
+        var text = el('text', {
+          x: label[0].toFixed(1), y: label[1].toFixed(1), class: 'wd-radar__axis',
+          'text-anchor': Math.abs(label[0] - cx) < 18 ? 'middle' : (label[0] > cx ? 'start' : 'end'),
+          'dominant-baseline': 'middle'
+        });
+        text.textContent = axis;
+        svg.appendChild(text);
+      });
+
+      var polyGroup = el('g', {});
+      svg.appendChild(polyGroup);
+      var polygons = {};
+
+      RADAR_PLAYERS.forEach(function (player) {
+        var pts = player.scores.map(function (v, i) {
+          var p = point(i, v);
+          return p[0].toFixed(1) + ',' + p[1].toFixed(1);
+        }).join(' ');
+        var poly = el('polygon', {
+          points: pts, class: 'wd-radar__poly', fill: player.color,
+          'fill-opacity': '.08', stroke: player.color, 'stroke-width': '2',
+          'stroke-linejoin': 'round', 'data-player': player.id
+        });
+        poly.style.opacity = active[player.id] ? '1' : '0';
+        polyGroup.appendChild(poly);
+        polygons[player.id] = poly;
+      });
+
+      function total(player) {
+        return player.scores.reduce(function (a, b) { return a + b; }, 0);
+      }
+
+      function topCriteria(player) {
+        var pairs = player.scores.map(function (v, i) { return { i: i, v: v }; });
+        pairs.sort(function (a, b) { return b.v - a.v; });
+        return {
+          strong: pairs.slice(0, 3).map(function (x) { return RADAR_AXES[x.i] + ' ' + x.v; }).join(' · '),
+          weak: pairs.slice(-2).reverse().map(function (x) { return RADAR_AXES[x.i] + ' ' + x.v; }).join(' · ')
+        };
+      }
+
+      function renderReadout() {
+        var player = RADAR_PLAYERS.filter(function (p) { return p.id === selected; })[0] || RADAR_PLAYERS[0];
+        var t = topCriteria(player);
+        if (!readout) return;
+        readout.innerHTML = '';
+        var name = document.createElement('span');
+        name.textContent = 'Выбранный игрок';
+        var title = document.createElement('b');
+        title.textContent = player.name;
+        var score = document.createElement('div');
+        score.className = 'wd-radar__score';
+        var num = document.createElement('em');
+        num.textContent = total(player);
+        num.style.color = player.color;
+        var denom = document.createElement('i');
+        denom.textContent = 'из 50 баллов';
+        score.appendChild(num);
+        score.appendChild(denom);
+        var p = document.createElement('p');
+        p.textContent = 'Сильнее всего: ' + t.strong + '. Слабее: ' + t.weak + '.';
+        var bars = document.createElement('div');
+        bars.className = 'wd-radar__bars';
+        RADAR_PLAYERS.filter(function (x) { return active[x.id]; }).forEach(function (x) {
+          var row = document.createElement('div');
+          row.className = 'wd-radar__bar';
+          row.style.setProperty('--c', x.color);
+          var label = document.createElement('span');
+          label.textContent = x.name;
+          var track = document.createElement('i');
+          var fill = document.createElement('em');
+          fill.style.width = (total(x) / 50 * 100).toFixed(1) + '%';
+          track.appendChild(fill);
+          var val = document.createElement('b');
+          val.textContent = total(x);
+          row.appendChild(label);
+          row.appendChild(track);
+          row.appendChild(val);
+          bars.appendChild(row);
+        });
+        readout.appendChild(name);
+        readout.appendChild(title);
+        readout.appendChild(score);
+        readout.appendChild(p);
+        readout.appendChild(bars);
+      }
+
+      function sync() {
+        RADAR_PLAYERS.forEach(function (p) {
+          if (polygons[p.id]) polygons[p.id].style.opacity = active[p.id] ? '1' : '0';
+        });
+        qsa(legend, '[data-radar-player]').forEach(function (btn) {
+          var on = !!active[btn.getAttribute('data-radar-player')];
+          btn.classList.toggle('is-active', on);
+          btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        renderReadout();
+      }
+
+      RADAR_PLAYERS.forEach(function (player) {
+        var btn = document.createElement('button');
+        btn.className = 'wd-radar__player' + (active[player.id] ? ' is-active' : '');
+        btn.type = 'button';
+        btn.setAttribute('data-radar-player', player.id);
+        btn.style.setProperty('--c', player.color);
+        var dot = document.createElement('i');
+        var label = document.createElement('span');
+        label.textContent = player.name;
+        btn.appendChild(dot);
+        btn.appendChild(label);
+        btn.addEventListener('click', function () {
+          if (active[player.id]) {
+            var count = Object.keys(active).filter(function (k) { return active[k]; }).length;
+            if (count <= 1) return;
+            active[player.id] = false;
+            if (!Object.keys(active).filter(function (k) { return active[k]; }).length) active[player.id] = true;
+            if (selected === player.id) {
+              selected = Object.keys(active).filter(function (k) { return active[k]; })[0] || player.id;
+            }
+          } else {
+            active[player.id] = true;
+            selected = player.id;
+          }
+          sync();
+        });
+        legend.appendChild(btn);
+      });
+
+      sync();
+    });
+  }
+
   /* ─────────────────────────  Boot  ───────────────────────── */
 
   initChrome();
+  initKpiCards();
+  initFunnelCalc();
+  initRadar();
   initDecks();
   initMiniDecks();
   initSwot();

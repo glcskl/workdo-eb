@@ -105,6 +105,16 @@ h3, h4, h5, h6 { font-size: 14pt !important; }
 .wd-swot__item, .wd-tows__card { background: #fff !important; border: 1px solid #bcbcbc !important; color: #000 !important; }
 .wd-swot__badge, .wd-tows__tag, .wd-tows__detailtag { background: #f2f2f2 !important; color: #000 !important; }
 .wd-swot__prio em, .wd-tows__metric { background: #555 !important; }
+
+/* KPI flip и новые калькуляторы в печати */
+.stat-card--flip .stat-card__inner { transform: none !important; }
+.stat-card--flip .stat-card__back { display: none !important; }
+.wd-funnelcalc, .wd-radar { break-inside: avoid; page-break-inside: avoid; }
+.wd-range, .wd-funnelcalc__scale, .wd-radar__legend { display: none !important; }
+.wd-funnelcalc__budget { background: #f2f2f2 !important; color: #000 !important; }
+.wd-radar__layout { grid-template-columns: 1fr !important; }
+.wd-radar__chart svg { max-height: 360px !important; }
+.wd-radar__readout { background: #fff !important; border: 1px solid #bcbcbc !important; }
 .wd-kpi, .wd-card, .wd-detail__big, .wd-detail__meta div, .wd-risk__detail,
 .wd-calc, .wd-pay__body, .wd-block, .wd-pyramid__row, .wd-stage, .wd-yearbar,
 .wd-risk__cell {

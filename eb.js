@@ -2053,6 +2053,52 @@
     el._timer = setTimeout(function () { el.classList.remove('is-visible'); }, 2200);
   }
 
+  var goalScrollTimer = null;
+
+  function scrollToGoal(target) {
+    var header = document.querySelector('.site-header');
+    var offset = header ? Math.max(72, header.getBoundingClientRect().height + 16) : 96;
+    var top = Math.max(0, target.getBoundingClientRect().top + window.pageYOffset - offset);
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (goalScrollTimer) { clearInterval(goalScrollTimer); goalScrollTimer = null; }
+    if (reduce) { window.scrollTo(0, top); return; }
+    try {
+      window.scrollTo({ top: top, behavior: 'smooth' });
+    } catch (err) {
+      window.scrollTo(0, top);
+      return;
+    }
+    /* Safari иногда «перелетает» длинную плавную прокрутку и уходит к концу
+       страницы. Дожидаемся остановки и при необходимости доводим до цели.
+       Ручной скролл или клавиша отменяют доводку. */
+    var started = Date.now();
+    var lastY = window.pageYOffset;
+    var stable = 0;
+    var cancelled = false;
+    function cleanup() {
+      window.removeEventListener('wheel', cancel);
+      window.removeEventListener('touchstart', cancel);
+      window.removeEventListener('keydown', cancel);
+      if (goalScrollTimer) { clearInterval(goalScrollTimer); goalScrollTimer = null; }
+    }
+    function cancel() { cancelled = true; cleanup(); }
+    window.addEventListener('wheel', cancel, { passive: true });
+    window.addEventListener('touchstart', cancel, { passive: true });
+    window.addEventListener('keydown', cancel);
+    goalScrollTimer = setInterval(function () {
+      if (cancelled) return;
+      var y = window.pageYOffset;
+      if (Math.abs(y - lastY) < 1) stable++;
+      else stable = 0;
+      lastY = y;
+      if (stable >= 4 || Date.now() - started > 5000) {
+        cleanup();
+        var rect = target.getBoundingClientRect();
+        if (rect.top < -8 || rect.top > 160) window.scrollTo(0, top);
+      }
+    }, 100);
+  }
+
   function initGoals() {
     var cards = qsa(document, '[data-goal]');
     if (!cards.length) return;
@@ -2064,7 +2110,7 @@
         cards.forEach(function (c) { c.classList.toggle('is-active', c === card); });
         var target = document.getElementById(card.getAttribute('data-target'));
         if (!target) return;
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        scrollToGoal(target);
       }
       card.addEventListener('click', go);
       card.addEventListener('keydown', function (e) {

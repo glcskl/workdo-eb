@@ -48,6 +48,9 @@ h3, h4, h5, h6 { font-size: 14pt !important; }
   box-shadow: none !important;
 }
 .matrix .m-key b, .matrix .m-keep b, .matrix .m-info b, .matrix .m-mono b, .av-role { color: #000 !important; }
+.matrix .m-cell__hint, .matrix-readout { display: none !important; }
+[data-matrix-table] tbody tr.is-dim td,
+[data-matrix-table] tbody tr.is-highlight td { opacity: 1 !important; background: transparent !important; }
 .site-header, .nav, .nav a, .btn, .tab, .chip, .segmented button {
   background: #fff !important;
   color: #000 !important;

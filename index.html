@@ -20,17 +20,35 @@
 .kpi span { display: block; margin-top: 6px; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
 .kpi--grad b { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .matrix { display: grid; grid-template-columns: 150px 1fr 1fr; gap: 8px; margin-top: 8px; }
-.matrix > div { border-radius: 14px; padding: 16px 18px; border: 1px solid var(--line); background: #fff; font-size: 12.5px; line-height: 1.5; }
+.matrix > div, .matrix > .m-cell { border-radius: 14px; padding: 16px 18px; border: 1px solid var(--line); background: #fff; font-size: 12.5px; line-height: 1.5; }
 .matrix .m-head { background: var(--tint); font-weight: 650; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); display: grid; place-items: center; text-align: center; }
-.matrix .m-key { background: linear-gradient(160deg,#f0fdf4,#ecfdf5); border-color: rgba(16,185,129,.3); }
+.matrix .m-key { background: linear-gradient(160deg,#f0fdf4,#ecfdf5); border-color: rgba(16,185,129,.3); --m-accent: #0b8a63; }
 .matrix .m-key b { color: #0b8a63; display: block; margin-bottom: 6px; font-size: 12px; }
-.matrix .m-keep { background: #fffbeb; border-color: rgba(234,179,8,.3); }
+.matrix .m-keep { background: #fffbeb; border-color: rgba(234,179,8,.3); --m-accent: #a16207; }
 .matrix .m-keep b { color: #a16207; display: block; margin-bottom: 6px; font-size: 12px; }
-.matrix .m-mono { background: var(--tint); }
+.matrix .m-mono { background: var(--tint); --m-accent: #525252; }
 .matrix .m-mono b { color: var(--muted); display: block; margin-bottom: 6px; font-size: 12px; }
-.matrix .m-info { background: #eff6ff; border-color: rgba(59,130,246,.28); }
+.matrix .m-info { background: #eff6ff; border-color: rgba(59,130,246,.28); --m-accent: #2563eb; }
 .matrix .m-info b { color: #2563eb; display: block; margin-bottom: 6px; font-size: 12px; }
-@media (max-width: 820px) { .kpi-row { grid-template-columns: repeat(2,1fr); } .matrix { grid-template-columns: 1fr; } .matrix .m-head:first-child { display:none; } }
+.matrix .m-cell { width: 100%; text-align: left; color: inherit; font: inherit; cursor: pointer; position: relative; transition: transform .25s var(--ease), box-shadow .25s var(--ease), border-color .25s; }
+.matrix .m-cell:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(15,23,42,.08); }
+.matrix .m-cell:focus-visible { outline: 3px solid var(--m-accent, #0a0a0a); outline-offset: 2px; }
+.matrix .m-cell.is-active { box-shadow: 0 0 0 2px var(--m-accent, #0a0a0a), 0 14px 30px rgba(15,23,42,.1); transform: translateY(-2px); }
+.matrix .m-cell__hint { display: block; margin-top: 9px; font-size: 10px; font-weight: 650; letter-spacing: .03em; color: var(--m-accent, var(--muted)); opacity: .72; }
+.matrix .m-cell.is-active .m-cell__hint { opacity: 1; }
+.matrix-readout { display: flex; align-items: flex-start; gap: 14px; margin-top: 12px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 16px; background: linear-gradient(145deg,#fff,#f8fbfa); transition: border-color .25s, box-shadow .25s; }
+.matrix-readout.is-active { border-color: rgba(16,185,129,.32); box-shadow: 0 10px 28px rgba(16,185,129,.08); }
+.matrix-readout__icon { flex: none; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 11px; background: var(--ink); color: #fff; font-size: 16px; }
+.matrix-readout__body { min-width: 0; flex: 1; }
+.matrix-readout__kicker { display: block; font-size: 9px; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; color: #0b8a63; }
+.matrix-readout__text { margin: 5px 0 0; font-size: 12px; line-height: 1.58; color: #444; }
+.matrix-readout__reset { flex: none; align-self: center; border: 1px solid var(--line); background: #fff; color: #444; border-radius: 999px; padding: 7px 13px; font: inherit; font-size: 11px; font-weight: 600; cursor: pointer; transition: background .2s, border-color .2s; }
+.matrix-readout__reset:hover { background: #f3f4f6; border-color: #c9c9c9; }
+[data-matrix-table] tbody tr td { transition: opacity .25s, background-color .25s; }
+[data-matrix-table] tbody tr.is-highlight td { background: #f0fdf4; }
+[data-matrix-table] tbody tr.is-dim td { opacity: .3; }
+@media (prefers-reduced-motion: reduce) { .matrix .m-cell, .matrix-readout, [data-matrix-table] tbody tr td { transition: none; } .matrix .m-cell:hover, .matrix .m-cell.is-active { transform: none; } }
+@media (max-width: 820px) { .kpi-row { grid-template-columns: repeat(2,1fr); } .matrix { grid-template-columns: 1fr; } .matrix .m-head:first-child { display:none; } .matrix-readout { flex-wrap: wrap; } .matrix-readout__reset { width: 100%; } }
 .avatar-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 16px; }
 .avatar-card { padding: 24px 26px; border-radius: 20px; border: 1px solid var(--line); background: #fff; }
 .avatar-card h4 { font-size: 15px; margin-bottom: 6px; }
@@ -1360,36 +1378,44 @@
 <div class="stats-grid" style="margin-bottom:28px"><article class="stat-card" style="--card-accent:#3b82f6;--card-tint:#3b82f618;--card-solid:#3b82f6"><div class="stat-card__icon">◎</div><div class="stat-card__value">200,1</div><div class="stat-card__label">млн BYN — TAM рынка SaaS для сменного персонала (РФ + РБ)</div></article><article class="stat-card" style="--card-accent:#0891b2;--card-tint:#0891b218;--card-solid:#0891b2"><div class="stat-card__icon">◈</div><div class="stat-card__value">65,4</div><div class="stat-card__label">млн BYN — SAM, реально доступный сегмент</div></article><article class="stat-card" style="--card-accent:#10b981;--card-tint:#10b98118;--card-solid:#10b981"><div class="stat-card__icon">⌁</div><div class="stat-card__value">3,58</div><div class="stat-card__label">млн BYN — SOM, цель стартапа на 3 года</div></article><article class="stat-card" style="--card-accent:#0f766e;--card-tint:#0f766e18;--card-solid:#0f766e"><div class="stat-card__icon">✓</div><div class="stat-card__value">44</div><div class="stat-card__label">балла WorkDo в колесе конкурентов (у 1С — 38)</div></article></div>
         <div class="small-head" style="margin-top:34px">Карта стейкхолдеров — матрица «влияние × интерес»</div>
         <p class="lead-para">Классификация по Менделоу. Чем выше влияние и интерес — тем плотнее нужно вовлекать стейкхолдера в продукт и коммуникацию. Для WorkDo разделение получилось таким:</p>
-        <div class="matrix">
+        <div class="matrix" data-matrix role="group" aria-label="Матрица «влияние × интерес»: выберите квадрант">
           <div class="m-head"></div>
           <div class="m-head">Интерес низкий</div>
           <div class="m-head">Интерес высокий</div>
 
           <div class="m-head">Влияние высокое</div>
-          <div class="m-keep"><b>Держать удовлетворёнными</b>Регуляторы (НБРБ, МНС, ПВТ, Роскомнадзор). Влияют сильно, но в продукт не вовлекаются — нужен комплаенс и прозрачная отчётность.</div>
-          <div class="m-key"><b>Ключевые игроки</b>Клиенты (владельцы агентств), инвесторы, ключевые сотрудники WorkDo. Вовлекаем в CustDev, показываем метрики, держим в курсе роадмапа.</div>
+          <button class="m-keep m-cell" type="button" data-quadrant="keep" aria-pressed="false"><b>Держать удовлетворёнными</b>Регуляторы (НБРБ, МНС, ПВТ, Роскомнадзор). Влияют сильно, но в продукт не вовлекаются — нужен комплаенс и прозрачная отчётность.<span class="m-cell__hint">Показать в таблице ↓</span></button>
+          <button class="m-key m-cell" type="button" data-quadrant="key" aria-pressed="false"><b>Ключевые игроки</b>Клиенты (владельцы агентств), инвесторы, ключевые сотрудники WorkDo. Вовлекаем в CustDev, показываем метрики, держим в курсе роадмапа.<span class="m-cell__hint">Показать в таблице ↓</span></button>
 
           <div class="m-head">Влияние низкое</div>
-          <div class="m-mono"><b>Мониторить</b>Конкуренты (1С, Битрикс24, Tanda, BambooHR). Следим за ценами и фичами, но в продукт не вовлекаем.</div>
-          <div class="m-info"><b>Информировать</b>Сотрудники клиентов, партнёры-интеграторы, платёжные провайдеры. Нужны мобильный доступ, партнёрская программа, стабильный эквайринг.</div>
+          <button class="m-mono m-cell" type="button" data-quadrant="mono" aria-pressed="false"><b>Мониторить</b>Конкуренты (1С, Битрикс24, Tanda, BambooHR). Следим за ценами и фичами, но в продукт не вовлекаем.<span class="m-cell__hint">Показать в таблице ↓</span></button>
+          <button class="m-info m-cell" type="button" data-quadrant="info" aria-pressed="false"><b>Информировать</b>Сотрудники клиентов, партнёры-интеграторы, платёжные провайдеры. Нужны мобильный доступ, партнёрская программа, стабильный эквайринг.<span class="m-cell__hint">Показать в таблице ↓</span></button>
+        </div>
+        <div class="matrix-readout" data-matrix-readout aria-live="polite">
+          <span class="matrix-readout__icon" data-matrix-icon aria-hidden="true">◎</span>
+          <div class="matrix-readout__body">
+            <span class="matrix-readout__kicker" data-matrix-kicker>Выберите квадрант</span>
+            <p class="matrix-readout__text" data-matrix-text>Нажмите на любой квадрант — подсвечу относящихся к нему стейкхолдеров в таблице ниже и покажу стратегию работы.</p>
+          </div>
+          <button class="matrix-readout__reset" type="button" data-matrix-reset hidden>Сбросить</button>
         </div>
 
         
-<div class="small-head">Ключевые стейкхолдеры WorkDo</div>
+<div class="small-head" data-deck-ignore>Ключевые стейкхолдеры WorkDo</div>
         <div class="table-card">
           <div class="table-card__bar"><span class="table-card__title">Стейкхолдеры, их влияние и ожидания</span><span class="table-card__count">8 групп</span></div>
           <div class="table-scroll">
-            <table class="data-table">
+            <table class="data-table" data-matrix-table>
               <thead><tr><th>Стейкхолдер</th><th class="c">Влияние</th><th class="c">Интерес</th><th>Стратегия</th><th>Что даёт / чего ждёт</th></tr></thead>
               <tbody>
-                <tr><td class="prof">Клиенты — владельцы сервисных организаций</td><td class="c">4</td><td class="c">5</td><td>Тесное вовлечение, CustDev</td><td>Платят подписку; ждут экономии времени и прозрачных смен</td></tr>
-                <tr><td class="prof">Сотрудники клиентов (сменный персонал)</td><td class="c">2</td><td class="c">5</td><td>Мобильный доступ, уведомления</td><td>Удобный график, быстрый расчёт зарплаты</td></tr>
-                <tr><td class="prof">Инвесторы</td><td class="c">5</td><td class="c">4</td><td>Регулярная отчётность, метрики</td><td>Рост ARR, unit-экономика, выход</td></tr>
-                <tr><td class="prof">Партнёры-интеграторы, бухгалтеры</td><td class="c">3</td><td class="c">3</td><td>Партнёрская программа, комиссия</td><td>Дополнительный доход от рекомендаций</td></tr>
-                <tr><td class="prof">Регуляторы (НБРБ, МНС, ПВТ)</td><td class="c">4</td><td class="c">2</td><td>Комплаенс, закон о ПДн</td><td>Соблюдение законов о ПДн, налогах</td></tr>
-                <tr><td class="prof">Конкуренты</td><td class="c">3</td><td class="c">3</td><td>Бенчмаркинг фич и цен</td><td>Задают планку рынка</td></tr>
-                <tr><td class="prof">Сотрудники WorkDo</td><td class="c">3</td><td class="c">4</td><td>Мотивация, прозрачность</td><td>Стабильность, развитие продукта</td></tr>
-                <tr><td class="prof">Платёжные провайдеры (ЮKassa, bePaid, ЕРИП)</td><td class="c">3</td><td class="c">3</td><td>Договор эквайринга</td><td>Приём платежей, снижение доли отказов</td></tr>
+                <tr data-matrix-row="key"><td class="prof">Клиенты — владельцы сервисных организаций</td><td class="c">4</td><td class="c">5</td><td>Тесное вовлечение, CustDev</td><td>Платят подписку; ждут экономии времени и прозрачных смен</td></tr>
+                <tr data-matrix-row="info"><td class="prof">Сотрудники клиентов (сменный персонал)</td><td class="c">2</td><td class="c">5</td><td>Мобильный доступ, уведомления</td><td>Удобный график, быстрый расчёт зарплаты</td></tr>
+                <tr data-matrix-row="key"><td class="prof">Инвесторы</td><td class="c">5</td><td class="c">4</td><td>Регулярная отчётность, метрики</td><td>Рост ARR, unit-экономика, выход</td></tr>
+                <tr data-matrix-row="info"><td class="prof">Партнёры-интеграторы, бухгалтеры</td><td class="c">3</td><td class="c">3</td><td>Партнёрская программа, комиссия</td><td>Дополнительный доход от рекомендаций</td></tr>
+                <tr data-matrix-row="keep"><td class="prof">Регуляторы (НБРБ, МНС, ПВТ)</td><td class="c">4</td><td class="c">2</td><td>Комплаенс, закон о ПДн</td><td>Соблюдение законов о ПДн, налогах</td></tr>
+                <tr data-matrix-row="mono"><td class="prof">Конкуренты</td><td class="c">3</td><td class="c">3</td><td>Бенчмаркинг фич и цен</td><td>Задают планку рынка</td></tr>
+                <tr data-matrix-row="key"><td class="prof">Сотрудники WorkDo</td><td class="c">3</td><td class="c">4</td><td>Мотивация, прозрачность</td><td>Стабильность, развитие продукта</td></tr>
+                <tr data-matrix-row="info"><td class="prof">Платёжные провайдеры (ЮKassa, bePaid, ЕРИП)</td><td class="c">3</td><td class="c">3</td><td>Договор эквайринга</td><td>Приём платежей, снижение доли отказов</td></tr>
               </tbody>
             </table>
           </div>

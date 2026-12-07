@@ -874,6 +874,84 @@
     });
   }
 
+  function initMatrix() {
+    var META = {
+      keep: {
+        icon: '◉',
+        title: 'Держать удовлетворёнными · 1 группа',
+        text: 'Высокое влияние, низкий интерес. Регуляторы задают правила игры, но не пользуются продуктом: стратегия — комплаенс, прозрачная отчётность и спокойные коммуникации.'
+      },
+      key: {
+        icon: '★',
+        title: 'Ключевые игроки · 3 группы',
+        text: 'Высокое влияние и высокий интерес. Вовлекаем в CustDev, показываем метрики и роадмап: это клиенты, инвесторы и ключевые сотрудники WorkDo.'
+      },
+      mono: {
+        icon: '◌',
+        title: 'Мониторить · 1 группа',
+        text: 'Низкое влияние и низкий интерес. Конкурентов держим в поле зрения — бенчмаркинг цен и фич, без вовлечения в продукт.'
+      },
+      info: {
+        icon: 'ℹ',
+        title: 'Информировать · 3 группы',
+        text: 'Низкое влияние, высокий интерес. Нужны понятные коммуникации и удобные интерфейсы: сотрудники клиентов, партнёры-интеграторы и платёжные провайдеры.'
+      }
+    };
+
+    qsa(document, '[data-matrix]').forEach(function (matrix) {
+      var cells = qsa(matrix, '[data-quadrant]');
+      if (!cells.length) return;
+      var readout = matrix.parentElement.querySelector('[data-matrix-readout]');
+      var icon = readout ? readout.querySelector('[data-matrix-icon]') : null;
+      var kicker = readout ? readout.querySelector('[data-matrix-kicker]') : null;
+      var text = readout ? readout.querySelector('[data-matrix-text]') : null;
+      var reset = readout ? readout.querySelector('[data-matrix-reset]') : null;
+      var table = document.querySelector('[data-matrix-table]');
+      var rows = table ? qsa(table, '[data-matrix-row]') : [];
+      var defaultText = text ? text.textContent : '';
+      var current = '';
+
+      function apply(id) {
+        current = current === id ? '' : id;
+        var meta = META[current] || null;
+
+        cells.forEach(function (c) {
+          var on = c.getAttribute('data-quadrant') === current;
+          c.classList.toggle('is-active', on);
+          c.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+
+        rows.forEach(function (row) {
+          var on = !!meta && row.getAttribute('data-matrix-row') === current;
+          row.classList.toggle('is-highlight', on);
+          row.classList.toggle('is-dim', !!meta && !on);
+        });
+
+        if (!readout) return;
+        readout.classList.toggle('is-active', !!meta);
+        if (meta) {
+          if (icon) icon.textContent = meta.icon;
+          if (kicker) kicker.textContent = meta.title;
+          if (text) text.textContent = meta.text;
+          if (reset) reset.hidden = false;
+        } else {
+          if (icon) icon.textContent = '◎';
+          if (kicker) kicker.textContent = 'Выберите квадрант';
+          if (text) text.textContent = defaultText;
+          if (reset) reset.hidden = true;
+        }
+      }
+
+      cells.forEach(function (cell) {
+        cell.addEventListener('click', function () { apply(cell.getAttribute('data-quadrant')); });
+        cell.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && current) { e.preventDefault(); apply(current); }
+        });
+      });
+      if (reset) reset.addEventListener('click', function () { if (current) apply(current); });
+    });
+  }
+
   function initStages() {
     qsa(document, '[data-stages]').forEach(function (wrap) {
       var buttons = qsa(wrap, '[data-stage]');
@@ -1094,7 +1172,7 @@
     tema4: ['Теория', 'Кейсы НПД', 'ИП', 'ФСЗН', 'Самозанятые', 'Юрлица', 'Практика'],
     tema5: ['Задание 1', 'Остервальдер', 'PEST', 'Портер', 'SWOT'],
     vigirs: ['Обзор', 'Типы требований', 'Различия'],
-    lab1: ['Сводка', 'Стейкхолдеры', 'Ключевые', 'TAM / SAM / SOM', 'Конкуренты', 'TOWS', 'Аватар', 'BPMN'],
+    lab1: ['Сводка', 'Стейкхолдеры', 'TAM / SAM / SOM', 'Конкуренты', 'TOWS', 'Аватар', 'BPMN'],
     lab2: ['Сводка', 'Каналы', 'Воронка', 'Юнит-экономика', 'План'],
     lab3: ['Сводка', 'P&L', 'Юнит-экономика', 'NPV / IRR'],
     lab4: ['Сводка', 'Требования ТЗ', 'Вопросы', 'Qlik', 'KPI'],
@@ -1124,7 +1202,7 @@
       var groups = [];
       var current = null;
       nodes.forEach(function (el) {
-        if (el.classList.contains('small-head')) {
+        if (el.classList.contains('small-head') && !el.hasAttribute('data-deck-ignore')) {
           current = { head: el, items: [el] };
           groups.push(current);
         } else {
@@ -1991,6 +2069,7 @@
   initSwot();
   initTows();
   initTabs();
+  initMatrix();
   initDonuts();
   initPyramid();
   initStages();

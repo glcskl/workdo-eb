@@ -797,6 +797,9 @@
       var buttons = qsa(wrap, '[data-tab]');
       var panels = qsa(wrap, '[data-tab-panel]');
       if (!buttons.length) return;
+      var insight = wrap.querySelector('[data-tab-insight]');
+      var insightText = wrap.querySelector('[data-insight-text]');
+      var insightLink = wrap.querySelector('[data-insight-link]');
 
       function activate(name) {
         buttons.forEach(function (b) {
@@ -804,6 +807,18 @@
           b.classList.toggle('is-active', on);
           b.setAttribute('aria-selected', on ? 'true' : 'false');
           b.setAttribute('tabindex', on ? '0' : '-1');
+          if (on && insightText) {
+            insightText.textContent = b.getAttribute('data-insight') || insightText.textContent;
+            if (insightLink) {
+              insightLink.setAttribute('href', b.getAttribute('data-insight-link') || '#');
+              insightLink.textContent = (b.getAttribute('data-insight-label') || 'К разделу') + ' →';
+            }
+            if (insight) {
+              insight.classList.remove('is-swap');
+              void insight.offsetWidth;
+              insight.classList.add('is-swap');
+            }
+          }
         });
         panels.forEach(function (p) {
           var on = p.getAttribute('data-tab-panel') === name;

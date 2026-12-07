@@ -101,7 +101,9 @@ h3, h4, h5, h6 { font-size: 14pt !important; }
 .wd-deck__panel + .wd-deck__panel { border-top: 1px solid #bcbcbc !important; padding-top: 22px !important; }
 .wd-deck__panel > .small-head { margin-top: 0 !important; }
 .wd-swot__layout, .wd-tows__grid { grid-template-columns: 1fr !important; }
-.wd-swot__scale { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
+.wd-swot__cats { display: none !important; }
+.wd-swot__panes { display: grid !important; grid-template-columns: repeat(2, minmax(0,1fr)) !important; gap: 10px !important; }
+.wd-swot__pane, .wd-swot__pane[hidden] { display: block !important; }
 .wd-swot__detail, .wd-tows__detail { position: static !important; }
 .wd-swot__quad, .wd-swot__item, .wd-tows__card, .wd-swot__detail,
 .wd-tows__detail, .wd-deck__panel { break-inside: avoid; page-break-inside: avoid; }

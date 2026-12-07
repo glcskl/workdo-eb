@@ -1401,6 +1401,8 @@
     qsa(document, '[data-swot]').forEach(function (wrap) {
       var items = qsa(wrap, '[data-swot-item]');
       if (!items.length) return;
+      var cats = qsa(wrap, '[data-swot-cat]');
+      var panes = qsa(wrap, '[data-swot-pane]');
       var badge = wrap.querySelector('[data-swot-badge]');
       var kind = wrap.querySelector('[data-swot-kind]');
       var title = wrap.querySelector('[data-swot-title]');
@@ -1429,12 +1431,50 @@
         if (action) action.textContent = btn.getAttribute('data-action') || '';
       }
 
+      function showCat(cat, focus) {
+        cats.forEach(function (c) {
+          var on = c.getAttribute('data-swot-cat') === cat;
+          c.classList.toggle('is-active', on);
+          c.setAttribute('aria-selected', on ? 'true' : 'false');
+          c.setAttribute('tabindex', on ? '0' : '-1');
+          if (on && focus) c.focus();
+        });
+        panes.forEach(function (p) {
+          var on = p.getAttribute('data-swot-pane') === cat;
+          p.classList.toggle('is-active', on);
+          if (on) p.removeAttribute('hidden');
+          else p.setAttribute('hidden', '');
+        });
+        var first = items.filter(function (b) { return b.getAttribute('data-cat') === cat; })[0];
+        if (first) apply(first);
+      }
+
       items.forEach(function (btn) {
         btn.setAttribute('aria-pressed', btn.classList.contains('is-active') ? 'true' : 'false');
         btn.addEventListener('click', function () { apply(btn); });
       });
-      var active = items.filter(function (b) { return b.classList.contains('is-active'); })[0] || items[0];
-      apply(active);
+
+      if (cats.length && panes.length) {
+        cats.forEach(function (cat, i) {
+          cat.addEventListener('click', function () { showCat(cat.getAttribute('data-swot-cat'), false); });
+          cat.addEventListener('keydown', function (e) {
+            var next = null;
+            if (e.key === 'ArrowRight') next = (i + 1) % cats.length;
+            if (e.key === 'ArrowLeft') next = (i - 1 + cats.length) % cats.length;
+            if (e.key === 'Home') next = 0;
+            if (e.key === 'End') next = cats.length - 1;
+            if (next != null) {
+              e.preventDefault();
+              showCat(cats[next].getAttribute('data-swot-cat'), true);
+            }
+          });
+        });
+        var initialCat = cats.filter(function (c) { return c.classList.contains('is-active'); })[0] || cats[0];
+        showCat(initialCat.getAttribute('data-swot-cat'), false);
+      } else {
+        var active = items.filter(function (b) { return b.classList.contains('is-active'); })[0] || items[0];
+        apply(active);
+      }
     });
   }
 

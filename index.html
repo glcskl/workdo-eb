@@ -1116,17 +1116,24 @@
             <span class="wd-hint">16 факторов</span>
           </div>
 
-          <div class="wd-swot__scale">
-            <div class="wd-swot__stat wd-swot__stat--s"><b>4</b><span>сильные стороны</span></div>
-            <div class="wd-swot__stat wd-swot__stat--w"><b>4</b><span>слабые стороны</span></div>
-            <div class="wd-swot__stat wd-swot__stat--o"><b>4</b><span>возможности</span></div>
-            <div class="wd-swot__stat wd-swot__stat--t"><b>4</b><span>угрозы</span></div>
-            <div class="wd-swot__stat wd-swot__stat--sum"><b>8 / 8</b><span>внутренние / внешние</span></div>
+          <div class="wd-swot__cats" role="tablist" aria-label="Категории SWOT">
+            <button class="wd-swot__cat wd-swot__cat--s is-active" type="button" role="tab" data-swot-cat="S" aria-selected="true" aria-controls="swot-pane-S" id="swot-tab-S">
+              <span>S</span><div><b>Сильные стороны</b><small>внутри · опора</small></div><em>4</em>
+            </button>
+            <button class="wd-swot__cat wd-swot__cat--w" type="button" role="tab" data-swot-cat="W" aria-selected="false" aria-controls="swot-pane-W" id="swot-tab-W" tabindex="-1">
+              <span>W</span><div><b>Слабые стороны</b><small>внутри · ограничения</small></div><em>4</em>
+            </button>
+            <button class="wd-swot__cat wd-swot__cat--o" type="button" role="tab" data-swot-cat="O" aria-selected="false" aria-controls="swot-pane-O" id="swot-tab-O" tabindex="-1">
+              <span>O</span><div><b>Возможности</b><small>снаружи · рост</small></div><em>4</em>
+            </button>
+            <button class="wd-swot__cat wd-swot__cat--t" type="button" role="tab" data-swot-cat="T" aria-selected="false" aria-controls="swot-pane-T" id="swot-tab-T" tabindex="-1">
+              <span>T</span><div><b>Угрозы</b><small>снаружи · риски</small></div><em>4</em>
+            </button>
           </div>
 
           <div class="wd-swot__layout">
-            <div class="wd-swot__matrix">
-              <div class="wd-swot__quad wd-swot__quad--s">
+            <div class="wd-swot__panes">
+              <div class="wd-swot__quad wd-swot__quad--s wd-swot__pane is-active" id="swot-pane-S" data-swot-pane="S" role="tabpanel" aria-labelledby="swot-tab-S">
                 <div class="wd-swot__head"><span>S</span><div><b>Сильные стороны</b><small>внутри · опора</small></div><em>4</em></div>
                 <div class="wd-swot__list">
                   <button class="wd-swot__item" type="button" data-swot-item data-cat="S" data-prio="5" data-title="Единая платформа «от кадров до финансов»" data-note="Один контур вместо Excel, чатов и разрозненных сервисов: меньше ручных переносов, меньше ошибок в зарплате и финансах." data-action="Продавать пакетом и считать экономию на интеграциях: одна подписка дешевле связки из трёх систем.">Единая платформа «от кадров до финансов»<i>5</i></button>
@@ -1136,7 +1143,7 @@
                 </div>
               </div>
 
-              <div class="wd-swot__quad wd-swot__quad--w">
+              <div class="wd-swot__quad wd-swot__quad--w wd-swot__pane" id="swot-pane-W" data-swot-pane="W" role="tabpanel" aria-labelledby="swot-tab-W" hidden>
                 <div class="wd-swot__head"><span>W</span><div><b>Слабые стороны</b><small>внутри · ограничения</small></div><em>4</em></div>
                 <div class="wd-swot__list">
                   <button class="wd-swot__item" type="button" data-swot-item data-cat="W" data-prio="5" data-title="Малый бренд против 1С и Битрикс24" data-note="Узнаваемость и количество отзывов ниже, чем у крупных игроков. Клиенту сложнее решиться на молодой сервис." data-action="Компенсировать доверием: кейсы, отраслевые рекомендации, партнёрство с бухгалтерами и прозрачные условия пилота.">Малый бренд против 1С и Битрикс24<i>5</i></button>
@@ -1146,7 +1153,7 @@
                 </div>
               </div>
 
-              <div class="wd-swot__quad wd-swot__quad--o">
+              <div class="wd-swot__quad wd-swot__quad--o wd-swot__pane" id="swot-pane-O" data-swot-pane="O" role="tabpanel" aria-labelledby="swot-tab-O" hidden>
                 <div class="wd-swot__head"><span>O</span><div><b>Возможности</b><small>снаружи · рост</small></div><em>4</em></div>
                 <div class="wd-swot__list">
                   <button class="wd-swot__item" type="button" data-swot-item data-cat="O" data-prio="5" data-title="Кадровый дефицит ускоряет автоматизацию" data-note="Когда людей меньше, а смены закрывать нужно, ручной учёт становится критическим риском. Спрос на автоматизацию растёт." data-action="Запустить отраслевые кампании про экономию времени: «график на месяц за 15 минут вместо 10 часов в Excel».">Кадровый дефицит ускоряет автоматизацию<i>5</i></button>
@@ -1156,7 +1163,7 @@
                 </div>
               </div>
 
-              <div class="wd-swot__quad wd-swot__quad--t">
+              <div class="wd-swot__quad wd-swot__quad--t wd-swot__pane" id="swot-pane-T" data-swot-pane="T" role="tabpanel" aria-labelledby="swot-tab-T" hidden>
                 <div class="wd-swot__head"><span>T</span><div><b>Угрозы</b><small>снаружи · риски</small></div><em>4</em></div>
                 <div class="wd-swot__list">
                   <button class="wd-swot__item" type="button" data-swot-item data-cat="T" data-prio="5" data-title="Конкуренция крупных игроков" data-note="1С и Битрикс24 могут демпинговать и добавлять функции в свои экосистемы, выдавливая нишевые продукты." data-action="Не воевать ценой: побеждать отраслевой глубиной, скоростью внедрения и качеством поддержки.">Конкуренция крупных игроков<i>5</i></button>
